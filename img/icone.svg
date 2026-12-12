@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><title>Tern.net</title>
 <polygon points="50,2 92,26 92,74 50,98 8,74 8,26" fill="#234C66"/>
 <polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="#6CA8A7" stroke-width="1.6" stroke-dasharray="3 4"/>
-<g transform="translate(50 54) rotate(-14)">
-<polygon points="-6,0 -34,-10 -24,0 -34,10" fill="#DCE5EA"/>
-<polygon points="-8,0 4,-34 12,-2" fill="#F2F4EF" stroke="#679CC4" stroke-width="1"/>
-<polygon points="-8,0 2,22 10,2" fill="#C9D9E4"/>
-<polygon points="-14,-5 20,0 -14,6" fill="#FFFFFF"/>
-<polygon points="9,-4 18,-4 18,0 9,0" fill="#132C3D"/>
-<polygon points="20,-1.5 33,1 20,2.5" fill="#E5BB57"/>
-</g>
-<rect x="66" y="70" width="8" height="8" fill="#E5BB57" transform="rotate(45 70 74)"/>
+<g transform="translate(50 60) rotate(-10) scale(.44)"><g class="tern-arte"> <g transform="translate(18 -7) scale(1)"><g> <polygon points="0,0 15,-35 -6,-31 -15,-5" fill="#C9D5DD"/> <polygon points="15,-35 -27,-49 -6,-31" fill="#BAC8D2"/> <polygon points="15,-35 -56,-57 -27,-49" fill="#A9B9C5"/> <polygon points="-6,-31 -27,-49 -23,-29" fill="#B3C2CD"/> <polygon points="-6,-31 -23,-29 -15,-5" fill="#C1CED7"/> <polyline points="15,-35 -50,-55.2" fill="none" stroke="#8EA3B2" stroke-width="1.6" stroke-linecap="round"/> </g></g> <g transform="translate(4 0) scale(.8 1.1)"> <polygon points="-38,-3 -98,-21 -62,-1" fill="#E4EAEE"/> <polygon points="-38,3 -94,19 -62,1" fill="#D3DDE3"/> <polygon points="-38,-3 -62,-1 -62,1 -38,3" fill="#FFFFFF"/> <polygon points="-40,0 10,-8 50,-7 60,2 10,4" fill="#FFFFFF"/> <polygon points="-40,0 10,4 60,2 48,10 8,12" fill="#E7EDF0"/> <polygon points="-40,0 8,12 -20,8" fill="#CCD7DE"/> <polygon points="50,-8 58,-14 70,-14 78,-6 76,4 62,8 50,4" fill="#FFFFFF"/> <polygon points="50,4 62,8 76,4 66,2" fill="#E3E9ED"/> <polygon points="49,-6 57,-14 70,-15 79,-6 72,-2 58,-3 49,-1" fill="#132C3D"/> <circle cx="71" cy="-8" r="1.5" fill="#F2F4EF"/> <polygon points="77,-6 110,0 78,-1" fill="#E5BB57"/> <polygon points="78,-1 110,0 76,3" fill="#C9962F"/> </g> <g transform="translate(6 -5) scale(1.22)"><g> <polygon points="0,0 15,-35 -6,-31 -15,-5" fill="#FFFFFF"/> <polygon points="15,-35 -27,-49 -6,-31" fill="#EEF2F0"/> <polygon points="15,-35 -56,-57 -27,-49" fill="#D3DDE4"/> <polygon points="-6,-31 -27,-49 -23,-29" fill="#DCE5EA"/> <polygon points="-6,-31 -23,-29 -15,-5" fill="#E7EDF0"/> <polyline points="15,-35 -50,-55.2" fill="none" stroke="#8EA3B2" stroke-width="1.6" stroke-linecap="round"/> </g></g> </g></g>
+<rect x="66.5" y="70.5" width="7" height="7" fill="#E5BB57" transform="rotate(45 70 74)"/>
 </svg>

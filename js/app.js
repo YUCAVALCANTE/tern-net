@@ -2,6 +2,7 @@
 import { MUNDOS, ATOS, CICLO, PERSONAGENS } from './ementa.js';
 import { UI, fmt } from './i18n.js';
 import { criarMapa } from './mapa.js';
+import { retratoTern, retratoBeacon, retratoGale } from './arte.js';
 
 document.documentElement.classList.add('js');
 
@@ -34,21 +35,17 @@ function h(tag, attrs = {}, ...filhos) {
   return e;
 }
 
-// ---------- ícones geométricos dos personagens ----------
+// ---------- retratos dos personagens (arte.js) ----------
 const NS = 'http://www.w3.org/2000/svg';
-function svgDe(markup, classe) {
+const RETRATOS = { tern: retratoTern, beacon: retratoBeacon, gale: retratoGale };
+function retrato(id) {
   const s = document.createElementNS(NS, 'svg');
-  s.setAttribute('viewBox', '0 0 120 120');
+  s.setAttribute('viewBox', '0 0 160 160');
   s.setAttribute('aria-hidden', 'true');
-  s.setAttribute('class', classe);
-  s.innerHTML = markup;
+  s.setAttribute('class', 'retrato');
+  s.innerHTML = RETRATOS[id]();
   return s;
 }
-const RETRATOS = {
-  tern: '<circle cx="60" cy="60" r="56" class="r-fundo"/><g class="r-voo"><polygon points="20,66 44,62 36,72" class="r-cauda"/><polygon points="44,64 60,22 70,60" class="r-asa"/><polygon points="44,64 60,98 70,66" class="r-asa r-asa2"/><polygon points="38,60 84,64 38,70" class="r-corpo"/><polygon points="72,58 84,58 84,64 72,64" class="r-cabeca"/><polygon points="84,60 102,64 84,66" class="r-bico"/></g>',
-  beacon: '<circle cx="60" cy="60" r="56" class="r-fundo"/><polygon points="60,20 74,92 46,92" class="r-corpo"/><rect x="50" y="46" width="20" height="8" class="r-faixa"/><rect x="47" y="66" width="26" height="8" class="r-faixa"/><polygon points="52,20 68,20 64,10 56,10" class="r-cabeca"/><g class="r-luz"><polygon points="60,15 112,0 112,30"/><polygon points="60,15 8,0 8,30"/></g>',
-  gale: '<circle cx="60" cy="60" r="56" class="r-fundo"/><g class="r-vento"><path d="M18 44 H78 l10 -8"/><path d="M14 62 H96"/><path d="M22 80 H70 l10 8"/></g><polygon points="86,48 104,62 86,76" class="r-bico"/>',
-};
 
 // ---------- renderização ----------
 function renderAtos() {
@@ -97,7 +94,7 @@ function renderCiclo() {
 
 function renderPersonagens() {
   $('#lista-personagens').replaceChildren(...PERSONAGENS.map((p) => h('li', { class: `personagem p-${p.id}` },
-    svgDe(RETRATOS[p.id], 'retrato'),
+    retrato(p.id),
     h('h3', { lang: 'en', text: p.nome }),
     h('p', { text: p.papel[lang] }),
   )));
@@ -140,6 +137,7 @@ function aplicarIdioma() {
   bi.setAttribute('lang', tx.trocaIdiomaLang);
   atualizarBotaoMovimento();
   renderAtos(); renderMundos(); renderCiclo(); renderPersonagens();
+  pausarSmil();
   if (mapa) mapa.atualizarTextos();
 }
 
@@ -173,6 +171,13 @@ function atualizarBotaoMovimento() {
   b.setAttribute('aria-pressed', String(!querMovimento));
   b.querySelector('span').textContent = querMovimento ? t().pausar : t().retomar;
   document.documentElement.classList.toggle('sem-movimento', !querMovimento);
+  pausarSmil();
+}
+// As animações SMIL (asas, farol, sinais) não obedecem ao CSS: pausa cada SVG.
+function pausarSmil() {
+  document.querySelectorAll('.retrato').forEach((s) => {
+    if (querMovimento) s.unpauseAnimations(); else { s.pauseAnimations(); s.setCurrentTime(0); } // parado com as asas abertas
+  });
 }
 function sincronizarMapa() {
   if (!mapa) return;
