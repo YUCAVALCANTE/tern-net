@@ -1,0 +1,46 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere a ementa bilíngue, o roteamento do mapa,
+# a página num navegador de verdade e a acessibilidade (axe-core) no computador e no celular.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js sw.js; do node --check "$f"; done
+      - name: Ementa, textos e roteamento
+        run: node --test testes/ementa.test.mjs
+      - name: sw.js em dia com os arquivos
+        run: python ferramentas/gerar_sw.py --conferir
+
+  ponta-a-ponta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Playwright e axe-core
+        run: |
+          npm i --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Servidor local
+        run: |
+          python3 -m http.server 8765 &
+          sleep 2
+      - name: Página, mapa, idioma, pausa e acessibilidade
+        run: node testes/e2e/pagina.cjs

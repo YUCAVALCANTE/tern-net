@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern.net · Everything is connected.</title>
+<meta name="description" content="Jogo grátis e open source da Code Fauna para aprender redes de computadores num arquipélago de ilhas conectadas, em português e inglês. Conheça a ementa dos 10 mundos.">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tern.net">
+<meta property="og:title" content="Tern.net: everything is connected">
+<meta property="og:description" content="Aprenda redes de computadores com a andorinha-do-mar Tern: nós, camadas, endereços, DNS, rotas, TCP/UDP, HTTP, tráfego e redundância, em 10 mundos.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tern.net: a andorinha-do-mar Tern sobre um arquipélago de ilhas geométricas ligadas por rotas">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/tern.css">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="./" aria-label="Tern.net">
+    <img src="img/icone.svg" alt="" width="36" height="36">
+    <span>Tern<span class="ponto">.</span>net</span>
+  </a>
+  <nav aria-label="Seções" data-t-aria="secoes">
+    <ul>
+      <li><a href="#jornada" data-t="navJornada">Jornada</a></li>
+      <li><a href="#ementa" data-t="navEmenta">Ementa</a></li>
+      <li><a href="#missao" data-t="navMissao">Missão</a></li>
+      <li><a href="#personagens" data-t="navPersonagens">Personagens</a></li>
+    </ul>
+  </nav>
+  <div class="ajustes">
+    <button type="button" id="btn-movimento" class="btn-icone" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-pausa"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-play"><path d="M7 5l12 7-12 7z"/></svg>
+      <span data-t="pausar">Pausar animação</span>
+    </button>
+    <button type="button" id="btn-idioma" class="btn-idioma" lang="en" aria-label="EN, read in English">EN</button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <section class="heroi" aria-labelledby="titulo">
+    <div class="heroi-texto">
+      <p class="kicker" data-t="kicker">Code Fauna · Redes de computadores</p>
+      <h1 id="titulo">Tern<span class="ponto">.</span>net</h1>
+      <p class="slogan" lang="en">Everything is connected.</p>
+      <p class="lead" data-t="lead">Um arquipélago depende da circulação de mensagens para manter suas comunidades conectadas. Com a andorinha-do-mar Tern, você vai estabelecer caminhos, diagnosticar interrupções e entender o que acontece entre a origem e o destino de uma requisição.</p>
+      <div class="acoes">
+        <a class="btn btn-primario" href="#ementa" data-t="verEmenta">Ver a ementa</a>
+        <a class="btn btn-fantasma" href="https://yucavalcante.com/code-fauna/" data-t="conhecerCF">Conhecer a Code Fauna</a>
+      </div>
+      <p class="status"><span class="sinal" aria-hidden="true"></span><span data-t="status">Em construção: o jogo ainda não é jogável. Esta página apresenta o que será ensinado.</span></p>
+    </div>
+
+    <figure class="mapa" aria-labelledby="mapa-legenda">
+      <div id="mapa" class="mapa-svg"></div>
+      <figcaption id="mapa-legenda">
+        <span data-t="mapaLegenda">Mapa do arquipélago: cada ilha é um mundo. Toque numa ilha para ver o que ela ensina.</span>
+        <span class="aviso-sim" data-t="mapaSim">As mensagens e falhas do mapa são simuladas e não representam medições reais.</span>
+      </figcaption>
+      <div class="rastro" aria-hidden="true">
+        <p class="rastro-titulo" data-t="rastro">Rastro de mensagens · simulado</p>
+        <ol id="rastro-lista"></ol>
+      </div>
+    </figure>
+  </section>
+
+  <section id="jornada" class="secao" aria-labelledby="jornada-titulo">
+    <p class="kicker" data-t="jornadaKicker">Narrativa</p>
+    <h2 id="jornada-titulo" data-t="jornadaTitulo">A jornada em quatro atos</h2>
+    <p class="intro" data-t="jornadaIntro">Ilhas são nós, rotas são enlaces e mensagens são tráfego. Ao longo de quatro atos, o arquipélago passa de ilhas isoladas a uma rede que se recupera de falhas.</p>
+    <ol id="atos" class="atos"></ol>
+  </section>
+
+  <section id="ementa" class="secao secao-clara" aria-labelledby="ementa-titulo">
+    <p class="kicker" data-t="ementaKicker">Currículo</p>
+    <h2 id="ementa-titulo" data-t="ementaTitulo">Ementa: 10 mundos</h2>
+    <p class="intro" data-t="ementaIntro">Cada mundo começa com um diagnóstico opcional, apresenta um exemplo guiado e avança para exercícios de aplicação. Para concluir, é preciso resolver uma tarefa autônoma e uma variante de transferência. XP e conquistas celebram, mas não substituem esses critérios.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por ato" data-t-aria="filtrar">
+      <button type="button" class="filtro" data-ato="0" aria-pressed="true" data-t="todos">Todos</button>
+      <button type="button" class="filtro" data-ato="1" aria-pressed="false">1</button>
+      <button type="button" class="filtro" data-ato="2" aria-pressed="false">2</button>
+      <button type="button" class="filtro" data-ato="3" aria-pressed="false">3</button>
+      <button type="button" class="filtro" data-ato="4" aria-pressed="false">4</button>
+    </div>
+    <p id="filtro-anuncio" class="sr" aria-live="polite"></p>
+    <ol id="mundos" class="mundos"></ol>
+  </section>
+
+  <section id="missao" class="secao" aria-labelledby="missao-titulo">
+    <p class="kicker" data-t="missaoKicker">Como se joga</p>
+    <h2 id="missao-titulo" data-t="missaoTitulo">O ciclo de uma missão</h2>
+    <p class="intro" data-t="missaoIntro">Toda missão segue o mesmo percurso. A primeira tentativa registra uma previsão antes de revelar o resultado, e o feedback mostra em que etapa o raciocínio se desviou.</p>
+    <ol id="ciclo" class="ciclo"></ol>
+
+    <article class="referencia" aria-labelledby="ref-titulo">
+      <div class="referencia-ilustra" aria-hidden="true">
+        <svg viewBox="0 0 320 180" class="ilha-isolada">
+          <g class="enlace-ok"><line x1="60" y1="120" x2="160" y2="60"/><line x1="160" y1="60" x2="260" y2="120"/></g>
+          <line class="enlace-quebrado" x1="60" y1="120" x2="260" y2="120"/>
+          <g class="ilha-mini"><polygon points="60,100 78,110 78,130 60,140 42,130 42,110"/></g>
+          <g class="ilha-mini"><polygon points="160,40 178,50 178,70 160,80 142,70 142,50"/></g>
+          <g class="ilha-mini alerta"><polygon points="260,100 278,110 278,130 260,140 242,130 242,110"/></g>
+          <text x="160" y="160" class="rotulo-mini">?</text>
+          <rect class="pacote-mini" x="-5" y="-5" width="10" height="10"/>
+        </svg>
+      </div>
+      <div>
+        <p class="kicker" data-t="refKicker">Missão de referência</p>
+        <h3 id="ref-titulo" data-t="refTitulo">A ilha isolada</h3>
+        <p data-t="refTexto">Uma aplicação não responde para os habitantes de uma ilha. A simulação mostra o estado dos enlaces, a resolução DNS e a resposta do serviço. Você verifica o caminho, compara o acesso por nome e por endereço, localiza a camada da falha, altera só o necessário e testa de novo.</p>
+        <p data-t="refTransf"><strong>Transferência:</strong> no segundo cenário o DNS está correto e o serviço está fora do ar. A correção anterior não serve: é preciso investigar de novo, com novas evidências.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="personagens" class="secao secao-clara" aria-labelledby="personagens-titulo">
+    <p class="kicker" data-t="persKicker">Personagens</p>
+    <h2 id="personagens-titulo" data-t="persTitulo">Quem você encontra no arquipélago</h2>
+    <ul id="lista-personagens" class="personagens"></ul>
+  </section>
+
+  <section class="secao secao-final" aria-labelledby="final-titulo">
+    <div class="duas">
+      <div>
+        <p class="kicker" data-t="finalKicker">Projeto final</p>
+        <h2 id="final-titulo" data-t="finalTitulo">Uma rede inteira para o arquipélago</h2>
+        <p data-t="finalTexto">Construir e justificar uma topologia com plano de endereçamento, serviços, o caminho de uma requisição e redundância. Depois, simular uma falha de enlace e uma falha de serviço e entregar o diagnóstico com a evidência da recuperação.</p>
+      </div>
+      <div>
+        <p class="kicker" data-t="princKicker">Princípios</p>
+        <h2 data-t="princTitulo">Feito para todo mundo</h2>
+        <ul class="principios">
+          <li data-t="princ1">Grátis, open source e em português e inglês.</li>
+          <li data-t="princ2">Mapa com alternativa em lista e tabela, comandos sem arrastar e teclado em tudo.</li>
+          <li data-t="princ3">Animações com controle de pausa; sons sempre opcionais e repetidos em texto.</li>
+          <li data-t="princ4">Errar não tira progresso: pistas graduais e nova tentativa sempre.</li>
+          <li data-t="princ5">O laboratório é didático: não é uma ferramenta para redes reais.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p class="rodape-cf"><span data-t="parteDe">Um jogo da</span> <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+  <p class="rodape-slogan" lang="en">Different worlds. Different languages. One journey.</p>
+  <p><a href="https://github.com/YUCAVALCANTE/tern-net" data-t="codigo">Código-fonte no GitHub</a></p>
+</footer>
+
+<noscript><p class="sem-js">A ementa completa aparece com JavaScript ativado. · The full syllabus needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
