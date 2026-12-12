@@ -47,7 +47,12 @@ node testes/e2e/pagina.cjs         # navegador + acessibilidade (com o servidor 
 
 ## Licença
 
-Ainda não definida para este jogo (decisão pendente no documento mestre). As fontes em `fontes/` seguem a SIL Open Font License 1.1.
+- Código: [AGPL-3.0](LICENSE). Pode estudar, modificar e redistribuir, mas quem publicar uma cópia ou versão modificada, mesmo só hospedando num site, precisa manter o código aberto sob a mesma licença.
+- Textos educacionais (ementa e textos da página) e arte original (`img/`): [CC BY-NC-SA 4.0](LICENSE-CONTEUDO). Use em aulas e projetos sem fins lucrativos, citando a fonte. Uso comercial não é permitido.
+- Nomes e logos da Code Fauna e do Tern.net: [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
+- Fontes em `fontes/`: SIL Open Font License 1.1.
+
+Licenças definidas pela [decisão 0009](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) da Code Fauna.
 
 ---
 
@@ -57,4 +62,4 @@ Ainda não definida para este jogo (decisão pendente no documento mestre). As f
 
 **Status:** not playable yet. This first release is the course page: the animated archipelago map (each island is a world), the four-act journey, the syllabus of the 10 worlds (Nodes, Layers, Address, Names, Routes, Transport, Web, Traffic, Balance, Network), the mission loop, the reference mission, the characters and the final project.
 
-Plain HTML, CSS and JavaScript, no build step. Every text lives in both languages. The map simulates fewest-hop routing and link failures; nothing on it is a real measurement. Run `python3 -m http.server 8765` to try it locally. License not yet defined.
+Plain HTML, CSS and JavaScript, no build step. Every text lives in both languages. The map simulates fewest-hop routing and link failures; nothing on it is a real measurement. Run `python3 -m http.server 8765` to try it locally. Code under AGPL-3.0, educational text and original art under CC BY-NC-SA 4.0, names and logos under the Code Fauna brand policy.
