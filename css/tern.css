@@ -41,6 +41,8 @@ img, svg { display: block; }
   background: rgba(19, 44, 61, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(242, 244, 239, .08);
 }
+.voltar-cf { font: 700 .85rem/1 var(--titulo); color: var(--ceu-txt); text-decoration: none; white-space: nowrap; padding: .55em .9em; border-radius: 999px; border: 1px solid rgba(242, 244, 239, .18); transition: color .2s, border-color .2s; }
+.voltar-cf:hover { color: var(--espuma); border-color: var(--ceu); }
 .marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 700 1.25rem var(--titulo); letter-spacing: -.02em; }
 .topo nav { margin-left: auto; }
 .topo nav ul { display: flex; gap: .3rem; list-style: none; margin: 0; padding: 0; }
@@ -302,6 +304,7 @@ html.sem-movimento .pacote-mini { offset-distance: 50%; }
   html { font-size: 16px; }
   .btn-icone span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .btn-icone { width: 40px; justify-content: center; padding: 0; }
+  .voltar-cf .vt { display: none; }
   .atos, .personagens { grid-template-columns: 1fr; }
   .ciclo { grid-template-columns: 1fr; gap: .6rem; }
   .ciclo::before { left: 31px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
