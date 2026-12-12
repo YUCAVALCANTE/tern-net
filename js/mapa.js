@@ -3,6 +3,8 @@
 // com menos saltos (busca em largura). De tempos em tempos um enlace cai e as rotas mudam.
 // Tudo é simulado e didático: não há medição real aqui.
 
+import { tern } from './arte.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 
 // Posições num viewBox de 1000 x 640 (mesma ordem dos mundos).
@@ -118,15 +120,10 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
 
   const gPacotes = el('g', { class: 'pacotes', 'aria-hidden': 'true' }, svg);
 
-  // A andorinha: só triângulos, como pede a direção de arte.
+  // A andorinha (arte facetada de arte.js), com as asas batendo.
   const ave = el('g', { class: 'tern', 'aria-hidden': 'true' }, svg);
   const aveInt = el('g', { class: 'tern-int' }, ave);
-  el('polygon', { points: '-4,0 -26,-6 -18,0 -26,6', class: 'tern-cauda' }, aveInt);
-  el('polygon', { points: '-6,0 2,-26 8,-2', class: 'tern-asa asa-cima' }, aveInt);
-  el('polygon', { points: '-6,0 2,26 8,2', class: 'tern-asa asa-baixo' }, aveInt);
-  el('polygon', { points: '-10,-4 14,0 -10,4', class: 'tern-corpo' }, aveInt);
-  el('polygon', { points: '6,-3 12,-3 12,0 6,0', class: 'tern-cabeca' }, aveInt);
-  el('polygon', { points: '14,-1 24,1 14,2', class: 'tern-bico' }, aveInt);
+  aveInt.innerHTML = `<g transform="scale(.5)">${tern({ bater: 0.62 })}</g>`;
 
   alvo.appendChild(svg);
   // Descrição de cada ilha (mundo e competência), lida depois do nome por leitores de tela.
@@ -273,7 +270,7 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
     // A andorinha acompanha uma mensagem, um pouco acima dela, com suavidade.
     if (aveDe) {
       const { x, y } = pos(aveDe);
-      const alvoX = x - 6; const alvoY = y - 34;
+      const alvoX = x - 4; const alvoY = y - 40;
       const dx = alvoX - aveX; const dy = alvoY - aveY;
       aveX += dx * Math.min(1, dt * 3.2);
       aveY += dy * Math.min(1, dt * 3.2);
@@ -290,10 +287,15 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
   }
 
   function desenharAve() {
+    // Vira para o lado do voo e inclina no máximo 22°, como uma ave de verdade (não gira de cabeça para baixo).
     const graus = (aveAng * 180) / Math.PI;
     const espelho = Math.abs(graus) > 90 ? -1 : 1;
-    const g = espelho < 0 ? graus + 180 : graus;
-    ave.setAttribute('transform', `translate(${aveX.toFixed(1)} ${aveY.toFixed(1)}) rotate(${g.toFixed(0)}) scale(${1.35 * espelho} 1.35)`);
+    // Com o espelho, o ângulo visual é 180° - θ; sem ele, é θ.
+    let teta = espelho < 0 ? 180 - graus : graus;
+    while (teta > 180) teta -= 360;
+    while (teta < -180) teta += 360;
+    teta = Math.max(-22, Math.min(22, teta));
+    ave.setAttribute('transform', `translate(${aveX.toFixed(1)} ${aveY.toFixed(1)}) scale(${espelho} 1) rotate(${teta.toFixed(0)})`);
   }
 
   function cenaParada() {
@@ -316,12 +318,14 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
     if (pacotes.some((p) => p.parado)) { pacotes.forEach((p) => p.forma.remove()); pacotes = []; aveDe = null; }
     rodando = true; ultimo = 0;
     svg.classList.remove('parado');
+    if (svg.unpauseAnimations) svg.unpauseAnimations();
     raf = requestAnimationFrame(passo);
   }
   function parar() {
     rodando = false;
     cancelAnimationFrame(raf);
     svg.classList.add('parado');
+    if (svg.pauseAnimations) { svg.pauseAnimations(); svg.setCurrentTime(0); }
     cenaParada();
   }
 
