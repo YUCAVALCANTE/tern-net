@@ -1,0 +1,47 @@
+// Gerado por ferramentas/gerar_sw.py. Não edite à mão.
+// Deixa o Tern.net disponível sem internet depois da primeira visita.
+// Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
+const VERSAO = 'tern-net-477e691e99';
+const BASICO = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "css/fontes.css",
+  "css/tern.css",
+  "js/app.js",
+  "js/ementa.js",
+  "js/i18n.js",
+  "js/mapa.js",
+  "fontes/atkinson-hyperlegible-latin-400-normal.woff2",
+  "fontes/atkinson-hyperlegible-latin-700-normal.woff2",
+  "fontes/ibm-plex-mono-latin-500-normal.woff2",
+  "fontes/space-grotesk-latin-500-normal.woff2",
+  "fontes/space-grotesk-latin-700-normal.woff2",
+  "img/apple-touch-icon.png",
+  "img/favicon-48.png",
+  "img/icone-192.png",
+  "img/icone-512.png",
+  "img/icone-mascaravel.png",
+  "img/icone.svg"
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(BASICO)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request)
+      .then((r) => {
+        if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(e.request, copia)); }
+        return r;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
+  );
+});
