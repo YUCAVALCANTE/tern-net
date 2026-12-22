@@ -111,4 +111,105 @@ function rotas(def, ctx) {
   };
 }
 
-export const TIPOS_TRAFEGO = { subrede, rotas };
+// =====================================================================
+// Transporte: mandar N pacotes por um enlace que perde alguns. UDP segue em frente; TCP espera o
+// recibo (ACK) e reenvia o que se perdeu. Mostra o que chegou, o que se perdeu e quanto tempo levou.
+//   def: { pacotes, perda (0–1), semente, rtt (ms), protocolos?: ['udp','tcp'] }
+// =====================================================================
+function transporte(def, ctx) {
+  const n = def.pacotes || 20, perda = def.perda ?? 0.2, rtt = def.rtt ?? 40;
+  const protos = def.protocolos || ['udp', 'tcp'];
+  let enviado = false;
+  const raias = {};
+  const resumo = h('dl', { class: 'tr-resumo' });
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  // os mesmos sorteios para os dois: a diferença é só o protocolo
+  const sorteio = M.rng(def.semente || 7);
+  const tentativas = [];
+  for (let i = 0; i < n; i++) { let k = 1; while (sorteio() < perda && k < 6) k++; tentativas.push(k); }
+  const perdidosUdp = tentativas.filter(k => k > 1).length;
+  const reenvios = tentativas.reduce((a, k) => a + k - 1, 0);
+  const NOME = { udp: 'UDP', tcp: 'TCP' };
+  const SUB = { udp: L('manda e não confere', 'sends and never checks'), tcp: L('confere o recibo e reenvia', 'checks the receipt and resends') };
+  protos.forEach(pr => {
+    const fila = h('ol', { class: 'tr-pacotes', 'aria-hidden': 'true' }, tentativas.map((k, i) => h('li', { class: 'tr-p' }, h('span', {}, String(i + 1)))));
+    raias[pr] = { fila, el: h('div', { class: `tr-raia tr-${pr}` }, h('p', { class: 'tr-nome' }, h('b', {}, NOME[pr]), ` · ${SUB[pr]}`), fila) };
+  });
+  const enviar = h('button', { class: 'btn primario', type: 'button', onclick: () => {
+    if (enviado) return;
+    enviado = true; enviar.disabled = true;
+    const lento = !document.documentElement.classList.contains('sem-movimento') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    protos.forEach(pr => [...raias[pr].fila.children].forEach((li, i) => {
+      const k = tentativas[i];
+      const marcar = () => {
+        if (pr === 'udp') li.classList.add(k > 1 ? 'perdido' : 'chegou');
+        else { li.classList.add('chegou'); if (k > 1) { li.classList.add('reenviado'); li.dataset.vezes = `×${k}`; } }
+      };
+      if (lento) setTimeout(marcar, 60 * i + (pr === 'tcp' ? 120 * (k - 1) : 0)); else marcar();
+    }));
+    const tempoUdp = Math.round(rtt / 2 + n * 2), tempoTcp = Math.round(rtt / 2 + n * 2 + reenvios * rtt);
+    const linhas = [];
+    if (raias.udp) linhas.push([L('UDP: chegaram', 'UDP: arrived'), `${n - perdidosUdp} ${L('de', 'of')} ${n}`], [L('UDP: tempo', 'UDP: time'), `${tempoUdp} ms`]);
+    if (raias.tcp) linhas.push([L('TCP: chegaram', 'TCP: arrived'), `${n} ${L('de', 'of')} ${n}`], [L('TCP: reenvios', 'TCP: resends'), String(reenvios)], [L('TCP: tempo', 'TCP: time'), `${tempoTcp} ms`]);
+    limpar(resumo).append(...linhas.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))));
+    limpar(ret).append(h('p', { class: 'ok' }, L(`Com ${Math.round(perda * 100)}% de perda: o UDP perdeu ${perdidosUdp} pacotes e terminou rápido; o TCP entregou todos, mas precisou de ${reenvios} reenvios.`, `With ${Math.round(perda * 100)}% loss: UDP lost ${perdidosUdp} packets and finished fast; TCP delivered them all, but needed ${reenvios} resends.`)));
+    anunciar(L(`Envio concluído. UDP perdeu ${perdidosUdp}; TCP reenviou ${reenvios}.`, `Sending done. UDP lost ${perdidosUdp}; TCP resent ${reenvios}.`));
+    ctx.aoMeta();
+  } }, L(`Enviar ${n} pacotes`, `Send ${n} packets`));
+  return {
+    el: h('div', { class: 'bancada-transporte' }, seloSim(),
+      h('p', { class: 'small' }, L(`Enlace com ${Math.round(perda * 100)}% de perda e ida e volta de ${rtt} ms.`, `Link with ${Math.round(perda * 100)}% loss and a ${rtt} ms round trip.`)),
+      h('div', { class: 'tr-mar' }, ...protos.map(pr => raias[pr].el)),
+      h('div', { class: 'acoes esq' }, enviar), resumo, ret),
+    pronta: () => enviado,
+  };
+}
+
+// =====================================================================
+// Fila: pedidos chegando a um porto com capacidade de atender X por segundo. Quanto mais perto da
+// capacidade, mais a fila cresce (modelo M/M/1). Arraste a capacidade até a espera caber na meta.
+//   def: { chegadas (por s), capacidade, min, max, passo, meta: { tipo: 'espera', maxMs } | { tipo: 'observar' } }
+// =====================================================================
+function filaB(def, ctx) {
+  let cap = def.capacidade;
+  const tipo = def.meta?.tipo || 'observar';
+  let feita = tipo === 'observar';
+  const id = novoId('fi');
+  const barcos = h('div', { class: 'fi-porto', 'aria-hidden': 'true' });
+  const info = h('dl', { class: 'tr-resumo fi-info' });
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  const saida = h('output', { class: 'sr-pref', for: `${id}-c` });
+  function desenhar() {
+    const { rho, tempo } = M.fila(def.chegadas, cap);
+    const ms = tempo === Infinity ? Infinity : tempo * 1000;
+    const naFila = rho >= 1 ? 24 : Math.min(24, Math.round(rho * rho / (1 - rho)));
+    limpar(barcos).append(
+      h('div', { class: 'fi-cais' }, h('span', { class: 'fi-servidor' }), h('span', { class: 'fi-rot' }, L('cais', 'dock'))),
+      h('ol', { class: `fi-fila${rho >= 1 ? ' transborda' : rho > .85 ? ' cheia' : ''}` }, Array.from({ length: naFila }, (_, i) => h('li', { class: 'fi-pac' }))),
+      h('div', { class: 'fi-medidor' }, h('span', { class: 'fi-uso' })));
+    barcos.querySelector('.fi-uso').style.width = `${Math.min(100, rho * 100).toFixed(0)}%`;
+    limpar(info).append(...[[L('Chegam', 'Arriving'), `${f(def.chegadas, 0)}/s`], [L('Capacidade', 'Capacity'), `${f(cap, 0)}/s`],
+      [L('Ocupação', 'Utilisation'), `${f(Math.min(rho, 9.99) * 100, 0)}%`], [L('Tempo no porto', 'Time at port'), ms === Infinity ? L('sem fim (fila cresce)', 'endless (queue grows)') : `${f(ms, 0)} ms`],
+      [L('Na fila (média)', 'Queued (average)'), rho >= 1 ? '∞' : f(rho * rho / (1 - rho), 1)]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))));
+    saida.textContent = `${f(cap, 0)}/s`;
+  }
+  const controle = h('div', { class: 'sr-controle' },
+    h('label', { for: `${id}-c` }, L('Capacidade do porto (pedidos por segundo)', 'Port capacity (requests per second)')),
+    h('input', { id: `${id}-c`, type: 'range', min: def.min ?? def.chegadas, max: def.max ?? def.chegadas * 3, step: def.passo ?? 5, value: cap, oninput: e => { cap = Number(e.target.value); desenhar(); limpar(ret); } }),
+    saida);
+  const conferir = tipo === 'observar' ? null : h('button', { class: 'btn alt', type: 'button', onclick: () => {
+    if (feita) return;
+    const ms = M.fila(def.chegadas, cap).tempo * 1000;
+    if (ms <= def.meta.maxMs + 1e-9) { feita = true; limpar(ret).append(h('p', { class: 'ok' }, L(`Com ${f(cap, 0)}/s, cada pedido passa ${f(ms, 0)} ms no porto: dentro da meta de ${def.meta.maxMs} ms.`, `At ${f(cap, 0)}/s, each request spends ${f(ms, 0)} ms at the port: within the ${def.meta.maxMs} ms goal.`))); ctx.aoMeta(); }
+    else { limpar(ret).append(h('p', {}, L(`Ainda ${ms === Infinity ? 'sem fim' : `${f(ms, 0)} ms`}: a meta é ${def.meta.maxMs} ms. Aumente a capacidade.`, `Still ${ms === Infinity ? 'endless' : `${f(ms, 0)} ms`}: the goal is ${def.meta.maxMs} ms. Raise the capacity.`))); ctx.aoErro?.('fila:lenta'); }
+  } }, t('conferir'));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-fila' }, seloSim(), barcos, controle, info,
+      def.meta?.maxMs ? h('p', { class: 'small' }, L(`Meta: cada pedido passa no máximo ${def.meta.maxMs} ms no porto.`, `Goal: each request spends at most ${def.meta.maxMs} ms at the port.`)) : null,
+      conferir ? h('div', { class: 'acoes esq' }, conferir) : null, ret),
+    pronta: () => feita,
+  };
+}
+
+export const TIPOS_TRAFEGO = { subrede, rotas, transporte, fila: filaB };

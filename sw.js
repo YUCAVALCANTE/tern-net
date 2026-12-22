@@ -1,7 +1,7 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-563586a05b';
+const VERSAO = 'tern-net-337382c47a';
 const BASICO = [
   "./",
   "index.html",
@@ -49,11 +49,17 @@ const BASICO = [
   "conteudo/missoes/duas-ilhas-um-servico.json",
   "conteudo/missoes/duas-redes-uma-mascara.json",
   "conteudo/missoes/enderecos-do-arquipelago.json",
+  "conteudo/missoes/latencia-nao-e-vazao.json",
+  "conteudo/missoes/o-cadeado.json",
   "conteudo/missoes/o-caminho-mais-barato.json",
   "conteudo/missoes/o-enlace-que-caiu.json",
   "conteudo/missoes/o-nome-e-o-numero.json",
   "conteudo/missoes/o-ponto-que-derruba.json",
+  "conteudo/missoes/o-porto-congestionado.json",
+  "conteudo/missoes/portas-do-porto.json",
   "conteudo/missoes/quem-cuida-de-que.json",
+  "conteudo/missoes/tcp-ou-udp.json",
+  "conteudo/missoes/uma-requisicao-de-ida-e-volta.json",
   "conteudo/mundos.json"
 ];
 

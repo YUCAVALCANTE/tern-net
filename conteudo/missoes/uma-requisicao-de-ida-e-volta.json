@@ -1,0 +1,635 @@
+{
+ "id": "uma-requisicao-de-ida-e-volta",
+ "mundo": "07",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "Uma requisição de ida e volta",
+  "en": "A round-trip request"
+ },
+ "seo": {
+  "slug": "como-funciona-http-requisicao",
+  "titulo": {
+   "pt": "Como funciona uma requisição HTTP: DNS, TCP, TLS, GET e códigos de status",
+   "en": "How an HTTP request works: DNS, TCP, TLS, GET and status codes"
+  },
+  "descricao": {
+   "pt": "Siga tudo o que acontece entre digitar um endereço e ver a página: DNS, TCP, TLS, o pedido HTTP, os códigos 200, 301, 404 e 500 e o custo em idas e voltas.",
+   "en": "Follow everything between typing an address and seeing the page: DNS, TCP, TLS, the HTTP request, codes 200, 301, 404 and 500 and the cost in round trips."
+  }
+ },
+ "abertura": {
+  "pt": "Já sabemos endereço, nome, rota e transporte. O Beacon quer juntar tudo num só voo: o que acontece, em ordem, quando a Vila digita o endereço do mural e aperta Enter?",
+  "en": "We already know address, name, route and transport. Beacon wants to put it all together in one flight: what happens, in order, when the Village types the board's address and hits Enter?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**HTTP** é a conversa da web: o cliente manda um **pedido** (método, como GET, e caminho, como /mural) e o servidor devolve uma **resposta** com um **código de status** e o conteúdo.",
+    "en": "**HTTP** is the web's conversation: the client sends a **request** (a method, like GET, and a path, like /mural) and the server returns a **response** with a **status code** and the content."
+   },
+   {
+    "pt": "Antes do primeiro GET, a página já pagou várias **idas e voltas** (RTT): DNS, aperto de mão TCP, combinação do TLS. Por isso a distância até o servidor pesa tanto no tempo de abrir um site.",
+    "en": "Before the first GET, the page has already paid several **round trips** (RTT): DNS, TCP handshake, TLS setup. That's why distance to the server weighs so much on how long a site takes to open."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Requisição e resposta",
+     "en": "Request and response"
+    },
+    "def": {
+     "pt": "O pedido do cliente (GET /mural) e o que o servidor devolve (código + conteúdo).",
+     "en": "The client's request (GET /mural) and what the server returns (code + content)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Código de status",
+     "en": "Status code"
+    },
+    "def": {
+     "pt": "Número de três dígitos na resposta: 2xx sucesso, 3xx redirecionamento, 4xx erro do cliente, 5xx erro do servidor.",
+     "en": "Three-digit number in the response: 2xx success, 3xx redirect, 4xx client error, 5xx server error."
+    },
+    "dia": {
+     "pt": "404: página não encontrada.",
+     "en": "404: page not found."
+    }
+   },
+   {
+    "termo": {
+     "pt": "RTT",
+     "en": "RTT"
+    },
+    "def": {
+     "pt": "Tempo de ida e volta de uma mensagem entre cliente e servidor.",
+     "en": "Round-trip time of a message between client and server."
+    },
+    "dia": {
+     "pt": "Do Brasil a um servidor na Europa, uns 200 ms.",
+     "en": "From Brazil to a server in Europe, about 200 ms."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Vila abre **https://mural.farol.exemplo/mural**, com RTT de 50 ms até o Farol.",
+    "en": "The Village opens **https://mural.farol.exemplo/mural**, with a 50 ms RTT to the Lighthouse."
+   },
+   "passos": [
+    {
+     "pt": "DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms sem nenhum dado da página.",
+     "en": "DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms without any page data."
+    },
+    {
+     "pt": "GET e resposta (1 RTT): o mural chega em ~200 ms.",
+     "en": "GET and response (1 RTT): the board arrives in ~200 ms."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Passo",
+      "en": "Step"
+     },
+     {
+      "pt": "Idas e voltas",
+      "en": "Round trips"
+     },
+     {
+      "pt": "Acumulado",
+      "en": "Running total"
+     }
+    ],
+    "linhas": [
+     [
+      "DNS",
+      1,
+      "50 ms"
+     ],
+     [
+      "TCP",
+      1,
+      "100 ms"
+     ],
+     [
+      "TLS",
+      1,
+      "150 ms"
+     ],
+     [
+      "GET → 200 OK",
+      1,
+      "200 ms"
+     ]
+    ],
+    "legenda": {
+     "pt": "Abrir o mural com RTT de 50 ms",
+     "en": "Opening the board with a 50 ms RTT"
+    }
+   },
+   "conclusao": {
+    "pt": "Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT.",
+    "en": "With DNS cached and the connection reused, the next pages cost only 1 RTT."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O site responde “404”. De quem é o erro?",
+    "en": "The site replies “404”. Whose error is it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Do pedido: pediu uma página que não existe",
+      "en": "The request's: it asked for a page that doesn't exist"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 4xx é erro do lado do pedido.",
+      "en": "Right: 4xx is an error on the request side."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Do servidor, que quebrou",
+      "en": "The server's, which crashed"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Servidor quebrado responde 5xx.",
+      "en": "A crashed server replies 5xx."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Da rede",
+      "en": "The network's"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se o servidor respondeu 404, a rede funcionou.",
+      "en": "If the server replied 404, the network worked."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "A Vila digitou **https://mural.farol.exemplo/mural** e apertou Enter. Coloque o voo inteiro na ordem.",
+     "en": "The Village typed **https://mural.farol.exemplo/mural** and hit Enter. Put the whole flight in order."
+    }
+   ],
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Do Enter ao mural",
+     "en": "From Enter to the board"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "**DNS**: descobrir o IP de mural.farol.exemplo",
+       "en": "**DNS**: find the IP of mural.farol.exemplo"
+      },
+      "fb": {
+       "pt": "Sem o IP, não há para onde ir.",
+       "en": "Without the IP, there's nowhere to go."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**TCP**: aperto de mão com 10.0.2.7:443",
+       "en": "**TCP**: handshake with 10.0.2.7:443"
+      },
+      "fb": {
+       "pt": "Com o IP, abre a conexão.",
+       "en": "With the IP, open the connection."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**TLS**: combinar a criptografia e conferir o certificado",
+       "en": "**TLS**: agree on encryption and check the certificate"
+      },
+      "fb": {
+       "pt": "O cadeado vem antes de qualquer dado.",
+       "en": "The padlock comes before any data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**HTTP**: mandar “GET /mural”",
+       "en": "**HTTP**: send “GET /mural”"
+      },
+      "fb": {
+       "pt": "Só agora o pedido de verdade.",
+       "en": "Only now the real request."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Resposta**: “200 OK” e o mural",
+       "en": "**Response**: “200 OK” and the board"
+      },
+      "fb": {
+       "pt": "O servidor responde por último.",
+       "en": "The server replies last."
+      }
+     }
+    ],
+    "inicial": [
+     3,
+     0,
+     4,
+     2,
+     1
+    ],
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "base": {
+     "pt": "Por último",
+     "en": "Last"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro é preciso saber para onde ir.",
+     "en": "First you need to know where to go."
+    },
+    {
+     "pt": "A conexão abre antes do cadeado, e o cadeado antes do pedido.",
+     "en": "The connection opens before the padlock, and the padlock before the request."
+    },
+    {
+     "pt": "Exemplo resolvido: DNS → TCP → TLS → GET → 200 OK.",
+     "en": "Worked example: DNS → TCP → TLS → GET → 200 OK."
+    }
+   ],
+   "regra": {
+    "pt": "Abrir uma página: DNS → TCP → TLS → pedido HTTP → resposta.",
+    "en": "Opening a page: DNS → TCP → TLS → HTTP request → response."
+   }
+  },
+  {
+   "quem": "tern",
+   "pergunta": [
+    {
+     "pt": "Agora a Vila abre o mural de um servidor no continente, com **RTT de 80 ms**, sem nada no cache: DNS, TCP, TLS e o GET, **1 ida e volta cada**. Em quantos ms o mural começa a chegar?",
+     "en": "Now the Village opens the board from a mainland server, with an **80 ms RTT**, nothing cached: DNS, TCP, TLS and the GET, **1 round trip each**. In how many ms does the board start to arrive?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que pesa mais no tempo de abrir uma página pequena?",
+     "en": "What weighs most in opening a small page?"
+    },
+    "opcoes": [
+     {
+      "pt": "o tamanho da página",
+      "en": "the page size"
+     },
+     {
+      "pt": "as idas e voltas antes de começar",
+      "en": "the round trips before it starts"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Uma página pequena chega rápido; são as 4 idas e voltas que somam.",
+     "en": "A small page arrives quickly; it's the 4 round trips that add up."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 320,
+    "tol": 0,
+    "casas": 0,
+    "unidade": "ms",
+    "pergunta": {
+     "pt": "Tempo até o mural começar a chegar",
+     "en": "Time until the board starts to arrive"
+    },
+    "erros": [
+     {
+      "valor": 80,
+      "fb": {
+       "pt": "80 ms é uma ida e volta só. São quatro: DNS, TCP, TLS e GET.",
+       "en": "80 ms is just one round trip. There are four: DNS, TCP, TLS and GET."
+      }
+     },
+     {
+      "valor": 240,
+      "fb": {
+       "pt": "Faltou o próprio GET: são 4 idas e voltas.",
+       "en": "You missed the GET itself: there are 4 round trips."
+      }
+     },
+     {
+      "valor": 160,
+      "fb": {
+       "pt": "Cada passo é uma ida e volta inteira (80 ms), não meia.",
+       "en": "Each step is a whole round trip (80 ms), not half."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Conte as idas e voltas: DNS, TCP, TLS, GET.",
+     "en": "Count the round trips: DNS, TCP, TLS, GET."
+    },
+    {
+     "pt": "Multiplique pela duração de uma ida e volta.",
+     "en": "Multiply by the length of one round trip."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 × 80 ms = **320 ms**.",
+     "en": "Worked example: 4 × 80 ms = **320 ms**."
+    }
+   ],
+   "concluir": {
+    "pt": "Por isso grandes sites usam servidores perto de você (CDN): diminuir o RTT acelera tudo de uma vez.",
+    "en": "That's why big sites use servers near you (CDN): lowering the RTT speeds up everything at once."
+   },
+   "regra": {
+    "pt": "Tempo para começar ≈ número de idas e voltas × RTT. Distância pesa mais que tamanho em páginas pequenas.",
+    "en": "Time to start ≈ number of round trips × RTT. Distance weighs more than size for small pages."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "O painel do Farol registrou estas respostas hoje. Classifique cada **código de status**.",
+     "en": "The Lighthouse panel logged these responses today. Classify each **status code**."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Os códigos do dia",
+     "en": "Today's codes"
+    },
+    "categorias": [
+     {
+      "id": "2",
+      "texto": {
+       "pt": "2xx: deu certo",
+       "en": "2xx: success"
+      }
+     },
+     {
+      "id": "3",
+      "texto": {
+       "pt": "3xx: está em outro lugar",
+       "en": "3xx: it's elsewhere"
+      }
+     },
+     {
+      "id": "4",
+      "texto": {
+       "pt": "4xx: erro do pedido (cliente)",
+       "en": "4xx: request error (client)"
+      }
+     },
+     {
+      "id": "5",
+      "texto": {
+       "pt": "5xx: erro do servidor",
+       "en": "5xx: server error"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**200** OK: o mural foi entregue",
+       "en": "**200** OK: the board was delivered"
+      },
+      "certa": "2",
+      "fb": {
+       "pt": "200 = sucesso.",
+       "en": "200 = success."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**301**: o mural mudou para /mural-novo",
+       "en": "**301**: the board moved to /mural-novo"
+      },
+      "certa": "3",
+      "fb": {
+       "pt": "3xx manda o navegador para outro endereço.",
+       "en": "3xx sends the browser to another address."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**404**: alguém pediu /mural-antigo, que não existe",
+       "en": "**404**: someone asked for /mural-antigo, which doesn't exist"
+      },
+      "certa": "4",
+      "fb": {
+       "pt": "O pedido estava errado: 4xx.",
+       "en": "The request was wrong: 4xx."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**500**: o programa do mural travou ao montar a página",
+       "en": "**500**: the board program crashed while building the page"
+      },
+      "certa": "5",
+      "fb": {
+       "pt": "Defeito no servidor: 5xx.",
+       "en": "Fault on the server: 5xx."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**403**: alguém tentou abrir o painel da Gale sem permissão",
+       "en": "**403**: someone tried to open Gale's panel without permission"
+      },
+      "certa": "4",
+      "fb": {
+       "pt": "Pedido não autorizado: 4xx.",
+       "en": "Unauthorised request: 4xx."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Só o primeiro dígito importa.",
+     "en": "Only the first digit matters."
+    },
+    {
+     "pt": "4 = culpa de quem pediu; 5 = culpa de quem respondeu.",
+     "en": "4 = the asker's fault; 5 = the responder's fault."
+    },
+    {
+     "pt": "Exemplo resolvido: 200 → 2xx; 301 → 3xx; 404 e 403 → 4xx; 500 → 5xx.",
+     "en": "Worked example: 200 → 2xx; 301 → 3xx; 404 and 403 → 4xx; 500 → 5xx."
+    }
+   ],
+   "regra": {
+    "pt": "2xx certo, 3xx mudou de lugar, 4xx pedido errado, 5xx servidor com defeito.",
+    "en": "2xx success, 3xx moved, 4xx bad request, 5xx faulty server."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Numa loja on-line, a equipe recebeu estas respostas nos registros. Classifique.",
+    "en": "At an online shop, the team found these responses in the logs. Classify them."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Os registros da loja",
+    "en": "The shop's logs"
+   },
+   "categorias": [
+    {
+     "id": "2",
+     "texto": {
+      "pt": "2xx: deu certo",
+      "en": "2xx: success"
+     }
+    },
+    {
+     "id": "3",
+     "texto": {
+      "pt": "3xx: está em outro lugar",
+      "en": "3xx: it's elsewhere"
+     }
+    },
+    {
+     "id": "4",
+     "texto": {
+      "pt": "4xx: erro do pedido (cliente)",
+      "en": "4xx: request error (client)"
+     }
+    },
+    {
+     "id": "5",
+     "texto": {
+      "pt": "5xx: erro do servidor",
+      "en": "5xx: server error"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "**302**: depois do login, ir para /minha-conta",
+      "en": "**302**: after login, go to /minha-conta"
+     },
+     "certa": "3",
+     "fb": {
+      "pt": "Redirecionamento: 3xx.",
+      "en": "Redirect: 3xx."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**503**: servidor sobrecarregado na promoção",
+      "en": "**503**: server overloaded during the sale"
+     },
+     "certa": "5",
+     "fb": {
+      "pt": "O servidor não deu conta: 5xx.",
+      "en": "The server couldn't cope: 5xx."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**201**: pedido de compra criado",
+      "en": "**201**: purchase order created"
+     },
+     "certa": "2",
+     "fb": {
+      "pt": "Criado com sucesso: 2xx.",
+      "en": "Created successfully: 2xx."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**401**: tentou ver o carrinho sem entrar na conta",
+      "en": "**401**: tried to see the cart without logging in"
+     },
+     "certa": "4",
+     "fb": {
+      "pt": "Faltou se identificar: 4xx.",
+      "en": "Missing identification: 4xx."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Olhe o primeiro dígito.",
+    "en": "Look at the first digit."
+   },
+   {
+    "pt": "503 começa com 5.",
+    "en": "503 starts with 5."
+   },
+   {
+    "pt": "Exemplo resolvido: 302 → 3xx; 503 → 5xx; 201 → 2xx; 401 → 4xx.",
+    "en": "Worked example: 302 → 3xx; 503 → 5xx; 201 → 2xx; 401 → 4xx."
+   }
+  ],
+  "regra": {
+   "pt": "O primeiro dígito do código já diz onde procurar o problema.",
+   "en": "The code's first digit already says where to look for the problem."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Uma página com RTT de 100 ms, sem cache, com DNS, TCP, TLS e GET: quantos ms até começar a chegar?",
+    "en": "A page with a 100 ms RTT, no cache, with DNS, TCP, TLS and GET: how many ms until it starts arriving?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 400,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 100,
+      "fb": {
+       "pt": "São 4 idas e voltas.",
+       "en": "There are 4 round trips."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Abrir uma página: DNS → TCP → TLS → pedido HTTP → resposta, cada um custando uma ida e volta (RTT). Códigos: 2xx certo, 3xx mudou, 4xx pedido errado, 5xx servidor com defeito.",
+  "en": "Opening a page: DNS → TCP → TLS → HTTP request → response, each costing a round trip (RTT). Codes: 2xx success, 3xx moved, 4xx bad request, 5xx faulty server."
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "id": "o-porto-congestionado",
+ "mundo": "08",
+ "quem": "gale",
+ "titulo": {
+  "pt": "O porto congestionado",
+  "en": "The congested harbour"
+ },
+ "seo": {
+  "slug": "congestionamento-fila-rede",
+  "titulo": {
+   "pt": "Congestionamento e filas em redes: aula grátis com simulação de capacidade",
+   "en": "Congestion and queues in networks: free lesson with capacity simulation"
+  },
+  "descricao": {
+   "pt": "Veja por que a espera explode perto de 100% de uso, como dimensionar a capacidade para uma meta de tempo e o que acontece quando chega mais do que sai.",
+   "en": "See why waiting explodes near 100% utilisation, how to size capacity for a time goal and what happens when more arrives than leaves."
+  }
+ },
+ "abertura": {
+  "pt": "Dia de regata: chegam 90 pedidos por segundo ao mural e o Farol atende 100. Parece folga, mas a fila no cais não para de crescer e o mural está demorando quase um segundo. A Gale não entende: “ainda sobram 10 por segundo!”",
+  "en": "Regatta day: 90 requests per second reach the board and the Lighthouse serves 100. It looks like headroom, but the queue at the dock keeps growing and the board takes almost a second. Gale doesn't get it: “there are still 10 per second spare!”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Pedidos não chegam certinhos, um a cada intervalo: chegam em rajadas. Quando o porto está ocupado, os que chegam esperam na **fila**. Quanto mais perto de 100% de **ocupação**, mais a fila cresce, e cresce **muito** no final.",
+    "en": "Requests don't arrive neatly, one per interval: they come in bursts. When the harbour is busy, new arrivals wait in the **queue**. The closer to 100% **utilisation**, the more the queue grows, and it grows **a lot** at the end."
+   },
+   {
+    "pt": "Num modelo simples (fila M/M/1), o tempo no porto é **1 ÷ (capacidade − chegadas)**. Com 90 chegando e 100 de capacidade: 1 ÷ 10 = 0,1 s. Com 99: 1 s. Com 100 ou mais chegando: a fila cresce sem fim. Isso é **congestionamento**.",
+    "en": "In a simple model (M/M/1 queue), time at the harbour is **1 ÷ (capacity − arrivals)**. With 90 arriving and 100 capacity: 1 ÷ 10 = 0.1 s. With 99: 1 s. With 100 or more arriving: the queue grows forever. That's **congestion**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Ocupação",
+     "en": "Utilisation"
+    },
+    "def": {
+     "pt": "Chegadas ÷ capacidade. 90 de 100 = 90%.",
+     "en": "Arrivals ÷ capacity. 90 of 100 = 90%."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Fila",
+     "en": "Queue"
+    },
+    "def": {
+     "pt": "Pedidos esperando a vez porque o servidor está ocupado. Numa rede, pacotes esperando no roteador.",
+     "en": "Requests waiting their turn because the server is busy. In a network, packets waiting in the router."
+    },
+    "dia": {
+     "pt": "Internet lenta no horário de pico.",
+     "en": "Slow internet at peak time."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Congestionamento",
+     "en": "Congestion"
+    },
+    "def": {
+     "pt": "Quando chega quase tanto (ou mais) do que dá para atender: a espera cresce muito e pacotes são descartados.",
+     "en": "When nearly as much (or more) arrives as can be served: waiting grows a lot and packets get dropped."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O porto do Farol hoje: chegam **90** pedidos por segundo. Arraste a capacidade e veja a fila no cais.",
+    "en": "The Lighthouse harbour today: **90** requests per second arrive. Drag the capacity and watch the queue at the dock."
+   },
+   "passos": [
+    {
+     "pt": "Com 100/s (90% de ocupação), cada pedido passa 100 ms no porto e a fila média tem 8 pedidos.",
+     "en": "At 100/s (90% utilisation), each request spends 100 ms at the port and the average queue holds 8 requests."
+    },
+    {
+     "pt": "Com 120/s (75%), cai para 33 ms e a fila quase some.",
+     "en": "At 120/s (75%), it drops to 33 ms and the queue almost vanishes."
+    }
+   ],
+   "bancada": {
+    "tipo": "fila",
+    "chegadas": 90,
+    "capacidade": 100,
+    "min": 90,
+    "max": 200,
+    "passo": 5,
+    "meta": {
+     "tipo": "observar"
+    }
+   },
+   "conclusao": {
+    "pt": "Os últimos 10% de ocupação custam mais espera que os primeiros 80% juntos.",
+    "en": "The last 10% of utilisation costs more waiting than the first 80% put together."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Chegam 100 pedidos por segundo e o servidor atende 100. A fila…",
+    "en": "100 requests per second arrive and the server serves 100. The queue…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "fica estável, está no limite exato",
+      "en": "stays stable, it's right at the limit"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Qualquer rajada vira fila que nunca é paga: ela cresce sem parar.",
+      "en": "Any burst becomes a queue that's never paid off: it keeps growing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "cresce sem fim",
+      "en": "grows forever"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a 100% não sobra folga para absorver as rajadas.",
+      "en": "Right: at 100% there's no headroom to absorb bursts."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Chegam **90** pedidos por segundo. A meta é cada pedido passar **no máximo 20 ms** no porto. Arraste a capacidade até cumprir a meta.",
+     "en": "**90** requests per second arrive. The goal is each request spends **at most 20 ms** at the port. Drag the capacity until you meet the goal."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para esperar 20 ms, a capacidade precisa ser…",
+     "en": "To wait 20 ms, capacity needs to be…"
+    },
+    "opcoes": [
+     {
+      "pt": "um pouco acima de 90, tipo 95",
+      "en": "a bit above 90, like 95"
+     },
+     {
+      "pt": "bem acima: uns 140",
+      "en": "well above: about 140"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "20 ms = 0,02 s = 1 ÷ 50. A capacidade precisa sobrar 50 acima das chegadas: 140.",
+     "en": "20 ms = 0.02 s = 1 ÷ 50. Capacity must exceed arrivals by 50: 140."
+    }
+   },
+   "bancada": {
+    "tipo": "fila",
+    "chegadas": 90,
+    "capacidade": 100,
+    "min": 90,
+    "max": 200,
+    "passo": 5,
+    "meta": {
+     "tipo": "espera",
+     "maxMs": 20
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Veja o “Tempo no porto” mudar enquanto arrasta.",
+     "en": "Watch “Time at port” change as you drag."
+    },
+    {
+     "pt": "Tempo = 1 ÷ (capacidade − 90). Para 0,02 s, a diferença precisa ser 50.",
+     "en": "Time = 1 ÷ (capacity − 90). For 0.02 s, the gap must be 50."
+    },
+    {
+     "pt": "Exemplo resolvido: capacidade **140**/s → 1 ÷ 50 = 0,02 s = 20 ms.",
+     "en": "Worked example: capacity **140**/s → 1 ÷ 50 = 0.02 s = 20 ms."
+    }
+   ],
+   "regra": {
+    "pt": "Para uma meta de espera, a capacidade precisa sobrar 1 ÷ meta acima das chegadas.",
+    "en": "For a waiting goal, capacity must exceed arrivals by 1 ÷ goal."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Com capacidade de **100**/s e **95** chegando, quanto tempo cada pedido passa no porto, em ms?",
+     "en": "With **100**/s capacity and **95** arriving, how long does each request spend at the port, in ms?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 200,
+    "tol": 0,
+    "casas": 0,
+    "unidade": "ms",
+    "pergunta": {
+     "pt": "Tempo no porto (ms)",
+     "en": "Time at port (ms)"
+    },
+    "erros": [
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "5 é a folga (100 − 95). O tempo é 1 ÷ 5 segundos.",
+       "en": "5 is the headroom (100 − 95). The time is 1 ÷ 5 seconds."
+      }
+     },
+     {
+      "valor": 0.2,
+      "fb": {
+       "pt": "0,2 está em segundos. Em ms: × 1000.",
+       "en": "0.2 is in seconds. In ms: × 1000."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Folga = 100 − 95.",
+     "en": "Headroom = 100 − 95."
+    },
+    {
+     "pt": "Tempo = 1 ÷ folga, em segundos.",
+     "en": "Time = 1 ÷ headroom, in seconds."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 ÷ 5 = 0,2 s = **200 ms**.",
+     "en": "Worked example: 1 ÷ 5 = 0.2 s = **200 ms**."
+    }
+   ],
+   "concluir": {
+    "pt": "De 90 para 95 chegando (só 5% a mais), a espera dobrou de 100 para 200 ms. Perto do limite, pouco tráfego a mais faz muito estrago.",
+    "en": "From 90 to 95 arriving (just 5% more), the wait doubled from 100 to 200 ms. Near the limit, a little more traffic does a lot of damage."
+   },
+   "regra": {
+    "pt": "Perto de 100% de ocupação, cada pedido a mais aumenta muito a espera.",
+    "en": "Near 100% utilisation, each extra request increases waiting a lot."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "O que a Gale pode fazer no dia da regata, quando a capacidade não dá conta?",
+     "en": "What can Gale do on regatta day, when capacity can't keep up?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aumentar a capacidade ou dividir a carga entre mais servidores",
+       "en": "Raise capacity or split the load across more servers"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: mais folga derruba a espera. Dividir a carga é o Mundo 09.",
+       "en": "Right: more headroom cuts the waiting. Splitting the load is World 09."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Aumentar a fila para caber mais pedidos",
+       "en": "Make the queue bigger to fit more requests"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Fila maior não atende ninguém mais rápido: só aumenta a espera.",
+       "en": "A bigger queue doesn't serve anyone faster: it only increases waiting."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedir para os clientes reenviarem mais vezes",
+       "en": "Ask clients to resend more often"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Reenvio é mais tráfego chegando: piora o congestionamento.",
+       "en": "Resending means more traffic arriving: it worsens congestion."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que derruba o tempo na fórmula 1 ÷ (capacidade − chegadas)?",
+     "en": "What lowers the time in the formula 1 ÷ (capacity − arrivals)?"
+    },
+    {
+     "pt": "Uma fila maior muda a capacidade?",
+     "en": "Does a bigger queue change capacity?"
+    },
+    {
+     "pt": "Exemplo resolvido: subir a capacidade (ou espalhar pedidos por vários servidores) aumenta a folga e corta a espera.",
+     "en": "Worked example: raising capacity (or spreading requests across several servers) increases headroom and cuts waiting."
+    }
+   ],
+   "regra": {
+    "pt": "Congestionamento se resolve com folga: mais capacidade ou menos carga por servidor. Fila maior só esconde o problema.",
+    "en": "Congestion is solved with headroom: more capacity or less load per server. A bigger queue only hides the problem."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Um site de ingressos recebe **400 pedidos por segundo** na abertura das vendas. A meta é cada pedido levar **no máximo 10 ms** no servidor. Arraste a capacidade até cumprir.",
+    "en": "A ticket site gets **400 requests per second** when sales open. The goal is at most **10 ms** per request at the server. Drag the capacity until you meet it."
+   }
+  ],
+  "bancada": {
+   "tipo": "fila",
+   "chegadas": 400,
+   "capacidade": 420,
+   "min": 400,
+   "max": 700,
+   "passo": 10,
+   "meta": {
+    "tipo": "espera",
+    "maxMs": 10
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "10 ms = 0,01 s = 1 ÷ 100.",
+    "en": "10 ms = 0.01 s = 1 ÷ 100."
+   },
+   {
+    "pt": "A capacidade precisa sobrar 100 acima das chegadas.",
+    "en": "Capacity must exceed arrivals by 100."
+   },
+   {
+    "pt": "Exemplo resolvido: 400 + 100 = **500** pedidos/s.",
+    "en": "Worked example: 400 + 100 = **500** requests/s."
+   }
+  ],
+  "regra": {
+   "pt": "A mesma conta dimensiona qualquer servidor: capacidade = chegadas + 1 ÷ espera desejada.",
+   "en": "The same sum sizes any server: capacity = arrivals + 1 ÷ desired wait."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Chegam 50/s e a capacidade é 60/s. Quantos ms cada pedido passa no servidor?",
+    "en": "50/s arrive and capacity is 60/s. How many ms does each request spend at the server?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 100,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "10 é a folga. 1 ÷ 10 s = 100 ms.",
+       "en": "10 is the headroom. 1 ÷ 10 s = 100 ms."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Pedidos chegam em rajadas e esperam na fila. Tempo ≈ 1 ÷ (capacidade − chegadas): perto de 100% de ocupação a espera explode; a 100% ou mais, a fila cresce sem fim. Resolve-se com folga (capacidade ou divisão de carga), não com fila maior.",
+  "en": "Requests arrive in bursts and wait in the queue. Time ≈ 1 ÷ (capacity − arrivals): near 100% utilisation waiting explodes; at 100% or more, the queue grows forever. It's solved with headroom (capacity or load splitting), not a bigger queue."
+ }
+}
