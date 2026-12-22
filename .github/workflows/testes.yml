@@ -22,8 +22,10 @@ jobs:
           node-version: "22"
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js sw.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || exit 1; done
-      - name: Missões geradas a partir do conteúdo
-        run: python ferramentas/gerar_missoes.py --conferir
+      - name: Missões e páginas de aula geradas a partir do conteúdo
+        run: |
+          python ferramentas/gerar_missoes.py --conferir
+          python ferramentas/gerar_aulas.py --conferir
       - name: Ementa, textos, roteamento e contas da rede
         run: node --test testes/ementa.test.mjs testes/logica.test.mjs
       - name: sw.js em dia com os arquivos

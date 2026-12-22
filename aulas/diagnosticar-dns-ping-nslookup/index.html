@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como saber se o problema é DNS ou rede: aula grátis com ping e nslookup · Tern.net</title>
+<meta name="description" content="Aprenda a separar falha de DNS de falha de rede com ping no IP, ping no nome e nslookup, e entenda por que uma mudança de IP demora a chegar a todos.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/diagnosticar-dns-ping-nslookup/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como saber se o problema é DNS ou rede: aula grátis com ping e nslookup">
+<meta property="og:description" content="Aprenda a separar falha de DNS de falha de rede com ping no IP, ping no nome e nslookup, e entenda por que uma mudança de IP demora a chegar a todos.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/diagnosticar-dns-ping-nslookup/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como saber se o problema é DNS ou rede: aula grátis com ping e nslookup",
+  "description": "Aprenda a separar falha de DNS de falha de rede com ping no IP, ping no nome e nslookup, e entenda por que uma mudança de IP demora a chegar a todos.",
+  "url": "https://yucavalcante.com/tern-net/aulas/diagnosticar-dns-ping-nslookup/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "ping",
+   "nslookup"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como saber se o problema é DNS ou rede",
+    "item": "https://yucavalcante.com/tern-net/aulas/diagnosticar-dns-ping-nslookup/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/dns-ou-rede">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Names</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · DNS</p>
+    <h1>Como saber se o problema é DNS ou rede: aula grátis com ping e nslookup</h1>
+    <p class="lead">Aprenda a separar falha de DNS de falha de rede com ping no IP, ping no nome e nslookup, e entenda por que uma mudança de IP demora a chegar a todos.</p>
+    <p><a class="cta" href="../../#/licao/dns-ou-rede">Praticar esta aula jogando: “É o DNS ou é a rede?”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Se você consegue falar com o servidor <strong>pelo IP</strong> mas não <strong>pelo nome</strong>, a rede está boa e o problema é a tradução: <strong>DNS</strong>. Se nem pelo IP responde, o problema é de rede (enlace, rota, endereço).</p>
+      <p>O <strong>nslookup</strong> (ou dig) pergunta só ao DNS, sem mandar nada ao servidor: mostra que IP o nome está dando. Se ele mostra um IP velho, é <strong>cache</strong> com TTL ainda valendo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>ping</dt><dd><p>Manda uma mensagem curta e espera o eco: prova que a rota até o destino funciona.</p><p class="ex"><span>No dia a dia:</span> ping 8.8.8.8</p></dd></div>
+        <div class="termo"><dt>nslookup</dt><dd><p>Pergunta ao DNS que IP corresponde a um nome, sem falar com o servidor do site.</p><p class="ex"><span>No dia a dia:</span> nslookup site.exemplo</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Na Vila: <strong>ping 10.0.2.7</strong> responde; <strong>ping mural.farol.exemplo</strong> diz “nome desconhecido”.</p>
+      <ol>
+        <li>Pelo IP chega: enlace, rota e servidor estão vivos.</li>
+        <li>Pelo nome não: a falha está em traduzir o nome. É DNS.</li>
+      </ol>
+      <p class="conclusao">Testar pelo IP separa as duas metades do problema.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Teste pelo IP e pelo nome. IP ok e nome não: DNS. Nem o IP: rede. O nslookup pergunta só ao DNS. Mudança de DNS demora o TTL antigo para chegar a todos.</p>
+      <ul>
+        <li>IP responde e nome não: é DNS. Nem o IP responde: é rede.</li>
+        <li>Mudança de DNS chega a todos só depois do TTL antigo vencer: baixe o TTL antes de trocar de servidor.</li>
+        <li>“É DNS” só quando o IP responde e o nome não. Se o DNS dá o IP e o IP não responde, procure na rede.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/dns-ou-rede">Jogar “É o DNS ou é a rede?”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to tell whether it&#x27;s DNS or the network: free lesson with ping and nslookup</summary>
+      <div>
+        <p>Learn to separate a DNS failure from a network failure with ping by IP, ping by name and nslookup, and why an IP change takes time to reach everyone.</p>
+        <p>If you can reach the server <strong>by IP</strong> but not <strong>by name</strong>, the network is fine and the problem is the translation: <strong>DNS</strong>. If it doesn&#x27;t answer even by IP, the problem is the network (link, route, address).</p>
+        <p><strong>nslookup</strong> (or dig) asks only DNS, without sending anything to the server: it shows which IP the name is giving. If it shows an old IP, it&#x27;s <strong>cache</strong> with the TTL still valid.</p>
+        <p class="regra">Test by IP and by name. IP ok but name not: DNS. Not even the IP: network. nslookup asks only DNS. A DNS change takes the old TTL to reach everyone.</p>
+        <p><a href="../../#/licao/dns-ou-rede">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li aria-current="page"><span>Mundo 04 · Como saber se o problema é DNS ou rede</span></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

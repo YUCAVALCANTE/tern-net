@@ -44,6 +44,7 @@ for (const [modo, opts] of MODOS) for (const tema of ['light', 'dark']) {
   console.log(`\n== ${modo}, tema ${tema === 'light' ? 'claro' : 'escuro'}`);
   const p = await novaPagina(b, { ...opts, colorScheme: tema, locale: 'pt-BR' });
   await p.goto(BASE + 'ementa/'); await p.waitForTimeout(900); await auditar(p, 'ementa (português)');
+  for (const pg of ['aulas/endereco-ip-mascara-sub-rede/', 'aulas/tcp-vs-udp-diferenca/']) { await p.goto(BASE + pg); await p.waitForTimeout(400); await auditar(p, pg); }
   const idioma = p.locator(IDIOMA_EN + ':visible').first();
   if (await idioma.count()) { await idioma.click(); await p.waitForTimeout(400); await auditar(p, 'ementa (inglês)'); }
   // o jogo: início, uma lição e uma missão com bancada de rede (a primeira missão sempre está liberada)

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Diagnóstico de rede e redundância: aula grátis juntando camadas, rotas e enlaces · Tern.net</title>
+<meta name="description" content="Diagnostique uma ilha sem rede testando de baixo para cima, ache o ponto único de falha e acrescente o enlace que dá redundância gastando o mínimo.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/diagnostico-de-rede-redundancia/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diagnóstico de rede e redundância: aula grátis juntando camadas, rotas e enlaces">
+<meta property="og:description" content="Diagnostique uma ilha sem rede testando de baixo para cima, ache o ponto único de falha e acrescente o enlace que dá redundância gastando o mínimo.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/diagnostico-de-rede-redundancia/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Diagnóstico de rede e redundância: aula grátis juntando camadas, rotas e enlaces",
+  "description": "Diagnostique uma ilha sem rede testando de baixo para cima, ache o ponto único de falha e acrescente o enlace que dá redundância gastando o mínimo.",
+  "url": "https://yucavalcante.com/tern-net/aulas/diagnostico-de-rede-redundancia/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Causa raiz",
+   "Traceroute"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Diagnóstico de rede e redundância",
+    "item": "https://yucavalcante.com/tern-net/aulas/diagnostico-de-rede-redundancia/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-ilha-isolada">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 10 · <span lang="en">Network</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Projeto de rede</p>
+    <h1>Diagnóstico de rede e redundância: aula grátis juntando camadas, rotas e enlaces</h1>
+    <p class="lead">Diagnostique uma ilha sem rede testando de baixo para cima, ache o ponto único de falha e acrescente o enlace que dá redundância gastando o mínimo.</p>
+    <p><a class="cta" href="../../#/licao/a-ilha-isolada">Praticar esta aula jogando: “A ilha isolada”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Diagnóstico bom é <strong>método</strong>, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência.</p>
+      <p>Consertar não basta: se uma peça só derrubou a ilha, ela era um <strong>ponto único de falha</strong>. A correção de verdade acrescenta <strong>redundância</strong>, de preferência a mais barata que resolve.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Causa raiz</dt><dd><p>A falha que, consertada, faz os outros sintomas sumirem.</p></dd></div>
+        <div class="termo"><dt>Traceroute</dt><dd><p>Ferramenta que mostra cada roteador do caminho até o destino e onde a rota para.</p><p class="ex"><span>No dia a dia:</span> traceroute 10.0.2.7</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O mapa da Baía: ela se liga ao resto <strong>só pelo Recife</strong>. Derrube o enlace Recife–Baía e veja.</p>
+      <ol>
+        <li>Os enlaces tracejados são pontos únicos de falha.</li>
+        <li>Recife–Baía caído: a Baía fica sem rota para o Farol.</li>
+      </ol>
+      <p class="conclusao">A Baía e o Recife dependem de uma corrente de enlaces únicos. Qualquer um que caia isola alguém.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Diagnóstico: de baixo para cima, até a primeira falha (o traceroute mostra onde a rota para). Consertar é metade: tire o ponto único de falha fechando um anel, com o enlace que protege mais gastando menos.</p>
+      <ul>
+        <li>A primeira camada que falha, de baixo para cima, é a causa raiz; o resto é consequência.</li>
+        <li>Corrente de enlaces únicos se resolve fechando um anel: um enlace bem escolhido protege vários.</li>
+        <li>Ache a ponta da corrente e ligue-a de volta ao resto: um cabo, vários pontos únicos a menos.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-ilha-isolada">Jogar “A ilha isolada”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Network troubleshooting and redundancy: free lesson combining layers, routes and links</summary>
+      <div>
+        <p>Troubleshoot an island with no network by testing bottom-up, find the single point of failure and add the link that gives redundancy at minimum cost.</p>
+        <p>Good troubleshooting is <strong>method</strong>, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence.</p>
+        <p>Fixing isn&#x27;t enough: if a single part took the island down, it was a <strong>single point of failure</strong>. The real fix adds <strong>redundancy</strong>, preferably the cheapest that does the job.</p>
+        <p class="regra">Troubleshooting: bottom-up, to the first failure (traceroute shows where the route stops). Fixing is half of it: remove the single point of failure by closing a ring, with the link that protects most for the least.</p>
+        <p><a href="../../#/licao/a-ilha-isolada">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li aria-current="page"><span>Mundo 10 · Diagnóstico de rede e redundância</span></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Ponto único de falha e redundância em redes: aula grátis com simulação · Tern.net</title>
+<meta name="description" content="Aprenda a achar o ponto único de falha de uma rede, por que a estrela depende do centro e quantos enlaces dão redundância, derrubando enlaces num arquipélago simulado.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/ponto-unico-de-falha-redundancia/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ponto único de falha e redundância em redes: aula grátis com simulação">
+<meta property="og:description" content="Aprenda a achar o ponto único de falha de uma rede, por que a estrela depende do centro e quantos enlaces dão redundância, derrubando enlaces num arquipélago simulado.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/ponto-unico-de-falha-redundancia/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Ponto único de falha e redundância em redes: aula grátis com simulação",
+  "description": "Aprenda a achar o ponto único de falha de uma rede, por que a estrela depende do centro e quantos enlaces dão redundância, derrubando enlaces num arquipélago simulado.",
+  "url": "https://yucavalcante.com/tern-net/aulas/ponto-unico-de-falha-redundancia/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ponto único de falha",
+   "Redundância",
+   "Anel"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Ponto único de falha e redundância em redes",
+    "item": "https://yucavalcante.com/tern-net/aulas/ponto-unico-de-falha-redundancia/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-ponto-que-derruba">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Nodes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Topologia e cliente-servidor</p>
+    <h1>Ponto único de falha e redundância em redes: aula grátis com simulação</h1>
+    <p class="lead">Aprenda a achar o ponto único de falha de uma rede, por que a estrela depende do centro e quantos enlaces dão redundância, derrubando enlaces num arquipélago simulado.</p>
+    <p><a class="cta" href="../../#/licao/o-ponto-que-derruba">Praticar esta aula jogando: “O ponto que derruba”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>ponto único de falha</strong> é uma peça que, se cair sozinha, separa a rede: alguém fica sem rota. Na estrela, o centro é o ponto único de falha de todo mundo.</p>
+      <p><strong>Redundância</strong> é ter outro caminho pronto. Um anel já aguenta qualquer queda de um enlace; uma malha aguenta mais, mas custa mais enlaces. Projetar rede é equilibrar as duas coisas.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Ponto único de falha</dt><dd><p>Enlace ou nó cuja queda, sozinha, deixa parte da rede sem rota.</p><p class="ex"><span>No dia a dia:</span> O único roteador da casa: se ele desliga, nada funciona.</p><p class="ex"><span>No arquipélago:</span> O enlace que é a única ponte até o Recife.</p></dd></div>
+        <div class="termo"><dt>Redundância</dt><dd><p>Ter mais de um caminho (ou peça) para o mesmo destino, para aguentar uma falha.</p><p class="ex"><span>No dia a dia:</span> Ter internet pelo cabo e pelo celular.</p><p class="ex"><span>No arquipélago:</span> Duas rotas diferentes até o Farol.</p></dd></div>
+        <div class="termo"><dt>Anel</dt><dd><p>Topologia em que cada nó liga a dois vizinhos, fechando uma volta. Com n nós, usa n enlaces e aguenta a queda de qualquer um.</p><p class="ex"><span>No dia a dia:</span> Linhas de metrô circulares.</p><p class="ex"><span>No arquipélago:</span> Quatro ilhas em volta, cada uma ligada às duas vizinhas.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quatro ilhas em linha: Mural – Porto – Vila – Farol. Derrube o enlace do meio e veja quem perde o mural.</p>
+      <ol>
+        <li>Na linha, <strong>todo</strong> enlace é ponto único de falha (aparecem tracejados).</li>
+        <li>Derrubar Porto–Vila deixa Vila e Farol sem rota até o Mural.</li>
+      </ol>
+      <p class="conclusao">Uma linha é barata (n − 1 enlaces) e frágil: qualquer queda parte a rede em dois.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Ponto único de falha: o que, caindo sozinho, deixa alguém sem rota. Estrela e linha estão cheias deles; o anel (n enlaces) aguenta qualquer queda de um enlace; malha aguenta mais e custa mais. Redundância é ter outro caminho pronto.</p>
+      <ul>
+        <li>Ilha com um só enlace tem um ponto único de falha: o próprio enlace.</li>
+        <li>Para nenhuma queda de um enlace isolar ninguém, cada nó precisa de dois caminhos: o anel faz isso com n enlaces.</li>
+        <li>Com orçamento de n enlaces para n nós, o anel é o desenho que tira todos os pontos únicos de falha.</li>
+        <li>Para achar o ponto único de falha de alguém, procure onde todos os caminhos até ele se juntam num só.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-ponto-que-derruba">Jogar “O ponto que derruba”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Single point of failure and network redundancy: free lesson with simulation</summary>
+      <div>
+        <p>Learn to find a network&#x27;s single point of failure, why a star depends on its centre and how many links give redundancy, by taking links down in a simulated archipelago.</p>
+        <p>A <strong>single point of failure</strong> is a part that, if it fails on its own, splits the network: someone loses their route. In a star, the centre is everyone&#x27;s single point of failure.</p>
+        <p><strong>Redundancy</strong> is having another path ready. A ring already survives any single link failure; a mesh survives more, but costs more links. Network design is balancing the two.</p>
+        <p class="regra">Single point of failure: whatever, failing alone, leaves someone without a route. Stars and lines are full of them; a ring (n links) survives any single link failure; a mesh survives more and costs more. Redundancy is having another path ready.</p>
+        <p><a href="../../#/licao/o-ponto-que-derruba">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li aria-current="page"><span>Mundo 01 · Ponto único de falha e redundância em redes</span></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

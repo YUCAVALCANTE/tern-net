@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Congestionamento e filas em redes: aula grátis com simulação de capacidade · Tern.net</title>
+<meta name="description" content="Veja por que a espera explode perto de 100% de uso, como dimensionar a capacidade para uma meta de tempo e o que acontece quando chega mais do que sai.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/congestionamento-fila-rede/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Congestionamento e filas em redes: aula grátis com simulação de capacidade">
+<meta property="og:description" content="Veja por que a espera explode perto de 100% de uso, como dimensionar a capacidade para uma meta de tempo e o que acontece quando chega mais do que sai.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/congestionamento-fila-rede/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Congestionamento e filas em redes: aula grátis com simulação de capacidade",
+  "description": "Veja por que a espera explode perto de 100% de uso, como dimensionar a capacidade para uma meta de tempo e o que acontece quando chega mais do que sai.",
+  "url": "https://yucavalcante.com/tern-net/aulas/congestionamento-fila-rede/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ocupação",
+   "Fila",
+   "Congestionamento"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Congestionamento e filas em redes",
+    "item": "https://yucavalcante.com/tern-net/aulas/congestionamento-fila-rede/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-porto-congestionado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Traffic</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Latência, vazão e congestionamento</p>
+    <h1>Congestionamento e filas em redes: aula grátis com simulação de capacidade</h1>
+    <p class="lead">Veja por que a espera explode perto de 100% de uso, como dimensionar a capacidade para uma meta de tempo e o que acontece quando chega mais do que sai.</p>
+    <p><a class="cta" href="../../#/licao/o-porto-congestionado">Praticar esta aula jogando: “O porto congestionado”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Pedidos não chegam certinhos, um a cada intervalo: chegam em rajadas. Quando o porto está ocupado, os que chegam esperam na <strong>fila</strong>. Quanto mais perto de 100% de <strong>ocupação</strong>, mais a fila cresce, e cresce <strong>muito</strong> no final.</p>
+      <p>Num modelo simples (fila M/M/1), o tempo no porto é <strong>1 ÷ (capacidade − chegadas)</strong>. Com 90 chegando e 100 de capacidade: 1 ÷ 10 = 0,1 s. Com 99: 1 s. Com 100 ou mais chegando: a fila cresce sem fim. Isso é <strong>congestionamento</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Ocupação</dt><dd><p>Chegadas ÷ capacidade. 90 de 100 = 90%.</p></dd></div>
+        <div class="termo"><dt>Fila</dt><dd><p>Pedidos esperando a vez porque o servidor está ocupado. Numa rede, pacotes esperando no roteador.</p><p class="ex"><span>No dia a dia:</span> Internet lenta no horário de pico.</p></dd></div>
+        <div class="termo"><dt>Congestionamento</dt><dd><p>Quando chega quase tanto (ou mais) do que dá para atender: a espera cresce muito e pacotes são descartados.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O porto do Farol hoje: chegam <strong>90</strong> pedidos por segundo. Arraste a capacidade e veja a fila no cais.</p>
+      <ol>
+        <li>Com 100/s (90% de ocupação), cada pedido passa 100 ms no porto e a fila média tem 8 pedidos.</li>
+        <li>Com 120/s (75%), cai para 33 ms e a fila quase some.</li>
+      </ol>
+      <p class="conclusao">Os últimos 10% de ocupação custam mais espera que os primeiros 80% juntos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Pedidos chegam em rajadas e esperam na fila. Tempo ≈ 1 ÷ (capacidade − chegadas): perto de 100% de ocupação a espera explode; a 100% ou mais, a fila cresce sem fim. Resolve-se com folga (capacidade ou divisão de carga), não com fila maior.</p>
+      <ul>
+        <li>Para uma meta de espera, a capacidade precisa sobrar 1 ÷ meta acima das chegadas.</li>
+        <li>Perto de 100% de ocupação, cada pedido a mais aumenta muito a espera.</li>
+        <li>Congestionamento se resolve com folga: mais capacidade ou menos carga por servidor. Fila maior só esconde o problema.</li>
+        <li>A mesma conta dimensiona qualquer servidor: capacidade = chegadas + 1 ÷ espera desejada.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-porto-congestionado">Jogar “O porto congestionado”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Congestion and queues in networks: free lesson with capacity simulation</summary>
+      <div>
+        <p>See why waiting explodes near 100% utilisation, how to size capacity for a time goal and what happens when more arrives than leaves.</p>
+        <p>Requests don&#x27;t arrive neatly, one per interval: they come in bursts. When the harbour is busy, new arrivals wait in the <strong>queue</strong>. The closer to 100% <strong>utilisation</strong>, the more the queue grows, and it grows <strong>a lot</strong> at the end.</p>
+        <p>In a simple model (M/M/1 queue), time at the harbour is <strong>1 ÷ (capacity − arrivals)</strong>. With 90 arriving and 100 capacity: 1 ÷ 10 = 0.1 s. With 99: 1 s. With 100 or more arriving: the queue grows forever. That&#x27;s <strong>congestion</strong>.</p>
+        <p class="regra">Requests arrive in bursts and wait in the queue. Time ≈ 1 ÷ (capacity − arrivals): near 100% utilisation waiting explodes; at 100% or more, the queue grows forever. It&#x27;s solved with headroom (capacity or load splitting), not a bigger queue.</p>
+        <p><a href="../../#/licao/o-porto-congestionado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li aria-current="page"><span>Mundo 08 · Congestionamento e filas em redes</span></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
