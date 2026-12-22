@@ -11,3 +11,5 @@ Thumbs.db
 node_modules/
 package-lock.json
 test-results/
+code-fauna/
+__pycache__/

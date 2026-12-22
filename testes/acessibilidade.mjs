@@ -36,15 +36,24 @@ async function novaPagina(b, opts) {
 }
 const MODOS = [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]];
 const IDIOMA_EN = '#btn-idioma';
+const PRIMEIRA = JSON.parse(readFileSync(new URL('../conteudo/mundos.json', import.meta.url), 'utf8')).mundos[0].missoes[0];
 
 // Telas: a página em português e em inglês, nos temas claro e escuro, e a página de erro 404.
 const b = await chromium.launch();
 for (const [modo, opts] of MODOS) for (const tema of ['light', 'dark']) {
   console.log(`\n== ${modo}, tema ${tema === 'light' ? 'claro' : 'escuro'}`);
   const p = await novaPagina(b, { ...opts, colorScheme: tema, locale: 'pt-BR' });
-  await p.goto(BASE); await p.waitForTimeout(900); await auditar(p, 'página (português)');
+  await p.goto(BASE + 'ementa/'); await p.waitForTimeout(900); await auditar(p, 'ementa (português)');
   const idioma = p.locator(IDIOMA_EN + ':visible').first();
-  if (await idioma.count()) { await idioma.click(); await p.waitForTimeout(400); await auditar(p, 'página (inglês)'); }
+  if (await idioma.count()) { await idioma.click(); await p.waitForTimeout(400); await auditar(p, 'ementa (inglês)'); }
+  // o jogo: início, uma lição e uma missão com bancada de rede (a primeira missão sempre está liberada)
+  await p.goto(BASE); await p.waitForTimeout(900); await auditar(p, 'jogo: início');
+  await p.goto(BASE + '?lang=en#/'); await p.waitForTimeout(700); await auditar(p, 'jogo: início (inglês)');
+  await p.goto(BASE + '#/licao/' + PRIMEIRA); await p.waitForTimeout(600); await auditar(p, 'jogo: lição');
+  await p.evaluate(m => { const s = JSON.parse(localStorage.getItem('tern-net:v1') || '{"v":1}'); s.licoes = { ...(s.licoes || {}), [m]: true }; localStorage.setItem('tern-net:v1', JSON.stringify(s)); }, PRIMEIRA);
+  await p.goto(BASE + '#/missao/' + PRIMEIRA); await p.waitForTimeout(600); await auditar(p, 'jogo: missão');
+  await p.goto(BASE + '#/diario'); await p.waitForTimeout(500); await auditar(p, 'jogo: diário de bordo');
+  await p.goto(BASE + '#/diagnostico'); await p.waitForTimeout(500); await auditar(p, 'jogo: diagnóstico');
   await p.goto(BASE + '404.html'); await p.waitForTimeout(400); await auditar(p, 'página 404');
   await p.context().close();
 }

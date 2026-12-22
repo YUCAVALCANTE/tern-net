@@ -1,0 +1,680 @@
+{
+ "id": "a-carta-em-camadas",
+ "mundo": "02",
+ "quem": "tern",
+ "titulo": {
+  "pt": "A carta em camadas",
+  "en": "The layered letter"
+ },
+ "seo": {
+  "slug": "camadas-osi-tcp-ip-encapsulamento",
+  "titulo": {
+   "pt": "Camadas de rede, OSI, TCP/IP e encapsulamento: aula grátis com exercícios",
+   "en": "Network layers, OSI, TCP/IP and encapsulation: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Entenda o encapsulamento como envelopes dentro de envelopes, o que cada camada do TCP/IP põe na mensagem e por que o modelo OSI não é idêntico ao TCP/IP.",
+   "en": "Understand encapsulation as envelopes inside envelopes, what each TCP/IP layer adds to the message and why the OSI model isn't identical to TCP/IP."
+  }
+ },
+ "abertura": {
+  "pt": "A Tern não leva uma mensagem solta: leva envelopes dentro de envelopes. Cada um foi posto por alguém diferente e serve para uma parte da viagem. Antes de entregar o pedido da Vila ao Farol, vamos montar o pacote na ordem certa.",
+  "en": "Tern doesn't carry a loose message: she carries envelopes inside envelopes. Each one was put on by someone different and serves one part of the journey. Before delivering the Village's request to the Lighthouse, let's pack it in the right order."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Mandar uma mensagem pela rede é dividido em **camadas**: cada uma resolve um problema e confia nas de baixo. A aplicação diz **o quê**; o transporte diz **para qual programa**; a internet diz **para qual endereço**; o acesso à rede leva **até o próximo nó**.",
+    "en": "Sending a message over a network is split into **layers**: each one solves one problem and trusts the ones below. The application says **what**; transport says **to which program**; the internet layer says **to which address**; network access carries it **to the next node**."
+   },
+   {
+    "pt": "Na saída, cada camada põe o seu **cabeçalho** em volta do que recebeu de cima: é o **encapsulamento**, como envelope dentro de envelope. Na chegada, a ordem se inverte e cada camada abre o seu.",
+    "en": "On the way out, each layer puts its **header** around what it got from above: that's **encapsulation**, like an envelope inside an envelope. On arrival, the order reverses and each layer opens its own."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Camada",
+     "en": "Layer"
+    },
+    "def": {
+     "pt": "Uma parte do trabalho de comunicar, com uma responsabilidade só, que usa a camada de baixo e serve a de cima.",
+     "en": "One part of the job of communicating, with a single responsibility, using the layer below and serving the one above."
+    },
+    "dia": {
+     "pt": "Nos correios: quem escreve a carta, quem põe o endereço, quem dirige o caminhão.",
+     "en": "At the post office: who writes the letter, who addresses it, who drives the truck."
+    },
+    "reserva": {
+     "pt": "A Vila escreve o pedido; o Beacon põe o endereço; a Gale cuida do enlace.",
+     "en": "The Village writes the request; Beacon adds the address; Gale handles the link."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Encapsulamento",
+     "en": "Encapsulation"
+    },
+    "def": {
+     "pt": "Cada camada embrulha os dados da camada de cima com o seu **cabeçalho** (informações de controle).",
+     "en": "Each layer wraps the data from the layer above with its own **header** (control information)."
+    },
+    "dia": {
+     "pt": "Pôr a carta num envelope e o envelope numa caixa.",
+     "en": "Putting the letter in an envelope and the envelope in a box."
+    },
+    "reserva": {
+     "pt": "O pedido “GET /mural” vai dentro de quatro envelopes.",
+     "en": "The “GET /board” request goes inside four envelopes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Modelo TCP/IP",
+     "en": "TCP/IP model"
+    },
+    "def": {
+     "pt": "O modelo usado na internet, com 4 camadas: aplicação, transporte, internet e acesso à rede.",
+     "en": "The model used on the internet, with 4 layers: application, transport, internet and network access."
+    },
+    "dia": {
+     "pt": "É o que o seu celular usa de verdade.",
+     "en": "It's what your phone really uses."
+    },
+    "reserva": {
+     "pt": "As quatro camadas do pacote da Tern.",
+     "en": "The four layers of Tern's parcel."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Modelo OSI",
+     "en": "OSI model"
+    },
+    "def": {
+     "pt": "Um modelo de referência com 7 camadas, usado para ensinar e para conversar sobre redes. Não é idêntico ao TCP/IP: algumas camadas dele se juntam numa só no TCP/IP.",
+     "en": "A 7-layer reference model, used for teaching and talking about networks. It isn't identical to TCP/IP: some of its layers merge into one in TCP/IP."
+    },
+    "dia": {
+     "pt": "“Problema de camada 1” quer dizer cabo, sinal, energia.",
+     "en": "“Layer 1 problem” means cable, signal, power."
+    },
+    "reserva": {
+     "pt": "O Beacon usa o OSI no mapa para apontar onde está o defeito.",
+     "en": "Beacon uses OSI on the map to point out where the fault is."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Vila pede o mural ao Farol. Veja os envelopes sendo postos, de dentro para fora.",
+    "en": "The Village asks the Lighthouse for the board. Watch the envelopes go on, from the inside out."
+   },
+   "passos": [
+    {
+     "pt": "Aplicação: o navegador escreve **GET /mural**.",
+     "en": "Application: the browser writes **GET /board**."
+    },
+    {
+     "pt": "Transporte: o TCP põe **porta 80** de destino (o programa do mural no Farol).",
+     "en": "Transport: TCP adds **port 80** as destination (the board program on the Lighthouse)."
+    },
+    {
+     "pt": "Internet: o IP põe **10.0.2.7**, o endereço do Farol.",
+     "en": "Internet: IP adds **10.0.2.7**, the Lighthouse's address."
+    },
+    {
+     "pt": "Acesso à rede: o Wi-Fi põe o endereço do **próximo salto** e manda pelo ar.",
+     "en": "Network access: Wi-Fi adds the **next hop's** address and sends it over the air."
+    }
+   ],
+   "conclusao": {
+    "pt": "No primeiro roteador do caminho, o envelope de fora (o quadro) é aberto e trocado por um novo. O pacote IP de dentro segue igual até o Farol.",
+    "en": "At the first router on the way, the outer envelope (the frame) is opened and replaced with a new one. The IP packet inside stays the same all the way to the Lighthouse."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual camada responde à pergunta “para qual **endereço** vai esta mensagem?”",
+    "en": "Which layer answers “to which **address** is this message going?”"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Aplicação",
+      "en": "Application"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A aplicação diz o que se quer (o mural), não para onde vai.",
+      "en": "The application says what's wanted (the board), not where it goes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Internet (IP)",
+      "en": "Internet (IP)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o endereço IP vai no cabeçalho do pacote.",
+      "en": "Right: the IP address goes in the packet header."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O transporte escolhe o programa (a porta), não a máquina.",
+      "en": "Transport picks the program (the port), not the machine."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Me ajuda a montar o pacote? Ponha os envelopes na ordem em que são **postos**, de dentro (o primeiro) para fora (o último).",
+     "en": "Will you help me pack it? Put the envelopes in the order they're **added**, from the inside (first) to the outside (last)."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual envelope fica **por fora** de todos?",
+     "en": "Which envelope ends up **outside** all the others?"
+    },
+    "opcoes": [
+     {
+      "pt": "o pacote IP, com o endereço",
+      "en": "the IP packet, with the address"
+     },
+     {
+      "pt": "o quadro do enlace (Wi-Fi ou Ethernet)",
+      "en": "the link frame (Wi-Fi or Ethernet)"
+     },
+     {
+      "pt": "os dados da aplicação",
+      "en": "the application data"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O quadro é o último a ser posto e o primeiro a ser aberto: ele só serve para atravessar um enlace, por isso é trocado a cada salto.",
+     "en": "The frame is the last to go on and the first to be opened: it only serves to cross one link, so it's replaced at every hop."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "estilo": "camadas",
+    "titulo": {
+     "pt": "Montar o pacote",
+     "en": "Pack the message"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "**Dados**: o pedido em si, “GET /mural” (aplicação)",
+       "en": "**Data**: the request itself, “GET /board” (application)"
+      },
+      "fb": {
+       "pt": "A mensagem vem primeiro; os envelopes são postos em volta dela.",
+       "en": "The message comes first; the envelopes go around it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Segmento TCP**: põe as portas de origem e destino (transporte)",
+       "en": "**TCP segment**: adds source and destination ports (transport)"
+      },
+      "fb": {
+       "pt": "O transporte embrulha os dados antes de a rede pôr o endereço.",
+       "en": "Transport wraps the data before the network adds the address."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Pacote IP**: põe os endereços de origem e destino (internet)",
+       "en": "**IP packet**: adds source and destination addresses (internet)"
+      },
+      "fb": {
+       "pt": "O endereço IP vai por fora do segmento e por dentro do quadro.",
+       "en": "The IP address goes outside the segment and inside the frame."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Quadro Wi-Fi ou Ethernet**: põe o endereço do próximo salto no enlace (acesso à rede)",
+       "en": "**Wi-Fi or Ethernet frame**: adds the next hop's address on the link (network access)"
+      },
+      "fb": {
+       "pt": "O quadro é o envelope de fora: é trocado a cada enlace.",
+       "en": "The frame is the outer envelope: it's replaced on every link."
+      }
+     }
+    ],
+    "inicial": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "topo": {
+     "pt": "Por dentro: posto primeiro",
+     "en": "Inside: added first"
+    },
+    "base": {
+     "pt": "Por fora: posto por último",
+     "en": "Outside: added last"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O que existe antes de qualquer envelope?",
+     "en": "What exists before any envelope?"
+    },
+    {
+     "pt": "Pense de cima para baixo: aplicação, transporte, internet, acesso à rede.",
+     "en": "Think top-down: application, transport, internet, network access."
+    },
+    {
+     "pt": "Exemplo resolvido: dados → segmento TCP → pacote IP → quadro.",
+     "en": "Worked example: data → TCP segment → IP packet → frame."
+    }
+   ],
+   "regra": {
+    "pt": "Na saída, cada camada embrulha a de cima: dados → segmento → pacote → quadro.",
+    "en": "On the way out, each layer wraps the one above: data → segment → packet → frame."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "O pacote chega ao Recife, que é um roteador no meio do caminho. Para decidir por qual enlace mandar adiante, até qual envelope o Recife precisa abrir?",
+     "en": "The parcel reaches the Reef, a router in the middle of the route. To decide which link to send it on, up to which envelope does the Reef need to open?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O roteador lê o pedido “GET /mural”?",
+     "en": "Does the router read the “GET /board” request?"
+    },
+    "opcoes": [
+     {
+      "pt": "sim, precisa ler tudo para decidir",
+      "en": "yes, it must read everything to decide"
+     },
+     {
+      "pt": "não, só até o endereço IP",
+      "en": "no, only up to the IP address"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Para escolher a rota basta o endereço de destino, que está no cabeçalho IP. O roteador não precisa (nem deveria) olhar o conteúdo.",
+     "en": "To pick the route, the destination address is enough, and it's in the IP header. The router doesn't need to (and shouldn't) look at the content."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Só o quadro: o endereço do enlace basta",
+       "en": "Just the frame: the link address is enough"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O quadro só diz quem é o próximo vizinho, e o vizinho é o próprio Recife. Para saber o destino final, precisa do IP.",
+       "en": "The frame only says who the next neighbour is, and that's the Reef itself. To know the final destination, it needs the IP."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Até o pacote IP: o endereço de destino decide a rota",
+       "en": "Up to the IP packet: the destination address decides the route"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: roteadores trabalham na camada de internet. Depois põem um quadro novo para o próximo enlace.",
+       "en": "Right: routers work at the internet layer. Then they put on a new frame for the next link."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tudo, até o “GET /mural”",
+       "en": "Everything, down to “GET /board”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O pedido é assunto do Farol (aplicação). O roteador só encaminha.",
+       "en": "The request is the Lighthouse's business (application). The router only forwards."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que informação é preciso ter para escolher um caminho?",
+     "en": "What information do you need to pick a path?"
+    },
+    {
+     "pt": "Onde fica o endereço de destino final?",
+     "en": "Where is the final destination address?"
+    },
+    {
+     "pt": "Exemplo resolvido: o Recife tira o quadro, lê o IP de destino (10.0.2.7), escolhe o enlace e põe um quadro novo.",
+     "en": "Worked example: the Reef removes the frame, reads the destination IP (10.0.2.7), picks the link and adds a new frame."
+    }
+   ],
+   "regra": {
+    "pt": "Roteador abre até o pacote IP: o endereço de destino decide a rota; o conteúdo segue fechado.",
+    "en": "A router opens up to the IP packet: the destination address decides the route; the content stays closed."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "No mapa eu uso as **7 camadas do OSI**, mas a Tern fala das **4 do TCP/IP**. Me ajuda a ver qual camada do TCP/IP faz o trabalho de cada camada do OSI?",
+     "en": "On the map I use the **7 OSI layers**, but Tern talks about the **4 TCP/IP layers**. Help me see which TCP/IP layer does the job of each OSI layer?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "OSI dentro do TCP/IP",
+     "en": "OSI inside TCP/IP"
+    },
+    "categorias": [
+     {
+      "id": "app",
+      "texto": {
+       "pt": "Aplicação",
+       "en": "Application"
+      }
+     },
+     {
+      "id": "transp",
+      "texto": {
+       "pt": "Transporte",
+       "en": "Transport"
+      }
+     },
+     {
+      "id": "inter",
+      "texto": {
+       "pt": "Internet (rede)",
+       "en": "Internet (network)"
+      }
+     },
+     {
+      "id": "acesso",
+      "texto": {
+       "pt": "Acesso à rede (enlace e física)",
+       "en": "Network access (link and physical)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "OSI 7 · **Aplicação**",
+       "en": "OSI 7 · **Application**"
+      },
+      "certa": "app",
+      "fb": {
+       "pt": "A aplicação do OSI está dentro da aplicação do TCP/IP.",
+       "en": "OSI application sits inside TCP/IP application."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 6 · **Apresentação** (formato, codificação)",
+       "en": "OSI 6 · **Presentation** (format, encoding)"
+      },
+      "certa": "app",
+      "fb": {
+       "pt": "No TCP/IP, formato e codificação ficam por conta da aplicação.",
+       "en": "In TCP/IP, format and encoding are up to the application."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 5 · **Sessão** (abrir e manter a conversa)",
+       "en": "OSI 5 · **Session** (open and keep the conversation)"
+      },
+      "certa": "app",
+      "fb": {
+       "pt": "O TCP/IP não tem camada de sessão separada: a aplicação cuida disso.",
+       "en": "TCP/IP has no separate session layer: the application handles it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 4 · **Transporte**",
+       "en": "OSI 4 · **Transport**"
+      },
+      "certa": "transp",
+      "fb": {
+       "pt": "Essa é igual nos dois.",
+       "en": "This one matches in both."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 3 · **Rede**",
+       "en": "OSI 3 · **Network**"
+      },
+      "certa": "inter",
+      "fb": {
+       "pt": "A rede do OSI é a camada de internet (IP) do TCP/IP.",
+       "en": "OSI network is the TCP/IP internet (IP) layer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 2 · **Enlace**",
+       "en": "OSI 2 · **Data link**"
+      },
+      "certa": "acesso",
+      "fb": {
+       "pt": "Enlace e física se juntam no acesso à rede.",
+       "en": "Data link and physical merge into network access."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OSI 1 · **Física** (sinal, cabo, rádio)",
+       "en": "OSI 1 · **Physical** (signal, cable, radio)"
+      },
+      "certa": "acesso",
+      "fb": {
+       "pt": "Enlace e física se juntam no acesso à rede.",
+       "en": "Data link and physical merge into network access."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O TCP/IP tem menos camadas: algumas do OSI se juntam.",
+     "en": "TCP/IP has fewer layers: some OSI ones merge."
+    },
+    {
+     "pt": "As três de cima do OSI viram uma; as duas de baixo viram outra.",
+     "en": "The top three OSI layers become one; the bottom two become another."
+    },
+    {
+     "pt": "Exemplo resolvido: 7, 6, 5 → aplicação; 4 → transporte; 3 → internet; 2 e 1 → acesso à rede.",
+     "en": "Worked example: 7, 6, 5 → application; 4 → transport; 3 → internet; 2 and 1 → network access."
+    }
+   ],
+   "concluir": {
+    "pt": "Os dois modelos descrevem o mesmo caminho com divisões diferentes. O OSI ajuda a apontar o defeito (“problema de camada 1”); o TCP/IP é o que roda na internet.",
+    "en": "Both models describe the same journey with different divisions. OSI helps point at the fault (“layer 1 problem”); TCP/IP is what runs on the internet."
+   },
+   "regra": {
+    "pt": "OSI (7) e TCP/IP (4) não são idênticos: aplicação, apresentação e sessão viram aplicação; enlace e física viram acesso à rede.",
+    "en": "OSI (7) and TCP/IP (4) aren't identical: application, presentation and session become application; data link and physical become network access."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tern",
+  "pergunta": [
+   {
+    "pt": "Agora o caminho de volta: o pacote chegou ao Farol. Em que ordem o Farol **abre** os envelopes?",
+    "en": "Now the way back: the parcel has reached the Lighthouse. In what order does the Lighthouse **open** the envelopes?"
+   }
+  ],
+  "bancada": {
+   "tipo": "ordenar",
+   "estilo": "camadas",
+   "titulo": {
+    "pt": "Desembrulhar no destino",
+    "en": "Unwrap at the destination"
+   },
+   "itens": [
+    {
+     "texto": {
+      "pt": "**Quadro Wi-Fi ou Ethernet**: põe o endereço do próximo salto no enlace (acesso à rede)",
+      "en": "**Wi-Fi or Ethernet frame**: adds the next hop's address on the link (network access)"
+     },
+     "fb": {
+      "pt": "O primeiro a abrir é o de fora.",
+      "en": "The first to open is the outer one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Pacote IP**: põe os endereços de origem e destino (internet)",
+      "en": "**IP packet**: adds source and destination addresses (internet)"
+     },
+     "fb": {
+      "pt": "Depois do quadro vem o IP.",
+      "en": "After the frame comes IP."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Segmento TCP**: põe as portas de origem e destino (transporte)",
+      "en": "**TCP segment**: adds source and destination ports (transport)"
+     },
+     "fb": {
+      "pt": "O TCP entrega ao programa certo pela porta.",
+      "en": "TCP hands it to the right program by port."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Dados**: o pedido em si, “GET /mural” (aplicação)",
+      "en": "**Data**: the request itself, “GET /board” (application)"
+     },
+     "fb": {
+      "pt": "Os dados são os últimos: é o que o mural lê.",
+      "en": "The data comes last: it's what the board reads."
+     }
+    }
+   ],
+   "inicial": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "topo": {
+    "pt": "Aberto primeiro",
+    "en": "Opened first"
+   },
+   "base": {
+    "pt": "Aberto por último",
+    "en": "Opened last"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Na chegada, a ordem é a inversa da saída.",
+    "en": "On arrival, the order is the reverse of departure."
+   },
+   {
+    "pt": "O envelope de fora é aberto primeiro.",
+    "en": "The outer envelope is opened first."
+   },
+   {
+    "pt": "Exemplo resolvido: quadro → pacote IP → segmento TCP → dados.",
+    "en": "Worked example: frame → IP packet → TCP segment → data."
+   }
+  ],
+  "regra": {
+   "pt": "Na chegada, desencapsula de baixo para cima: quadro → pacote → segmento → dados.",
+   "en": "On arrival, decapsulate bottom-up: frame → packet → segment → data."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "OSI e TCP/IP são o mesmo modelo com nomes diferentes?",
+    "en": "Are OSI and TCP/IP the same model with different names?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, as camadas são as mesmas",
+       "en": "Yes, the layers are the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O OSI tem 7 camadas e o TCP/IP, 4: algumas se juntam.",
+       "en": "OSI has 7 layers and TCP/IP has 4: some merge."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: descrevem o mesmo caminho com divisões diferentes",
+       "en": "No: they describe the same journey with different divisions"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: um é para Wi-Fi e o outro para cabo",
+       "en": "No: one is for Wi-Fi and the other for cable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dois valem para qualquer meio.",
+       "en": "Both apply to any medium."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Cada camada põe o seu cabeçalho em volta do que veio de cima (encapsulamento): dados → segmento (portas) → pacote (IP) → quadro (próximo salto). Roteador abre até o IP. Na chegada, a ordem se inverte. OSI tem 7 camadas, TCP/IP tem 4: não são idênticos.",
+  "en": "Each layer puts its header around what came from above (encapsulation): data → segment (ports) → packet (IP) → frame (next hop). A router opens up to IP. On arrival, the order reverses. OSI has 7 layers, TCP/IP has 4: they aren't identical."
+ }
+}

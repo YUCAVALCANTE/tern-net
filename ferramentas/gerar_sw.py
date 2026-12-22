@@ -8,8 +8,8 @@ import pathlib
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PASTAS = ["css", "js", "fontes", "img"]
-SOLTOS = ["index.html", "manifest.webmanifest"]
+PASTAS = ["css", "js", "fontes", "img", "conteudo"]
+SOLTOS = ["index.html", "ementa/index.html", "manifest.webmanifest"]
 IGNORAR = {"img/og.png"}
 
 

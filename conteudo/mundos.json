@@ -1,0 +1,167 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Nodes",
+   "tema": {
+    "pt": "Topologia e cliente-servidor",
+    "en": "Topology and client-server"
+   },
+   "resumo": {
+    "pt": "Ligar ilhas, reconhecer papéis e achar pontos únicos de falha.",
+    "en": "Join islands, recognise roles and find single points of failure."
+   },
+   "missoes": [
+    "duas-ilhas-um-servico",
+    "o-ponto-que-derruba"
+   ]
+  },
+  {
+   "numero": "02",
+   "nome": "Layers",
+   "tema": {
+    "pt": "Modelos OSI e TCP/IP",
+    "en": "OSI and TCP/IP models"
+   },
+   "resumo": {
+    "pt": "Montar e abrir envelopes de camadas e apontar em qual camada está o defeito.",
+    "en": "Pack and open layer envelopes and point to the layer where the fault is."
+   },
+   "missoes": [
+    "a-carta-em-camadas",
+    "quem-cuida-de-que"
+   ]
+  }
+ ],
+ "atos": [
+  {
+   "no": {
+    "pt": "Ato I",
+    "en": "Act I"
+   },
+   "nome": "Islands",
+   "sub": {
+    "pt": "Ilhas: nós, topologias e papéis",
+    "en": "Nodes, topologies and roles"
+   },
+   "mundos": [
+    "01",
+    "02"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato II",
+    "en": "Act II"
+   },
+   "nome": "Addresses",
+   "sub": {
+    "pt": "Endereços: nomes, endereços e rotas",
+    "en": "Names, addresses and routes"
+   },
+   "mundos": [
+    "03",
+    "04",
+    "05"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato III",
+    "en": "Act III"
+   },
+   "nome": "Traffic",
+   "sub": {
+    "pt": "Tráfego: transporte, requisições e congestionamento",
+    "en": "Transport, requests and congestion"
+   },
+   "mundos": [
+    "06",
+    "07",
+    "08"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato IV",
+    "en": "Act IV"
+   },
+   "nome": "Connectivity",
+   "sub": {
+    "pt": "Conectividade: redundância e recuperação",
+    "en": "Redundancy and recovery"
+   },
+   "mundos": [
+    "09",
+    "10"
+   ]
+  }
+ ],
+ "futuros": [
+  {
+   "numero": "03",
+   "nome": "Address",
+   "tema": {
+    "pt": "Endereços IP e sub-redes",
+    "en": "IP addresses and subnets"
+   }
+  },
+  {
+   "numero": "04",
+   "nome": "Names",
+   "tema": {
+    "pt": "DNS",
+    "en": "DNS"
+   }
+  },
+  {
+   "numero": "05",
+   "nome": "Routes",
+   "tema": {
+    "pt": "Roteamento",
+    "en": "Routing"
+   }
+  },
+  {
+   "numero": "06",
+   "nome": "Transport",
+   "tema": {
+    "pt": "TCP e UDP",
+    "en": "TCP and UDP"
+   }
+  },
+  {
+   "numero": "07",
+   "nome": "Web",
+   "tema": {
+    "pt": "HTTP e HTTPS",
+    "en": "HTTP and HTTPS"
+   }
+  },
+  {
+   "numero": "08",
+   "nome": "Traffic",
+   "tema": {
+    "pt": "Latência, vazão e congestionamento",
+    "en": "Latency, throughput and congestion"
+   }
+  },
+  {
+   "numero": "09",
+   "nome": "Balance",
+   "tema": {
+    "pt": "Distribuição de carga e redundância",
+    "en": "Load balancing and redundancy"
+   }
+  },
+  {
+   "numero": "10",
+   "nome": "Network",
+   "tema": {
+    "pt": "Projeto de rede",
+    "en": "Network design"
+   }
+  }
+ ]
+}

@@ -1,0 +1,691 @@
+{
+ "id": "quem-cuida-de-que",
+ "mundo": "02",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "Quem cuida de quê",
+  "en": "Who handles what"
+ },
+ "seo": {
+  "slug": "camadas-de-rede-diagnostico",
+  "titulo": {
+   "pt": "Em que camada está o problema? Aula grátis de redes com diagnóstico simulado",
+   "en": "Which layer is the problem in? Free networking lesson with simulated diagnosis"
+  },
+  "descricao": {
+   "pt": "Associe eventos de comunicação à camada certa do TCP/IP e use testes simples para descobrir se o defeito está no cabo, no endereço, no transporte ou na aplicação.",
+   "en": "Match communication events to the right TCP/IP layer and use simple tests to find out whether the fault is in the cable, the address, the transport or the application."
+  }
+ },
+ "abertura": {
+  "pt": "Toda vez que algo falha no arquipélago, a culpa cai na Gale e nos enlaces. O Beacon desconfia: às vezes o enlace está perfeito e o problema é outro. Para apontar o defeito, é preciso saber o que cada camada faz e como uma falha aparece.",
+  "en": "Every time something fails in the archipelago, Gale and the links get the blame. Beacon has doubts: sometimes the link is perfect and the problem is something else. To point at the fault, you need to know what each layer does and how a failure shows up."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Cada camada tem um **trabalho** e, por isso, um **jeito de falhar**. Acesso à rede: sinal, cabo, Wi-Fi. Internet: endereço e rota. Transporte: entregar ao programa certo, sem perder pedaços. Aplicação: o pedido e a resposta em si.",
+    "en": "Each layer has a **job** and, because of that, a **way of failing**. Network access: signal, cable, Wi-Fi. Internet: address and route. Transport: delivering to the right program without losing pieces. Application: the request and response themselves."
+   },
+   {
+    "pt": "As camadas de cima dependem das de baixo: se o enlace cai, tudo em cima falha junto. Por isso, para diagnosticar, testa-se **de baixo para cima**, juntando evidências.",
+    "en": "The upper layers depend on the lower ones: if the link fails, everything above fails with it. That's why diagnosis tests **bottom-up**, gathering evidence."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Ping",
+     "en": "Ping"
+    },
+    "def": {
+     "pt": "Um teste que manda uma mensagem curta a um endereço IP e espera a resposta: mostra se a rede chega até lá.",
+     "en": "A test that sends a short message to an IP address and waits for the reply: it shows whether the network reaches it."
+    },
+    "dia": {
+     "pt": "Como bater na porta para ver se tem alguém.",
+     "en": "Like knocking on a door to see if anyone's in."
+    },
+    "reserva": {
+     "pt": "A Tern voa até o Farol e volta sem carregar nada.",
+     "en": "Tern flies to the Lighthouse and back carrying nothing."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Porta",
+     "en": "Port"
+    },
+    "def": {
+     "pt": "Um número que diz para qual **programa** da máquina vai a mensagem (o transporte usa). 80 e 443 são da web.",
+     "en": "A number saying which **program** on the machine the message is for (transport uses it). 80 and 443 are for the web."
+    },
+    "dia": {
+     "pt": "O número do apartamento num prédio.",
+     "en": "The flat number in a building."
+    },
+    "reserva": {
+     "pt": "O mural atende na porta 80 do Farol.",
+     "en": "The board answers on the Lighthouse's port 80."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Diagnóstico de baixo para cima",
+     "en": "Bottom-up diagnosis"
+    },
+    "def": {
+     "pt": "Testar primeiro o enlace, depois o endereço, depois o serviço: a primeira camada que falha aponta o defeito.",
+     "en": "Test the link first, then the address, then the service: the first layer that fails points to the fault."
+    },
+    "dia": {
+     "pt": "Antes de chamar o técnico, ver se o aparelho está na tomada.",
+     "en": "Before calling the technician, check the device is plugged in."
+    },
+    "reserva": {
+     "pt": "Luz do enlace → ping → abrir o mural.",
+     "en": "Link light → ping → open the board."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O Porto diz que “a internet caiu”. O Beacon testa de baixo para cima.",
+    "en": "The Harbour says “the internet is down”. Beacon tests bottom-up."
+   },
+   "passos": [
+    {
+     "pt": "Luz do enlace: **acesa**. O acesso à rede funciona.",
+     "en": "Link light: **on**. Network access works."
+    },
+    {
+     "pt": "Ping no Farol (10.0.2.7): **responde**. A camada de internet funciona.",
+     "en": "Ping the Lighthouse (10.0.2.7): **replies**. The internet layer works."
+    },
+    {
+     "pt": "Abrir o mural: **o servidor responde “página não encontrada”**. O problema está na aplicação.",
+     "en": "Open the board: **the server replies “page not found”**. The problem is in the application."
+    }
+   ],
+   "conclusao": {
+    "pt": "A internet não caiu: a rede levou e trouxe a mensagem. O pedido é que estava errado (o endereço da página).",
+    "en": "The internet isn't down: the network carried the message there and back. The request itself was wrong (the page address)."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O cabo do Farol foi roído por um rato. Qual camada falha primeiro?",
+    "en": "A rat chewed through the Lighthouse's cable. Which layer fails first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Aplicação",
+      "en": "Application"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A aplicação também vai falhar, mas por causa da camada de baixo.",
+      "en": "The application will fail too, but because of the layer below."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Acesso à rede",
+      "en": "Network access"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cabo e sinal são acesso à rede (física). Tudo em cima cai junto.",
+      "en": "Right: cable and signal are network access (physical). Everything above fails with it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O transporte depende do enlace funcionando.",
+      "en": "Transport depends on the link working."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Anotei estes acontecimentos de hoje. Em qual camada do TCP/IP cada um acontece?",
+     "en": "I noted these events from today. In which TCP/IP layer does each one happen?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Cada coisa na sua camada",
+     "en": "Each thing in its layer"
+    },
+    "categorias": [
+     {
+      "id": "app",
+      "texto": {
+       "pt": "Aplicação",
+       "en": "Application"
+      }
+     },
+     {
+      "id": "transp",
+      "texto": {
+       "pt": "Transporte",
+       "en": "Transport"
+      }
+     },
+     {
+      "id": "inter",
+      "texto": {
+       "pt": "Internet (rede)",
+       "en": "Internet (network)"
+      }
+     },
+     {
+      "id": "acesso",
+      "texto": {
+       "pt": "Acesso à rede (enlace e física)",
+       "en": "Network access (link and physical)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "o Wi-Fi da Vila perde o sinal quando chove",
+       "en": "the Village Wi-Fi loses signal when it rains"
+      },
+      "certa": "acesso",
+      "fb": {
+       "pt": "Sinal de rádio é acesso à rede (física).",
+       "en": "Radio signal is network access (physical)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o roteador do Recife escolhe por qual enlace mandar o pacote",
+       "en": "the Reef router picks which link to send the packet on"
+      },
+      "certa": "inter",
+      "fb": {
+       "pt": "Escolher a rota pelo endereço é a camada de internet.",
+       "en": "Choosing the route by address is the internet layer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "um pedaço da mensagem se perdeu e foi mandado de novo",
+       "en": "a piece of the message got lost and was sent again"
+      },
+      "certa": "transp",
+      "fb": {
+       "pt": "Reenviar o que se perdeu é trabalho do TCP, no transporte.",
+       "en": "Resending what was lost is TCP's job, in transport."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o navegador pede a página “/mural”",
+       "en": "the browser asks for the “/board” page"
+      },
+      "certa": "app",
+      "fb": {
+       "pt": "O pedido em si é aplicação (HTTP).",
+       "en": "The request itself is application (HTTP)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "a mensagem vai para a porta 443, do programa do site",
+       "en": "the message goes to port 443, the website program"
+      },
+      "certa": "transp",
+      "fb": {
+       "pt": "Portas são do transporte.",
+       "en": "Ports belong to transport."
+      }
+     },
+     {
+      "texto": {
+       "pt": "a mensagem leva o endereço de destino 10.0.2.7",
+       "en": "the message carries destination address 10.0.2.7"
+      },
+      "certa": "inter",
+      "fb": {
+       "pt": "Endereço IP é a camada de internet.",
+       "en": "An IP address is the internet layer."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: isso é sobre sinal, endereço, programa ou conteúdo?",
+     "en": "Ask: is this about signal, address, program or content?"
+    },
+    {
+     "pt": "Porta = programa = transporte. Endereço IP e rota = internet.",
+     "en": "Port = program = transport. IP address and route = internet."
+    },
+    {
+     "pt": "Exemplo resolvido: Wi-Fi → acesso; rota e IP → internet; reenvio e porta → transporte; pedir a página → aplicação.",
+     "en": "Worked example: Wi-Fi → access; route and IP → internet; resend and port → transport; asking for the page → application."
+    }
+   ],
+   "regra": {
+    "pt": "Sinal → acesso à rede; endereço e rota → internet; porta e reenvio → transporte; o pedido em si → aplicação.",
+    "en": "Signal → network access; address and route → internet; port and resending → transport; the request itself → application."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "A Vila diz que “o mural caiu”. Rode os testes, de baixo para cima, antes de acusar alguém.",
+     "en": "The Village says “the board is down”. Run the tests, bottom-up, before blaming anyone."
+    }
+   ],
+   "bancada": {
+    "tipo": "diagnostico",
+    "titulo": {
+     "pt": "Testes na Vila",
+     "en": "Tests at the Village"
+    },
+    "minimo": 3,
+    "testes": [
+     {
+      "rotulo": {
+       "pt": "Luz do enlace da Vila",
+       "en": "Village link light"
+      },
+      "saida": {
+       "pt": "acesa, sinal forte",
+       "en": "on, strong signal"
+      },
+      "ok": true,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Ping no roteador do Recife",
+       "en": "Ping the Reef router"
+      },
+      "comando": "ping 10.0.1.1",
+      "saida": {
+       "pt": "resposta em 12 ms",
+       "en": "reply in 12 ms"
+      },
+      "ok": true
+     },
+     {
+      "rotulo": {
+       "pt": "Ping no Farol",
+       "en": "Ping the Lighthouse"
+      },
+      "comando": "ping 10.0.2.7",
+      "saida": {
+       "pt": "resposta em 31 ms",
+       "en": "reply in 31 ms"
+      },
+      "ok": true,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Abrir o mural",
+       "en": "Open the board"
+      },
+      "comando": "abrir http://10.0.2.7/mural",
+      "saida": {
+       "pt": "o servidor respondeu: **erro 500, o programa do mural travou**",
+       "en": "the server replied: **error 500, the board program crashed**"
+      },
+      "ok": false,
+      "chave": true
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Com essas evidências, onde está o defeito?",
+     "en": "With this evidence, where is the fault?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "No enlace da Vila",
+       "en": "In the Village link"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A luz está acesa e os pings voltam: o enlace funciona.",
+       "en": "The light is on and pings come back: the link works."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na rota até o Farol",
+       "en": "In the route to the Lighthouse"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ping no Farol voltou: a rota existe.",
+       "en": "The ping to the Lighthouse came back: the route exists."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na aplicação do mural, no Farol",
+       "en": "In the board application, on the Lighthouse"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a rede levou e trouxe a mensagem; quem falhou foi o programa.",
+       "en": "Right: the network carried the message there and back; the program failed."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Qual foi o primeiro teste que falhou?",
+     "en": "Which was the first test to fail?"
+    },
+    {
+     "pt": "Se o servidor respondeu com um erro, a rede chegou até ele.",
+     "en": "If the server replied with an error, the network reached it."
+    },
+    {
+     "pt": "Exemplo resolvido: enlace ok, ping ok, o servidor respondeu erro 500 → a falha está na aplicação, não na rede.",
+     "en": "Worked example: link ok, ping ok, the server replied error 500 → the fault is in the application, not the network."
+    }
+   ],
+   "regra": {
+    "pt": "Servidor que responde com erro prova que a rede chegou até ele: o defeito está na aplicação.",
+    "en": "A server that replies with an error proves the network reached it: the fault is in the application."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Uma pergunta que me persegue: por que, quando **meu** enlace cai, todo mundo reclama do mural, do site, de tudo, mas quando o mural trava, meus enlaces seguem funcionando?",
+     "en": "A question that haunts me: why, when **my** link fails, everyone complains about the board, the website, everything, but when the board crashes, my links keep working?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Uma falha numa camada de baixo…",
+     "en": "A failure in a lower layer…"
+    },
+    "opcoes": [
+     {
+      "pt": "afeta só aquela camada",
+      "en": "affects only that layer"
+     },
+     {
+      "pt": "derruba as camadas de cima junto",
+      "en": "brings the upper layers down with it"
+     },
+     {
+      "pt": "derruba as de baixo",
+      "en": "brings the lower layers down"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Cada camada usa a de baixo para funcionar. Sem enlace, não há como o IP, o TCP e o HTTP mandarem nada.",
+     "en": "Each layer uses the one below to work. Without a link, IP, TCP and HTTP have no way to send anything."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Falha embaixo derruba tudo o que está em cima; falha em cima não derruba o que está embaixo",
+       "en": "A failure below brings down everything above; a failure above doesn't bring down what's below"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: dependência só de cima para baixo. Por isso o sintoma (“nada funciona”) nem sempre mostra a causa.",
+       "en": "Right: dependency only runs top-down. That's why the symptom (“nothing works”) doesn't always show the cause."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Toda falha derruba todas as camadas",
+       "en": "Every failure brings down all layers"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quando o mural trava, os pings ainda voltam: as camadas de baixo seguem.",
+       "en": "When the board crashes, pings still come back: the lower layers carry on."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As camadas são independentes",
+       "en": "The layers are independent"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não: cada uma usa a de baixo.",
+       "en": "No: each one uses the one below."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O HTTP consegue chegar ao Farol sem o enlace?",
+     "en": "Can HTTP reach the Lighthouse without the link?"
+    },
+    {
+     "pt": "E o enlace precisa do mural para funcionar?",
+     "en": "And does the link need the board in order to work?"
+    },
+    {
+     "pt": "Exemplo resolvido: sem enlace, IP, TCP e HTTP param. Sem o mural, o enlace, o IP e o ping seguem normais.",
+     "en": "Worked example: without the link, IP, TCP and HTTP stop. Without the board, the link, IP and ping carry on as normal."
+    }
+   ],
+   "regra": {
+    "pt": "Camada de cima depende da de baixo, nunca o contrário: por isso se testa de baixo para cima.",
+    "en": "An upper layer depends on the lower one, never the other way round: that's why you test bottom-up."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Outro dia, outra reclamação: o Porto está sem nada. Rode os testes e diga onde está o defeito.",
+    "en": "Another day, another complaint: the Harbour has nothing working. Run the tests and say where the fault is."
+   }
+  ],
+  "bancada": {
+   "tipo": "diagnostico",
+   "titulo": {
+    "pt": "Testes no Porto",
+    "en": "Tests at the Harbour"
+   },
+   "minimo": 3,
+   "testes": [
+    {
+     "rotulo": {
+      "pt": "Luz do enlace do Porto",
+      "en": "Harbour link light"
+     },
+     "saida": {
+      "pt": "apagada, sem sinal",
+      "en": "off, no signal"
+     },
+     "ok": false,
+     "chave": true
+    },
+    {
+     "rotulo": {
+      "pt": "Ping no roteador do Recife",
+      "en": "Ping the Reef router"
+     },
+     "comando": "ping 10.0.1.1",
+     "saida": {
+      "pt": "sem resposta",
+      "en": "no reply"
+     },
+     "ok": false
+    },
+    {
+     "rotulo": {
+      "pt": "Ping no Farol",
+      "en": "Ping the Lighthouse"
+     },
+     "comando": "ping 10.0.2.7",
+     "saida": {
+      "pt": "sem resposta",
+      "en": "no reply"
+     },
+     "ok": false
+    },
+    {
+     "rotulo": {
+      "pt": "Abrir o mural",
+      "en": "Open the board"
+     },
+     "comando": "abrir http://10.0.2.7/mural",
+     "saida": {
+      "pt": "não foi possível conectar",
+      "en": "could not connect"
+     },
+     "ok": false
+    }
+   ]
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Onde está o defeito?",
+    "en": "Where is the fault?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No acesso à rede do Porto (enlace e sinal)",
+      "en": "In the Harbour's network access (link and signal)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a primeira camada já falha, e o resto cai junto.",
+      "en": "Right: the very first layer fails, and the rest fails with it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na aplicação do mural",
+      "en": "In the board application"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O mural nem foi alcançado: a falha começa antes.",
+      "en": "The board wasn't even reached: the failure starts earlier."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em todas as camadas ao mesmo tempo",
+      "en": "In every layer at once"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Todas falham, mas por causa de uma só: a de baixo.",
+      "en": "They all fail, but because of just one: the bottom one."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual é o teste mais de baixo?",
+    "en": "Which is the lowest test?"
+   },
+   {
+    "pt": "Se o enlace está apagado, os outros testes têm como passar?",
+    "en": "If the link is off, can the other tests pass?"
+   },
+   {
+    "pt": "Exemplo resolvido: luz apagada → acesso à rede. Os pings e o mural falham por consequência.",
+    "en": "Worked example: light off → network access. The pings and the board fail as a consequence."
+   }
+  ],
+  "regra": {
+   "pt": "Quando tudo falha, procure a camada mais baixa que falha: ela costuma ser a causa.",
+   "en": "When everything fails, look for the lowest layer that fails: it's usually the cause."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "O ping no servidor responde, mas o site mostra “erro 500”. Onde está o problema?",
+    "en": "Pinging the server works, but the site shows “error 500”. Where's the problem?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Na conexão de internet",
+       "en": "In the internet connection"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ping voltou: a rede está funcionando.",
+       "en": "The ping came back: the network works."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na aplicação do servidor",
+       "en": "In the server application"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o servidor respondeu, com erro.",
+       "en": "Right: the server replied, with an error."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No cabo",
+       "en": "In the cable"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com o cabo ruim, nem o ping voltaria.",
+       "en": "With a bad cable, not even the ping would come back."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Cada camada falha do seu jeito: sinal (acesso), endereço e rota (internet), porta e reenvio (transporte), pedido e resposta (aplicação). Falha embaixo derruba o que está em cima. Teste de baixo para cima: a primeira camada que falha aponta o defeito.",
+  "en": "Each layer fails its own way: signal (access), address and route (internet), port and resending (transport), request and response (application). A failure below brings down what's above. Test bottom-up: the first layer that fails points to the fault."
+ }
+}

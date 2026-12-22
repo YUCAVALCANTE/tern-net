@@ -1,0 +1,44 @@
+// Tern.net · como o teste ponta a ponta cumpre as bancadas de rede (as respostas saem das contas da logica.js).
+// Usado por testes/jogo.mjs. Cada bancada nova ganha aqui a sua solução.
+
+// Menor conjunto de enlaces candidatos que cumpre a meta da bancada "rede" (busca por tamanho crescente)
+export function solucaoRede(b, M) {
+  const nos = b.nos.map(n => n.id);
+  const derrubar = b.modo === 'derrubar';
+  const fixos = b.enlaces.filter(e => e.fixo);
+  const livres = b.enlaces.map((e, i) => ({ e, i })).filter(x => !x.e.fixo);
+  const meta = b.meta || { tipo: 'observar' };
+  if (meta.tipo === 'observar') return [];
+  if (meta.tipo === 'isolar') {
+    const x = livres.find(({ e }) => !M.alcancaveis(meta.de, nos, b.enlaces.filter(y => y !== e)).has(meta.alvo));
+    return [x.i];
+  }
+  const inicial = livres.filter(({ e }) => e.ligado ?? derrubar);
+  for (let k = 0; k <= livres.length; k++) {
+    const combos = [];
+    const rec = (ini, sel) => { if (sel.length === k) { combos.push(sel); return; } for (let j = ini; j < livres.length; j++) rec(j + 1, [...sel, livres[j]]); };
+    rec(0, []);
+    for (const sel of combos) {
+      const ativos = [...fixos, ...sel.map(x => x.e)];
+      if (meta.orcamento != null && ativos.length > meta.orcamento) continue;
+      const okMeta = meta.tipo === 'conectar' ? M.conectados(nos, ativos)
+        : meta.tipo === 'redundante' ? M.redundante(nos, ativos)
+          : meta.tipo === 'caminho' ? M.alcancaveis(meta.de, nos, ativos).has(meta.para) : false;
+      if (okMeta) {
+        // cliques = diferença entre o estado inicial e o desejado
+        const quer = new Set(sel.map(x => x.i));
+        return livres.filter(x => quer.has(x.i) !== inicial.includes(x)).map(x => x.i);
+      }
+    }
+  }
+  return [];
+}
+
+export async function resolverBancada(p, corpo, b, M) {
+  if (b.tipo === 'rede') {
+    const livres = b.enlaces.map((e, i) => ({ e, i })).filter(x => !x.e.fixo).map(x => x.i);
+    for (const i of solucaoRede(b, M)) await corpo.locator('.enlace-chip').nth(livres.indexOf(i)).click();
+    return;
+  }
+  throw new Error(`teste não sabe resolver a bancada ${b.tipo}`);
+}

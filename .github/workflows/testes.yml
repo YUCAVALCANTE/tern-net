@@ -21,9 +21,11 @@ jobs:
         with:
           node-version: "22"
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js sw.js; do node --check "$f"; done
-      - name: Ementa, textos e roteamento
-        run: node --test testes/ementa.test.mjs
+        run: for f in js/*.js js/jogo/*.js sw.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || exit 1; done
+      - name: Missões geradas a partir do conteúdo
+        run: python ferramentas/gerar_missoes.py --conferir
+      - name: Ementa, textos, roteamento e contas da rede
+        run: node --test testes/ementa.test.mjs testes/logica.test.mjs
       - name: sw.js em dia com os arquivos
         run: python ferramentas/gerar_sw.py --conferir
 
@@ -46,8 +48,10 @@ jobs:
         run: |
           python3 -m http.server 8765 &
           sleep 2
-      - name: Página, mapa, idioma, pausa e acessibilidade
+      - name: Ementa, mapa, idioma, pausa e acessibilidade
         run: node testes/e2e/pagina.cjs
+      - name: Joga todas as missões de ponta a ponta
+        run: node testes/jogo.mjs http://localhost:8765/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
