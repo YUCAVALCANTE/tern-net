@@ -212,4 +212,68 @@ function filaB(def, ctx) {
   };
 }
 
-export const TIPOS_TRAFEGO = { subrede, rotas, transporte, fila: filaB };
+// =====================================================================
+// Balancear: um balanceador reparte os pedidos entre servidores pelos pesos. Cada servidor tem uma
+// capacidade; passou dela, transborda (fica vermelho). Um servidor pode estar fora do ar.
+//   def: { total (pedidos/s), servidores: [{ nome, capacidade, peso, fora? }], meta: { tipo: 'sem-estouro' | 'observar', folga? (0–1) } }
+// =====================================================================
+function balancear(def, ctx) {
+  const sv = def.servidores.map(x => ({ ...x, peso: x.fora ? 0 : x.peso ?? 1 }));
+  const tipo = def.meta?.tipo || 'observar';
+  let feita = tipo === 'observar';
+  const id = novoId('bl');
+  const linhas = h('div', { class: 'bl-servidores' });
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  const limite = c => c * (1 - (def.meta?.folga || 0));
+  const contas = () => M.dividir(def.total, sv.map(x => x.peso), sv.map(x => limite(x.capacidade)));
+  function desenhar() {
+    const { cargas, estouros } = contas();
+    sv.forEach((x, i) => {
+      const r = x._el;
+      const uso = cargas[i] / x.capacidade;
+      r.barra.style.width = `${Math.min(100, uso * 100).toFixed(1)}%`;
+      r.linha.classList.toggle('estoura', estouros[i]);
+      r.carga.textContent = x.fora ? L('fora do ar', 'down') : `${f(cargas[i], 0)} / ${f(x.capacidade, 0)} ${L('por s', 'per s')}`;
+      if (r.saida) r.saida.textContent = String(x.peso);
+    });
+  }
+  sv.forEach((x, i) => {
+    const saida = x.fora ? null : h('output', { class: 'bl-peso', for: `${id}-${i}` });
+    const barra = h('span', { class: 'bl-uso' });
+    const carga = h('span', { class: 'bl-carga' });
+    const linha = h('div', { class: `bl-linha${x.fora ? ' fora' : ''}` },
+      h('span', { class: 'bl-ilha', 'aria-hidden': 'true' }),
+      h('div', { class: 'bl-meio' },
+        h('p', { class: 'bl-nome' }, h('b', {}, tx(x.nome)), ' ', carga),
+        h('div', { class: 'bl-trilho', 'aria-hidden': 'true' }, barra, h('span', { class: 'bl-limite', 'aria-hidden': 'true' })),
+        x.fora ? null : h('div', { class: 'bl-controle' },
+          h('label', { for: `${id}-${i}` }, L(`Peso de ${tx(x.nome)}`, `${tx(x.nome)} weight`)),
+          h('input', { id: `${id}-${i}`, type: 'range', min: 0, max: 10, step: 1, value: x.peso, oninput: e => { x.peso = Number(e.target.value); desenhar(); limpar(ret); } }),
+          saida)));
+    x._el = { linha, barra, carga, saida };
+    linhas.append(linha);
+  });
+  const conferir = tipo === 'observar' ? null : h('button', { class: 'btn alt', type: 'button', onclick: () => {
+    if (feita) return;
+    const { cargas, estouros } = contas();
+    const ruins = sv.filter((_, i) => estouros[i]).map(x => tx(x.nome));
+    if (sv.every(x => x.peso === 0)) { limpar(ret).append(h('p', {}, L('Com todos os pesos em zero, ninguém atende.', 'With every weight at zero, nobody serves.'))); return; }
+    if (!ruins.length) {
+      feita = true;
+      limpar(ret).append(h('p', { class: 'ok' }, L(`Ninguém transborda: ${sv.filter(x => !x.fora).map((x, k) => `${tx(x.nome)} ${f(cargas[sv.indexOf(x)], 0)}/s`).join(', ')}.`, `Nobody overflows: ${sv.filter(x => !x.fora).map(x => `${tx(x.nome)} ${f(cargas[sv.indexOf(x)], 0)}/s`).join(', ')}.`)));
+      ctx.aoMeta();
+    } else { limpar(ret).append(h('p', {}, L(`Transbordando: ${ruins.join(', ')}. Tire peso de quem passou e dê a quem tem sobra.`, `Overflowing: ${ruins.join(', ')}. Take weight from whoever is over and give it to whoever has room.`))); ctx.aoErro?.('balancear:estouro'); }
+  } }, t('conferir'));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-balancear' }, seloSim(),
+      h('div', { class: 'bl-mar' },
+        h('p', { class: 'bl-chegada' }, h('span', { class: 'bl-farol', 'aria-hidden': 'true' }), L(`Chegam ${f(def.total, 0)} pedidos por segundo ao balanceador`, `${f(def.total, 0)} requests per second reach the load balancer`)),
+        linhas),
+      def.meta?.folga ? h('p', { class: 'small' }, L(`Meta: cada servidor usa no máximo ${Math.round((1 - def.meta.folga) * 100)}% da capacidade (a linha tracejada).`, `Goal: each server uses at most ${Math.round((1 - def.meta.folga) * 100)}% of capacity (the dashed line).`)) : null,
+      conferir ? h('div', { class: 'acoes esq' }, conferir) : null, ret),
+    pronta: () => feita,
+  };
+}
+
+export const TIPOS_TRAFEGO = { subrede, rotas, transporte, fila: filaB, balancear };

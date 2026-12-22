@@ -89,7 +89,7 @@ export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = f
 }
 
 // Previsão com grau de certeza (1 chute, 2 acho, 3 tenho certeza); a primeira vale, para a calibração ser honesta.
-export function registrarPrevisao(id, indice, p) { const m = missao(id); if (!m.previsoes[indice]) { m.previsoes[indice] = p; salvar(); } }
+export function registrarPrevisao(id, indice, p) { const m = missao(id); m.previsoes ||= {}; if (!m.previsoes[indice]) { m.previsoes[indice] = p; salvar(); } }
 export function registrarErro(id, texto) {
   const m = missao(id);
   m.erros = [...(m.erros || []), String(texto).slice(0, 200)].slice(-10);

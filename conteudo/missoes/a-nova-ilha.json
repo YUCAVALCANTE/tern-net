@@ -1,0 +1,537 @@
+{
+ "id": "a-nova-ilha",
+ "mundo": "10",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "A nova ilha",
+  "en": "The new island"
+ },
+ "seo": {
+  "slug": "projetar-uma-rede",
+  "titulo": {
+   "pt": "Como projetar uma rede: endereçamento, rotas, redundância e capacidade (aula grátis)",
+   "en": "How to design a network: addressing, routes, redundancy and capacity (free lesson)"
+  },
+  "descricao": {
+   "pt": "Junte tudo para ligar uma ilha nova ao arquipélago: escolha a sub-rede, o caminho mais barato, a redundância e saiba onde procurar cada problema.",
+   "en": "Put it all together to connect a new island to the archipelago: choose the subnet, the cheapest path, redundancy and know where to look for each problem."
+  }
+ },
+ "abertura": {
+  "pt": "Uma ilha nova surgiu ao norte: a Ilha do Mirante, com 100 moradores e muitos celulares. O Beacon quer ligá-la do jeito certo desde o primeiro dia, e pediu sua ajuda em cada decisão.",
+  "en": "A new island appeared to the north: Lookout Island, with 100 residents and lots of phones. Beacon wants to connect it properly from day one, and asked for your help with each decision."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Projetar uma rede é responder quatro perguntas, nessa ordem: **quantos endereços** (sub-rede), **por onde passa** (rotas e custos), **o que acontece se algo cair** (redundância) e **quanto aguenta** (capacidade).",
+    "en": "Designing a network means answering four questions, in this order: **how many addresses** (subnet), **which way traffic goes** (routes and costs), **what happens if something fails** (redundancy) and **how much it can take** (capacity)."
+   },
+   {
+    "pt": "Cada pergunta é um mundo que você já atravessou. O projeto bom é o que responde as quatro antes da primeira reclamação.",
+    "en": "Each question is a world you've already crossed. A good design answers all four before the first complaint."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Projeto de rede",
+     "en": "Network design"
+    },
+    "def": {
+     "pt": "O plano de endereços, enlaces, rotas, redundância e capacidade, feito antes de ligar os cabos.",
+     "en": "The plan for addresses, links, routes, redundancy and capacity, made before plugging in cables."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Ilha do Mirante, numa folha de planejamento do Beacon.",
+    "en": "Lookout Island, on one of Beacon's planning sheets."
+   },
+   "passos": [
+    {
+     "pt": "100 aparelhos → sub-rede /25 (126 endereços).",
+     "en": "100 devices → /25 subnet (126 addresses)."
+    },
+    {
+     "pt": "Dois enlaces até o arquipélago, para não depender de um só.",
+     "en": "Two links to the archipelago, so as not to depend on just one."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Pergunta",
+      "en": "Question"
+     },
+     {
+      "pt": "Mundo",
+      "en": "World"
+     },
+     {
+      "pt": "Resposta do Mirante",
+      "en": "Lookout's answer"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Quantos endereços?",
+       "en": "How many addresses?"
+      },
+      "03",
+      "10.0.20.0/25"
+     ],
+     [
+      {
+       "pt": "Por onde passa?",
+       "en": "Which way?"
+      },
+      "05",
+      {
+       "pt": "menor custo até o Farol",
+       "en": "lowest cost to the Lighthouse"
+      }
+     ],
+     [
+      {
+       "pt": "E se cair?",
+       "en": "And if it fails?"
+      },
+      "01 · 09",
+      {
+       "pt": "dois enlaces, N+1",
+       "en": "two links, N+1"
+      }
+     ],
+     [
+      {
+       "pt": "Quanto aguenta?",
+       "en": "How much can it take?"
+      },
+      "08",
+      {
+       "pt": "folga acima do pico",
+       "en": "headroom above peak"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "A folha do Beacon",
+     "en": "Beacon's sheet"
+    }
+   },
+   "conclusao": {
+    "pt": "Agora, uma decisão de cada vez.",
+    "en": "Now, one decision at a time."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual pergunta vem primeiro no projeto da ilha?",
+    "en": "Which question comes first in the island's design?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quantos endereços ela precisa",
+      "en": "How many addresses it needs"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sem endereços, nada se fala.",
+      "en": "Right: without addresses, nothing talks."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Qual servidor terá mais peso",
+      "en": "Which server gets more weight"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é capacidade, a última pergunta.",
+      "en": "That's capacity, the last question."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O Mirante terá **100** aparelhos. Escolha o **menor bloco** que comporta todos.",
+     "en": "Lookout will have **100** devices. Choose the **smallest block** that fits them all."
+    }
+   ],
+   "bancada": {
+    "tipo": "subrede",
+    "ip": "10.0.20.0",
+    "prefixo": 24,
+    "editavel": true,
+    "min": 22,
+    "max": 30,
+    "meta": {
+     "tipo": "prefixo",
+     "precisa": 100
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "/26 tem 62 endereços: não cabe.",
+     "en": "/26 has 62 addresses: it doesn't fit."
+    },
+    {
+     "pt": "Um bit a menos de rede dobra o bloco.",
+     "en": "One fewer network bit doubles the block."
+    },
+    {
+     "pt": "Exemplo resolvido: /25 → 2⁷ − 2 = **126** endereços ≥ 100.",
+     "en": "Worked example: /25 → 2⁷ − 2 = **126** addresses ≥ 100."
+    }
+   ],
+   "regra": {
+    "pt": "O projeto começa pelos endereços: o menor bloco que cabe, sem desperdício.",
+    "en": "Design starts with addresses: the smallest block that fits, without waste."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "O Mirante se liga ao Recife (custo 2) e à Vila (custo 5). O enlace **Recife–Farol** está em obras. Leve o primeiro pacote do **Mirante** ao **Farol** pelo caminho mais barato.",
+     "en": "Lookout connects to the Reef (cost 2) and to the Village (cost 5). The **Reef–Lighthouse** link is under construction. Take the first packet from **Lookout** to the **Lighthouse** along the cheapest path."
+    }
+   ],
+   "bancada": {
+    "tipo": "rotas",
+    "de": "M",
+    "para": "F",
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "M",
+      "nome": {
+       "pt": "Mirante",
+       "en": "Lookout"
+      },
+      "x": 330,
+      "y": 60,
+      "tipo": "casa"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 520,
+      "y": 150,
+      "tipo": "ilha"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 130,
+      "y": 160,
+      "tipo": "casa"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 180,
+      "y": 320,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 450,
+      "y": 320,
+      "tipo": "servidor"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "M",
+      "b": "R",
+      "custo": 2
+     },
+     {
+      "a": "M",
+      "b": "V",
+      "custo": 5
+     },
+     {
+      "a": "R",
+      "b": "F",
+      "custo": 1,
+      "fora": true
+     },
+     {
+      "a": "R",
+      "b": "P",
+      "custo": 6
+     },
+     {
+      "a": "V",
+      "b": "P",
+      "custo": 1
+     },
+     {
+      "a": "V",
+      "b": "F",
+      "custo": 4
+     },
+     {
+      "a": "P",
+      "b": "F",
+      "custo": 2
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Sem Recife–Farol, compare os caminhos pelo Recife e pela Vila.",
+     "en": "Without Reef–Lighthouse, compare the paths via the Reef and via the Village."
+    },
+    {
+     "pt": "Pela Vila: 5 + 4 = 9 direto, ou 5 + 1 + 2 = 8 pelo Porto.",
+     "en": "Via the Village: 5 + 4 = 9 directly, or 5 + 1 + 2 = 8 via the Harbour."
+    },
+    {
+     "pt": "Exemplo resolvido: Mirante → Vila (5) → Porto (1) → Farol (2) = **8**. Pelo Recife: 2 + 6 + 2 = 10.",
+     "en": "Worked example: Lookout → Village (5) → Harbour (1) → Lighthouse (2) = **8**. Via the Reef: 2 + 6 + 2 = 10."
+    }
+   ],
+   "regra": {
+    "pt": "Com dois enlaces de saída, a ilha sobrevive a obras e quedas: a rota só fica mais cara.",
+    "en": "With two outbound links, the island survives works and failures: the route just gets costlier."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "Primeira semana do Mirante: chegaram quatro reclamações. Em que parte do projeto está cada uma?",
+     "en": "Lookout's first week: four complaints arrived. Which part of the design does each belong to?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "As reclamações do Mirante",
+     "en": "Lookout's complaints"
+    },
+    "categorias": [
+     {
+      "id": "endereco",
+      "texto": {
+       "pt": "Endereço e gateway",
+       "en": "Address and gateway"
+      }
+     },
+     {
+      "id": "rota",
+      "texto": {
+       "pt": "Rota e enlace",
+       "en": "Route and link"
+      }
+     },
+     {
+      "id": "nome",
+      "texto": {
+       "pt": "DNS",
+       "en": "DNS"
+      }
+     },
+     {
+      "id": "capacidade",
+      "texto": {
+       "pt": "Capacidade e carga",
+       "en": "Capacity and load"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "um celular novo pegou o endereço 10.0.20.130 e não fala com ninguém",
+       "en": "a new phone got address 10.0.20.130 and talks to nobody"
+      },
+      "certa": "endereco",
+      "fb": {
+       "pt": "Em 10.0.20.0/25 os endereços vão até .127: o .130 está fora da sub-rede.",
+       "en": "In 10.0.20.0/25 addresses go up to .127: .130 is outside the subnet."
+      }
+     },
+     {
+      "texto": {
+       "pt": "ping 10.0.2.7 funciona, mas “mural.farol.exemplo” não abre",
+       "en": "ping 10.0.2.7 works, but “mural.farol.exemplo” won't open"
+      },
+      "certa": "nome",
+      "fb": {
+       "pt": "IP responde, nome não: DNS.",
+       "en": "IP answers, name doesn't: DNS."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o traceroute para no Recife desde a tempestade",
+       "en": "traceroute stops at the Reef since the storm"
+      },
+      "certa": "rota",
+      "fb": {
+       "pt": "A rota para num salto: enlace ou rota.",
+       "en": "The route stops at a hop: link or route."
+      }
+     },
+     {
+      "texto": {
+       "pt": "tudo funciona, mas fica lento às 19h, quando todos assistem à regata",
+       "en": "everything works, but it gets slow at 7pm, when everyone watches the regatta"
+      },
+      "certa": "capacidade",
+      "fb": {
+       "pt": "Lento só no pico: fila e capacidade.",
+       "en": "Slow only at peak: queue and capacity."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Funciona às vezes e às vezes não, conforme o horário? Pense em carga.",
+     "en": "Works sometimes and not others, depending on the time? Think load."
+    },
+    {
+     "pt": "Nome x IP é DNS; traceroute parando é rota.",
+     "en": "Name vs IP is DNS; traceroute stopping is route."
+    },
+    {
+     "pt": "Exemplo resolvido: .130 → endereço; nome → DNS; traceroute → rota; lento às 19h → capacidade.",
+     "en": "Worked example: .130 → address; name → DNS; traceroute → route; slow at 7pm → capacity."
+    }
+   ],
+   "regra": {
+    "pt": "Cada sintoma tem uma camada provável: saber onde olhar é metade do conserto.",
+    "en": "Each symptom has a likely layer: knowing where to look is half the fix."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Uma escola vai abrir um laboratório com **50** computadores. Escolha o menor bloco que comporta todos.",
+    "en": "A school is opening a lab with **50** computers. Choose the smallest block that fits them all."
+   }
+  ],
+  "bancada": {
+   "tipo": "subrede",
+   "ip": "192.168.40.0",
+   "prefixo": 24,
+   "editavel": true,
+   "min": 22,
+   "max": 30,
+   "meta": {
+    "tipo": "prefixo",
+    "precisa": 50
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "/27 tem 30 endereços; /26 tem 62.",
+    "en": "/27 has 30 addresses; /26 has 62."
+   },
+   {
+    "pt": "Procure o menor bloco com 50 ou mais.",
+    "en": "Look for the smallest block with 50 or more."
+   },
+   {
+    "pt": "Exemplo resolvido: **/26** → 62 endereços ≥ 50.",
+    "en": "Worked example: **/26** → 62 addresses ≥ 50."
+   }
+  ],
+  "regra": {
+   "pt": "O mesmo método serve para qualquer rede nova: comece pelos endereços.",
+   "en": "The same method works for any new network: start with the addresses."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Numa rede 10.0.20.0/25, qual é o último endereço do bloco (broadcast)?",
+    "en": "On a 10.0.20.0/25 network, what is the block's last address (broadcast)?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "10.0.20.127",
+       "en": "10.0.20.127"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: /25 vai de .0 a .127.",
+       "en": "Right: /25 goes from .0 to .127."
+      }
+     },
+     {
+      "texto": {
+       "pt": "10.0.20.255",
+       "en": "10.0.20.255"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse seria o broadcast de um /24.",
+       "en": "That would be a /24's broadcast."
+      }
+     },
+     {
+      "texto": {
+       "pt": "10.0.20.128",
+       "en": "10.0.20.128"
+      },
+      "ok": false,
+      "fb": {
+       "pt": ".128 já é o começo do próximo bloco /25.",
+       "en": ".128 is already the start of the next /25 block."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Projetar uma rede: endereços (menor bloco que cabe), rotas (menor custo, com alternativa), redundância (sem ponto único, N+1) e capacidade (folga acima do pico). Na hora do problema, o sintoma diz a camada.",
+  "en": "Designing a network: addresses (smallest block that fits), routes (lowest cost, with an alternative), redundancy (no single point, N+1) and capacity (headroom above peak). When trouble comes, the symptom tells you the layer."
+ }
+}

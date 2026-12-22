@@ -128,6 +128,38 @@
     "latencia-nao-e-vazao",
     "o-porto-congestionado"
    ]
+  },
+  {
+   "numero": "09",
+   "nome": "Balance",
+   "tema": {
+    "pt": "Distribuição de carga e redundância",
+    "en": "Load balancing and redundancy"
+   },
+   "resumo": {
+    "pt": "Dividir pedidos por pesos, deixar folga e aguentar a queda de um servidor com N+1.",
+    "en": "Split requests by weights, leave headroom and survive a server failure with N+1."
+   },
+   "missoes": [
+    "dividir-a-carga",
+    "quando-um-servidor-cai"
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Network",
+   "tema": {
+    "pt": "Projeto de rede",
+    "en": "Network design"
+   },
+   "resumo": {
+    "pt": "Diagnosticar de ponta a ponta, tirar pontos únicos de falha e projetar a ligação de uma ilha nova.",
+    "en": "Troubleshoot end to end, remove single points of failure and design the connection of a new island."
+   },
+   "missoes": [
+    "a-ilha-isolada",
+    "a-nova-ilha"
+   ]
   }
  ],
  "atos": [
@@ -194,22 +226,5 @@
    ]
   }
  ],
- "futuros": [
-  {
-   "numero": "09",
-   "nome": "Balance",
-   "tema": {
-    "pt": "Distribuição de carga e redundância",
-    "en": "Load balancing and redundancy"
-   }
-  },
-  {
-   "numero": "10",
-   "nome": "Network",
-   "tema": {
-    "pt": "Projeto de rede",
-    "en": "Network design"
-   }
-  }
- ]
+ "futuros": []
 }

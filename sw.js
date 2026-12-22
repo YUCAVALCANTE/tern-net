@@ -1,7 +1,7 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-337382c47a';
+const VERSAO = 'tern-net-00b2949838';
 const BASICO = [
   "./",
   "index.html",
@@ -45,6 +45,9 @@ const BASICO = [
   "img/icone-mascaravel.png",
   "img/icone.svg",
   "conteudo/missoes/a-carta-em-camadas.json",
+  "conteudo/missoes/a-ilha-isolada.json",
+  "conteudo/missoes/a-nova-ilha.json",
+  "conteudo/missoes/dividir-a-carga.json",
   "conteudo/missoes/dns-ou-rede.json",
   "conteudo/missoes/duas-ilhas-um-servico.json",
   "conteudo/missoes/duas-redes-uma-mascara.json",
@@ -57,10 +60,12 @@ const BASICO = [
   "conteudo/missoes/o-ponto-que-derruba.json",
   "conteudo/missoes/o-porto-congestionado.json",
   "conteudo/missoes/portas-do-porto.json",
+  "conteudo/missoes/quando-um-servidor-cai.json",
   "conteudo/missoes/quem-cuida-de-que.json",
   "conteudo/missoes/tcp-ou-udp.json",
   "conteudo/missoes/uma-requisicao-de-ida-e-volta.json",
-  "conteudo/mundos.json"
+  "conteudo/mundos.json",
+  "conteudo/projeto.json"
 ];
 
 self.addEventListener('install', (e) => {

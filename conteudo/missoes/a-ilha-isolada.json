@@ -1,0 +1,708 @@
+{
+ "id": "a-ilha-isolada",
+ "mundo": "10",
+ "quem": "tern",
+ "titulo": {
+  "pt": "A ilha isolada",
+  "en": "The isolated island"
+ },
+ "seo": {
+  "slug": "diagnostico-de-rede-redundancia",
+  "titulo": {
+   "pt": "Diagnóstico de rede e redundância: aula grátis juntando camadas, rotas e enlaces",
+   "en": "Network troubleshooting and redundancy: free lesson combining layers, routes and links"
+  },
+  "descricao": {
+   "pt": "Diagnostique uma ilha sem rede testando de baixo para cima, ache o ponto único de falha e acrescente o enlace que dá redundância gastando o mínimo.",
+   "en": "Troubleshoot an island with no network by testing bottom-up, find the single point of failure and add the link that gives redundancy at minimum cost."
+  }
+ },
+ "abertura": {
+  "pt": "A Baía ficou a manhã inteira sem mural. A Tern voou até lá e encontrou todo mundo culpando todo mundo: o DNS, o Farol, o balanceador. Hoje é dia de juntar tudo o que você aprendeu: achar a falha, entender por que uma só peça isolou a ilha e garantir que não se repita.",
+  "en": "The Bay was without the board all morning. Tern flew there and found everyone blaming everyone: DNS, the Lighthouse, the balancer. Today is the day to put together everything you've learned: find the fault, understand why a single part isolated the island and make sure it doesn't happen again."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Diagnóstico bom é **método**, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência.",
+    "en": "Good troubleshooting is **method**, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence."
+   },
+   {
+    "pt": "Consertar não basta: se uma peça só derrubou a ilha, ela era um **ponto único de falha**. A correção de verdade acrescenta **redundância**, de preferência a mais barata que resolve.",
+    "en": "Fixing isn't enough: if a single part took the island down, it was a **single point of failure**. The real fix adds **redundancy**, preferably the cheapest that does the job."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Causa raiz",
+     "en": "Root cause"
+    },
+    "def": {
+     "pt": "A falha que, consertada, faz os outros sintomas sumirem.",
+     "en": "The failure that, once fixed, makes the other symptoms go away."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Traceroute",
+     "en": "Traceroute"
+    },
+    "def": {
+     "pt": "Ferramenta que mostra cada roteador do caminho até o destino e onde a rota para.",
+     "en": "Tool that shows each router on the path to the destination and where the route stops."
+    },
+    "dia": {
+     "pt": "traceroute 10.0.2.7",
+     "en": "traceroute 10.0.2.7"
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O mapa da Baía: ela se liga ao resto **só pelo Recife**. Derrube o enlace Recife–Baía e veja.",
+    "en": "The Bay's map: it connects to the rest **only through the Reef**. Take down the Reef–Bay link and see."
+   },
+   "passos": [
+    {
+     "pt": "Os enlaces tracejados são pontos únicos de falha.",
+     "en": "The dashed links are single points of failure."
+    },
+    {
+     "pt": "Recife–Baía caído: a Baía fica sem rota para o Farol.",
+     "en": "Reef–Bay down: the Bay has no route to the Lighthouse."
+    }
+   ],
+   "bancada": {
+    "tipo": "rede",
+    "modo": "derrubar",
+    "meta": {
+     "tipo": "observar",
+     "de": "F"
+    },
+    "largura": 640,
+    "altura": 380,
+    "livre": true,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 90,
+      "y": 110,
+      "tipo": "casa"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 90,
+      "y": 290,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 290,
+      "y": 200,
+      "tipo": "servidor"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 460,
+      "y": 110,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 560,
+      "y": 280,
+      "tipo": "casa"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "P"
+     },
+     {
+      "a": "V",
+      "b": "F"
+     },
+     {
+      "a": "P",
+      "b": "F"
+     },
+     {
+      "a": "F",
+      "b": "R"
+     },
+     {
+      "a": "R",
+      "b": "B"
+     }
+    ],
+    "pacote": {
+     "de": "B",
+     "para": "F"
+    }
+   },
+   "conclusao": {
+    "pt": "A Baía e o Recife dependem de uma corrente de enlaces únicos. Qualquer um que caia isola alguém.",
+    "en": "The Bay and the Reef depend on a chain of single links. Any one that fails cuts someone off."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Ping no gateway funciona, ping no Farol não. Onde procurar primeiro?",
+    "en": "Ping to the gateway works, ping to the Lighthouse doesn't. Where to look first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Na rota entre o gateway e o Farol",
+      "en": "In the route between the gateway and the Lighthouse"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a primeira coisa que falhou está depois do gateway.",
+      "en": "Right: the first thing that failed is past the gateway."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No DNS",
+      "en": "In DNS"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O ping no IP nem usa DNS.",
+      "en": "Pinging the IP doesn't even use DNS."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No cabo da Baía",
+      "en": "In the Bay's cable"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O gateway respondeu: o cabo local está bom.",
+      "en": "The gateway answered: the local cable is fine."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Na Baía, rode os testes de baixo para cima e ache a causa raiz.",
+     "en": "At the Bay, run the tests bottom-up and find the root cause."
+    }
+   ],
+   "bancada": {
+    "tipo": "diagnostico",
+    "titulo": {
+     "pt": "Testes na Baía",
+     "en": "Tests at the Bay"
+    },
+    "minimo": 4,
+    "testes": [
+     {
+      "rotulo": {
+       "pt": "Luz do enlace local",
+       "en": "Local link light"
+      },
+      "saida": {
+       "pt": "acesa",
+       "en": "on"
+      },
+      "ok": true
+     },
+     {
+      "rotulo": {
+       "pt": "Ping no gateway da Baía",
+       "en": "Ping the Bay gateway"
+      },
+      "comando": "ping 10.0.9.1",
+      "saida": {
+       "pt": "resposta em 1 ms",
+       "en": "reply in 1 ms"
+      },
+      "ok": true,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Caminho até o Farol",
+       "en": "Path to the Lighthouse"
+      },
+      "comando": "traceroute 10.0.2.7",
+      "saida": {
+       "pt": "1 10.0.9.1 · 2 * * * (sem resposta depois do gateway)",
+       "en": "1 10.0.9.1 · 2 * * * (no reply past the gateway)"
+      },
+      "ok": false,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Perguntar ao DNS",
+       "en": "Ask DNS"
+      },
+      "comando": "nslookup mural.farol.exemplo",
+      "saida": {
+       "pt": "servidor DNS não alcançado",
+       "en": "DNS server not reached"
+      },
+      "ok": false
+     },
+     {
+      "rotulo": {
+       "pt": "Abrir o mural",
+       "en": "Open the board"
+      },
+      "comando": "abrir https://mural.farol.exemplo",
+      "saida": {
+       "pt": "não foi possível conectar",
+       "en": "could not connect"
+      },
+      "ok": false
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a causa raiz?",
+     "en": "What is the root cause?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O enlace entre a Baía e o Recife (a rota para logo depois do gateway)",
+       "en": "The link between the Bay and the Reef (the route stops right past the gateway)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o traceroute morre no primeiro salto depois do gateway. DNS e mural falham por consequência.",
+       "en": "Right: traceroute dies at the first hop past the gateway. DNS and the board fail as a consequence."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O DNS",
+       "en": "DNS"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O DNS nem foi alcançado: a falha vem antes.",
+       "en": "DNS wasn't even reached: the failure comes earlier."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O servidor do mural",
+       "en": "The board server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nenhum pacote chegou perto do Farol.",
+       "en": "No packet got anywhere near the Lighthouse."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Qual é o primeiro teste que falha, de baixo para cima?",
+     "en": "Which is the first test to fail, bottom-up?"
+    },
+    {
+     "pt": "O traceroute mostra até onde o pacote chegou.",
+     "en": "Traceroute shows how far the packet got."
+    },
+    {
+     "pt": "Exemplo resolvido: enlace ok, gateway ok, traceroute para depois do gateway → enlace Baía–Recife.",
+     "en": "Worked example: link ok, gateway ok, traceroute stops past the gateway → Bay–Reef link."
+    }
+   ],
+   "regra": {
+    "pt": "A primeira camada que falha, de baixo para cima, é a causa raiz; o resto é consequência.",
+    "en": "The first layer that fails, bottom-up, is the root cause; the rest is consequence."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Consertei o enlace. Agora quero que **nenhuma queda de um enlace isole ninguém**. Tenho rádio para **um enlace novo** só. Qual?",
+     "en": "I fixed the link. Now I want **no single link failure to isolate anyone**. I have radio for just **one new link**. Which one?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Um enlace novo basta para tirar todos os pontos únicos de falha?",
+     "en": "Is one new link enough to remove every single point of failure?"
+    },
+    "opcoes": [
+     {
+      "pt": "não, precisa de um para cada ilha pendurada",
+      "en": "no, you need one for each hanging island"
+     },
+     {
+      "pt": "sim, se fechar um anel com a corrente",
+      "en": "yes, if it closes a ring with the chain"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Farol–Recife–Baía é uma corrente. Um enlace Baía–Farol fecha um anel: cada enlace dela passa a ter alternativa.",
+     "en": "Lighthouse–Reef–Bay is a chain. A Bay–Lighthouse link closes a ring: each of its links gets an alternative."
+    }
+   },
+   "bancada": {
+    "tipo": "rede",
+    "titulo": {
+     "pt": "Um enlace a mais",
+     "en": "One more link"
+    },
+    "instrucao": {
+     "pt": "Ligue um enlace novo para que nenhuma queda isole ninguém.",
+     "en": "Switch on one new link so no failure isolates anyone."
+    },
+    "modo": "construir",
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 90,
+      "y": 110,
+      "tipo": "casa"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 90,
+      "y": 290,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 290,
+      "y": 200,
+      "tipo": "servidor"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 460,
+      "y": 110,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 560,
+      "y": 280,
+      "tipo": "casa"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "P",
+      "fixo": true
+     },
+     {
+      "a": "V",
+      "b": "F",
+      "fixo": true
+     },
+     {
+      "a": "P",
+      "b": "F",
+      "fixo": true
+     },
+     {
+      "a": "F",
+      "b": "R",
+      "fixo": true
+     },
+     {
+      "a": "R",
+      "b": "B",
+      "fixo": true
+     },
+     {
+      "a": "B",
+      "b": "F"
+     },
+     {
+      "a": "R",
+      "b": "V"
+     },
+     {
+      "a": "B",
+      "b": "P"
+     }
+    ],
+    "meta": {
+     "tipo": "redundante",
+     "orcamento": 6,
+     "ok": {
+      "pt": "Nenhum enlace sozinho isola ninguém agora.",
+      "en": "No single link isolates anyone now."
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Os tracejados são os pontos únicos: Farol–Recife e Recife–Baía.",
+     "en": "The dashed ones are the single points: Lighthouse–Reef and Reef–Bay."
+    },
+    {
+     "pt": "Um enlace que ligue a Baía de volta ao resto fecha uma volta.",
+     "en": "A link joining the Bay back to the rest closes a loop."
+    },
+    {
+     "pt": "Exemplo resolvido: Baía–Farol fecha o anel Farol–Recife–Baía. (Baía–Porto também funciona.)",
+     "en": "Worked example: Bay–Lighthouse closes the Lighthouse–Reef–Bay ring. (Bay–Harbour works too.)"
+    }
+   ],
+   "concluir": {
+    "pt": "Recife–Vila não resolveria: a Baía continuaria pendurada num enlace só.",
+    "en": "Reef–Village wouldn't solve it: the Bay would still hang on a single link."
+   },
+   "regra": {
+    "pt": "Corrente de enlaces únicos se resolve fechando um anel: um enlace bem escolhido protege vários.",
+    "en": "A chain of single links is fixed by closing a ring: one well-chosen link protects several."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "O escritório de uma empresa tem cinco salas, e o depósito está ligado só pela recepção. Com **um** cabo novo, tire todos os pontos únicos de falha.",
+    "en": "A company office has five rooms, and the storeroom connects only through reception. With **one** new cable, remove every single point of failure."
+   }
+  ],
+  "bancada": {
+   "tipo": "rede",
+   "modo": "construir",
+   "largura": 640,
+   "altura": 380,
+   "nos": [
+    {
+     "id": "SR",
+     "nome": {
+      "pt": "Servidores",
+      "en": "Servers"
+     },
+     "x": 320,
+     "y": 70,
+     "tipo": "servidor"
+    },
+    {
+     "id": "FI",
+     "nome": {
+      "pt": "Financeiro",
+      "en": "Finance"
+     },
+     "x": 120,
+     "y": 170,
+     "tipo": "casa"
+    },
+    {
+     "id": "RE",
+     "nome": {
+      "pt": "Recepção",
+      "en": "Reception"
+     },
+     "x": 520,
+     "y": 170,
+     "tipo": "casa"
+    },
+    {
+     "id": "VE",
+     "nome": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "x": 200,
+     "y": 320,
+     "tipo": "casa"
+    },
+    {
+     "id": "DE",
+     "nome": {
+      "pt": "Depósito",
+      "en": "Storeroom"
+     },
+     "x": 470,
+     "y": 330,
+     "tipo": "casa"
+    }
+   ],
+   "enlaces": [
+    {
+     "a": "SR",
+     "b": "FI",
+     "fixo": true
+    },
+    {
+     "a": "FI",
+     "b": "VE",
+     "fixo": true
+    },
+    {
+     "a": "VE",
+     "b": "SR",
+     "fixo": true
+    },
+    {
+     "a": "SR",
+     "b": "RE",
+     "fixo": true
+    },
+    {
+     "a": "RE",
+     "b": "DE",
+     "fixo": true
+    },
+    {
+     "a": "DE",
+     "b": "VE"
+    },
+    {
+     "a": "RE",
+     "b": "FI"
+    },
+    {
+     "a": "DE",
+     "b": "FI"
+    }
+   ],
+   "meta": {
+    "tipo": "redundante",
+    "orcamento": 6,
+    "ok": {
+     "pt": "Nenhum cabo sozinho isola uma sala.",
+     "en": "No single cable isolates a room."
+    }
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Quem está pendurado? Recepção e Depósito.",
+    "en": "Who's hanging? Reception and Storeroom."
+   },
+   {
+    "pt": "O cabo novo precisa ligar o Depósito a alguém fora da corrente.",
+    "en": "The new cable must join the Storeroom to someone outside the chain."
+   },
+   {
+    "pt": "Exemplo resolvido: Depósito–Vendas (ou Depósito–Financeiro) fecha um anel com Servidores e Recepção.",
+    "en": "Worked example: Storeroom–Sales (or Storeroom–Finance) closes a ring with Servers and Reception."
+   }
+  ],
+  "regra": {
+   "pt": "Ache a ponta da corrente e ligue-a de volta ao resto: um cabo, vários pontos únicos a menos.",
+   "en": "Find the end of the chain and link it back to the rest: one cable, several fewer single points."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "O traceroute para no primeiro salto depois do gateway. A causa mais provável está…",
+    "en": "Traceroute stops at the first hop past the gateway. The likely cause is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "no enlace ou roteador logo depois do gateway",
+       "en": "in the link or router just past the gateway"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "no DNS",
+       "en": "in DNS"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Traceroute pelo IP não depende de DNS.",
+       "en": "Traceroute by IP doesn't depend on DNS."
+      }
+     },
+     {
+      "texto": {
+       "pt": "no navegador",
+       "en": "in the browser"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O navegador nem entrou na história.",
+       "en": "The browser isn't involved at all."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Diagnóstico: de baixo para cima, até a primeira falha (o traceroute mostra onde a rota para). Consertar é metade: tire o ponto único de falha fechando um anel, com o enlace que protege mais gastando menos.",
+  "en": "Troubleshooting: bottom-up, to the first failure (traceroute shows where the route stops). Fixing is half of it: remove the single point of failure by closing a ring, with the link that protects most for the least."
+ }
+}
