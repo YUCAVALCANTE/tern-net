@@ -69,5 +69,28 @@ export async function resolverBancada(p, corpo, b, M) {
     await corpo.locator('button.btn').click();
     return;
   }
+  if (b.tipo === 'balancear') {
+    if ((b.meta?.tipo || 'observar') === 'observar') return;
+    // busca pesos inteiros de 0 a 10 (servidores no ar) sem estouro
+    const vivos = b.servidores.map((x, i) => ({ x, i })).filter(o => !o.x.fora);
+    const folga = b.meta.folga || 0;
+    let achou = null;
+    const rec = (k, pesos) => {
+      if (achou) return;
+      if (k === vivos.length) {
+        const todos = b.servidores.map(() => 0); vivos.forEach((o, j) => { todos[o.i] = pesos[j]; });
+        if (todos.every(p => p === 0)) return;
+        const { estouros } = M.dividir(b.total, todos, b.servidores.map(x => x.capacidade * (1 - folga)));
+        if (!estouros.some(Boolean)) achou = pesos;
+        return;
+      }
+      for (let w = 0; w <= 10; w++) rec(k + 1, [...pesos, w]);
+    };
+    rec(0, []);
+    const faixas = corpo.locator('input[type=range]');
+    for (let j = 0; j < vivos.length; j++) await faixas.nth(j).evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, achou[j]);
+    await corpo.locator('button.btn').click();
+    return;
+  }
   throw new Error(`teste não sabe resolver a bancada ${b.tipo}`);
 }

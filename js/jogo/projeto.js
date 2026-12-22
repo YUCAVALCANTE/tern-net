@@ -3,6 +3,7 @@
 // = { concluida: true, nota }, e é assim que o banco confere o certificado (mínimo = missões + 1).
 import { tx, L, t } from './i18n.js';
 import { h, limpar, rico, anunciar, retorno, fala } from './ui.js';
+import { criarBancada } from './bancadas.js';
 import { conferirNumero } from './logica.js';
 import * as E from './estado.js';
 
@@ -120,11 +121,12 @@ export function telaProjeto(C, P, raiz) {
   } }, reg.tentativas ? L('Enviar de novo', 'Resubmit') : L('Entregar o relatório', 'Hand in the report'));
 
   limpar(raiz).append(h('article', { class: 'pagina-projeto envelope' }, voltar,
-    h('p', { class: 'sobre' }, L('Projeto final · Mirante do conselho', 'Final project · Council lookout')),
+    h('p', { class: 'sobre' }, L('Projeto final · Sala de mapas do Farol', 'Final project · Lighthouse map room')),
     h('h1', { tabindex: '-1' }, tx(P.titulo)),
     fala('beacon', rico(P.abertura)),
     h('section', { class: 'cartao dossie', 'aria-labelledby': 'dossie-t' },
-      h('h2', { id: 'dossie-t' }, L('Dossiê do experimento', 'Experiment dossier')),
+      h('h2', { id: 'dossie-t' }, L('Dossiê da rede', 'Network dossier')),
+      P.mapa ? h('div', { class: 'proj-mapa' }, criarBancada({ tipo: 'rede', modo: 'derrubar', meta: { tipo: 'observar' }, mostrarCusto: true, mostrarUnicos: false, ...P.mapa }).el) : null,
       h('ul', {}, P.dossie.map(d => rico(d, 'li')))),
     h('section', { class: 'cartao proj-regras', 'aria-labelledby': 'regras-t' },
       h('h2', { id: 'regras-t' }, L('Como o relatório é avaliado', 'How the report is marked')),

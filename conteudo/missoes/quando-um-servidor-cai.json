@@ -1,0 +1,487 @@
+{
+ "id": "quando-um-servidor-cai",
+ "mundo": "09",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "Quando um servidor cai",
+  "en": "When a server goes down"
+ },
+ "seo": {
+  "slug": "redundancia-servidores-n-mais-1",
+  "titulo": {
+   "pt": "Redundância de servidores e N+1: aula grátis com balanceador e falhas",
+   "en": "Server redundancy and N+1: free lesson with a load balancer and failures"
+  },
+  "descricao": {
+   "pt": "Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.",
+   "en": "See what happens when a server fails behind the load balancer, what health checks are for and how to size with N+1 to survive a failure."
+  }
+ },
+ "abertura": {
+  "pt": "Às três da tarde, o servidor do Porto apagou. O balanceador continuou mandando pedidos para ele por um tempo, e metade da Vila viu erro. Depois tudo foi para o Farol e para a Vila, que quase não deram conta. O Beacon quer um plano para a próxima vez.",
+  "en": "At three in the afternoon, the Harbour server went dark. The balancer kept sending requests to it for a while, and half the Village saw errors. Then everything went to the Lighthouse and the Village, which barely coped. Beacon wants a plan for next time."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O balanceador faz **checagens de saúde**: de tempos em tempos pergunta a cada servidor “você está bem?”. Quem não responde sai da roda até voltar. Sem isso, ele segue mandando pedidos para um servidor morto.",
+    "en": "The balancer runs **health checks**: every so often it asks each server “are you OK?”. Whoever doesn't answer leaves the rotation until it comes back. Without that, it keeps sending requests to a dead server."
+   },
+   {
+    "pt": "Redundância de verdade é **N+1**: se você precisa de N servidores para a carga, tenha N+1, para que a queda de qualquer um não sobrecarregue os outros. É o mesmo raciocínio do enlace redundante do Mundo 01, agora para servidores.",
+    "en": "Real redundancy is **N+1**: if you need N servers for the load, have N+1, so losing any one doesn't overload the rest. It's the same reasoning as the redundant link in World 01, now for servers."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Checagem de saúde",
+     "en": "Health check"
+    },
+    "def": {
+     "pt": "Pedido periódico do balanceador para saber se cada servidor está vivo.",
+     "en": "Periodic request from the balancer to find out whether each server is alive."
+    }
+   },
+   {
+    "termo": {
+     "pt": "N+1",
+     "en": "N+1"
+    },
+    "def": {
+     "pt": "Ter um servidor (ou enlace) a mais do que o necessário, para aguentar a falha de um.",
+     "en": "Having one server (or link) more than needed, to survive the failure of one."
+    },
+    "dia": {
+     "pt": "Hospitais com gerador reserva.",
+     "en": "Hospitals with a backup generator."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Failover",
+     "en": "Failover"
+    },
+    "def": {
+     "pt": "Passar o trabalho de quem falhou para quem está bem, automaticamente.",
+     "en": "Moving the work from whoever failed to whoever is fine, automatically."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O Porto caiu. Chegam **400** pedidos/s para o Farol (300) e a Vila (100), com os pesos antigos.",
+    "en": "The Harbour is down. **400** requests/s arrive for the Lighthouse (300) and the Village (100), with the old weights."
+   },
+   "passos": [
+    {
+     "pt": "Sem o Porto, a capacidade total cai para 400: zero folga.",
+     "en": "Without the Harbour, total capacity drops to 400: zero headroom."
+    },
+    {
+     "pt": "Qualquer pico a mais e alguém transborda.",
+     "en": "Any extra spike and someone overflows."
+    }
+   ],
+   "bancada": {
+    "tipo": "balancear",
+    "total": 400,
+    "servidores": [
+     {
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "capacidade": 300,
+      "peso": 3
+     },
+     {
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "capacidade": 200,
+      "peso": 2,
+      "fora": true
+     },
+     {
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "capacidade": 100,
+      "peso": 1
+     }
+    ],
+    "meta": {
+     "tipo": "observar"
+    }
+   },
+   "conclusao": {
+    "pt": "A divisão aguenta hoje, no limite. A pergunta do Beacon é: quantos servidores para aguentar uma queda com folga?",
+    "en": "The split copes today, at the limit. Beacon's question is: how many servers to survive a failure with headroom?"
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Para que serve a checagem de saúde?",
+    "en": "What is the health check for?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Tirar da roda o servidor que não responde",
+      "en": "To remove from rotation the server that doesn't answer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sem ela, pedidos vão para um servidor morto.",
+      "en": "Right: without it, requests go to a dead server."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Deixar o servidor mais rápido",
+      "en": "To make the server faster"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela só pergunta se está vivo.",
+      "en": "It only asks whether it's alive."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O **Porto** caiu. Chegam **380** pedidos/s. Redistribua os pesos entre **Farol** (300) e **Vila** (100) para ninguém transbordar.",
+     "en": "The **Harbour** is down. **380** requests/s arrive. Redistribute the weights between the **Lighthouse** (300) and the **Village** (100) so nobody overflows."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Do jeito que está (pesos iguais, 1 e 1), alguém transborda?",
+     "en": "As it stands (equal weights, 1 and 1), does anyone overflow?"
+    },
+    "opcoes": [
+     {
+      "pt": "não, 380 cabe em 400",
+      "en": "no, 380 fits in 400"
+     },
+     {
+      "pt": "sim, a Vila",
+      "en": "yes, the Village"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Pesos iguais mandam 190 para cada um. A Vila aguenta 100: transborda, mesmo com capacidade total sobrando.",
+     "en": "Equal weights send 190 to each. The Village handles 100: it overflows, even with total capacity to spare."
+    }
+   },
+   "bancada": {
+    "tipo": "balancear",
+    "total": 380,
+    "servidores": [
+     {
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "capacidade": 300,
+      "peso": 1
+     },
+     {
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "capacidade": 200,
+      "peso": 2,
+      "fora": true
+     },
+     {
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "capacidade": 100,
+      "peso": 1
+     }
+    ],
+    "meta": {
+     "tipo": "sem-estouro"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O Porto está fora: só Farol e Vila contam.",
+     "en": "The Harbour is out: only the Lighthouse and Village count."
+    },
+    {
+     "pt": "Proporção das capacidades que sobraram: 300 : 100.",
+     "en": "Ratio of the remaining capacities: 300 : 100."
+    },
+    {
+     "pt": "Exemplo resolvido: pesos Farol 3, Vila 1 → 285 e 95 pedidos/s.",
+     "en": "Worked example: weights Lighthouse 3, Village 1 → 285 and 95 requests/s."
+    }
+   ],
+   "regra": {
+    "pt": "Servidor fora do ar sai da conta: redistribua pelos que sobraram, ainda na proporção da capacidade.",
+    "en": "A downed server leaves the sum: redistribute across the rest, still in proportion to capacity."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Vou comprar servidores iguais, de **200** pedidos/s cada. O pico é de **500** pedidos/s. Quantos servidores preciso para aguentar o pico **mesmo com um deles fora do ar** (N+1)?",
+     "en": "I'll buy identical servers, **200** requests/s each. The peak is **500** requests/s. How many servers do I need to handle the peak **even with one of them down** (N+1)?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para aguentar 500 com servidores de 200, sem falha nenhuma, bastam…",
+     "en": "To handle 500 with 200 servers, with no failure, you need…"
+    },
+    "opcoes": [
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "2 dão 400, pouco. 3 dão 600. Esse é o N. Para aguentar uma falha, N+1.",
+     "en": "2 give 400, too little. 3 give 600. That's N. To survive a failure, N+1."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "servidores",
+     "en": "servers"
+    },
+    "pergunta": {
+     "pt": "Servidores com N+1",
+     "en": "Servers with N+1"
+    },
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o N: aguentam o pico com todos de pé. Se um cair, sobram 400 para 500.",
+       "en": "3 is N: they handle the peak with everyone up. If one fails, 400 remain for 500."
+      }
+     },
+     {
+      "valor": 2.5,
+      "fb": {
+       "pt": "Não existe meio servidor: arredonde para cima, e depois some 1.",
+       "en": "There's no half server: round up, then add 1."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro ache N: quantos de 200 cobrem 500?",
+     "en": "First find N: how many 200s cover 500?"
+    },
+    {
+     "pt": "500 ÷ 200 = 2,5 → arredonda para 3.",
+     "en": "500 ÷ 200 = 2.5 → round up to 3."
+    },
+    {
+     "pt": "Exemplo resolvido: N = 3; N + 1 = **4**. Se um cair, 3 × 200 = 600 ≥ 500.",
+     "en": "Worked example: N = 3; N + 1 = **4**. If one fails, 3 × 200 = 600 ≥ 500."
+    }
+   ],
+   "regra": {
+    "pt": "N+1: calcule N pela carga (arredondando para cima) e some um reserva.",
+    "en": "N+1: work out N from the load (rounding up) and add a spare."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "Lembra do começo da tarde, quando o Porto caiu e metade da Vila viu erro por alguns minutos? O que faltou?",
+     "en": "Remember early afternoon, when the Harbour fell and half the Village saw errors for a few minutes? What was missing?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Uma checagem de saúde frequente, para tirar o Porto da roda logo",
+       "en": "A frequent health check, to remove the Harbour from rotation quickly"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o balanceador só soube da queda minutos depois e seguiu mandando pedidos para lá.",
+       "en": "Right: the balancer only learned of the failure minutes later and kept sending requests there."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mais memória no Porto",
+       "en": "More memory in the Harbour"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O Porto caiu de vez; memória não mudaria para onde os pedidos iam.",
+       "en": "The Harbour went down entirely; memory wouldn't change where requests went."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar HTTPS por HTTP",
+       "en": "Swap HTTPS for HTTP"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada a ver: o problema era mandar pedido para servidor morto.",
+       "en": "Unrelated: the problem was sending requests to a dead server."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem decide para onde vai cada pedido?",
+     "en": "Who decides where each request goes?"
+    },
+    {
+     "pt": "Como ele descobre que um servidor caiu?",
+     "en": "How does it find out a server is down?"
+    },
+    {
+     "pt": "Exemplo resolvido: checagem a cada 5 s → o Porto sai da roda em segundos, não em minutos.",
+     "en": "Worked example: a check every 5 s → the Harbour leaves the rotation in seconds, not minutes."
+    }
+   ],
+   "regra": {
+    "pt": "Redundância só funciona se alguém percebe a falha rápido: checagem de saúde + failover automático.",
+    "en": "Redundancy only works if someone notices the failure quickly: health checks + automatic failover."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Num aplicativo de banco, o **Servidor B** caiu no horário de pico: chegam **420** pedidos/s. Redistribua entre os que sobraram sem ninguém transbordar.",
+    "en": "At a banking app, **Server B** fell at peak time: **420** requests/s arrive. Redistribute among the rest without anyone overflowing."
+   }
+  ],
+  "bancada": {
+   "tipo": "balancear",
+   "total": 420,
+   "servidores": [
+    {
+     "nome": {
+      "pt": "Servidor A",
+      "en": "Server A"
+     },
+     "capacidade": 200,
+     "peso": 1
+    },
+    {
+     "nome": {
+      "pt": "Servidor B",
+      "en": "Server B"
+     },
+     "capacidade": 200,
+     "peso": 1,
+     "fora": true
+    },
+    {
+     "nome": {
+      "pt": "Servidor C",
+      "en": "Server C"
+     },
+     "capacidade": 150,
+     "peso": 1
+    },
+    {
+     "nome": {
+      "pt": "Servidor D",
+      "en": "Server D"
+     },
+     "capacidade": 100,
+     "peso": 1
+    }
+   ],
+   "meta": {
+    "tipo": "sem-estouro"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Sobraram 200 + 150 + 100 = 450 para 420: dá, mas com pouca folga.",
+    "en": "Remaining: 200 + 150 + 100 = 450 for 420: it fits, but with little headroom."
+   },
+   {
+    "pt": "Pesos na proporção 200 : 150 : 100 = 4 : 3 : 2.",
+    "en": "Weights in the ratio 200 : 150 : 100 = 4 : 3 : 2."
+   },
+   {
+    "pt": "Exemplo resolvido: pesos A 4, C 3, D 2 → 187, 140 e 93 pedidos/s.",
+    "en": "Worked example: weights A 4, C 3, D 2 → 187, 140 and 93 requests/s."
+   }
+  ],
+  "regra": {
+   "pt": "Depois de uma falha, a divisão certa é pela capacidade de quem sobrou.",
+   "en": "After a failure, the right split is by the capacity of whoever is left."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Pico de 300/s, servidores de 100/s cada. Quantos para N+1?",
+    "en": "Peak of 300/s, servers of 100/s each. How many for N+1?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o N. Some o reserva.",
+       "en": "3 is N. Add the spare."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Checagem de saúde tira da roda o servidor que não responde; failover passa o trabalho para os outros. N+1: N servidores pela carga (arredondando para cima) e mais um reserva. Depois de uma falha, redistribua pela capacidade de quem sobrou.",
+  "en": "Health checks remove a server that doesn't answer from the rotation; failover moves the work to the others. N+1: N servers for the load (rounding up) plus one spare. After a failure, redistribute by the capacity of whoever is left."
+ }
+}

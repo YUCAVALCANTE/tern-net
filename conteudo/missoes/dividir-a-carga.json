@@ -1,0 +1,400 @@
+{
+ "id": "dividir-a-carga",
+ "mundo": "09",
+ "quem": "gale",
+ "titulo": {
+  "pt": "Dividir a carga",
+  "en": "Splitting the load"
+ },
+ "seo": {
+  "slug": "balanceamento-de-carga",
+  "titulo": {
+   "pt": "Balanceamento de carga: aula grátis com pesos, capacidade e folga",
+   "en": "Load balancing: free lesson with weights, capacity and headroom"
+  },
+  "descricao": {
+   "pt": "Aprenda a dividir pedidos entre servidores de capacidades diferentes com pesos, por que dividir igual derruba o menor e como deixar folga.",
+   "en": "Learn to split requests across servers of different capacities with weights, why splitting equally brings down the smallest and how to leave headroom."
+  }
+ },
+ "abertura": {
+  "pt": "Depois da regata, o Farol ganhou ajuda: três servidores para o mural, no Farol, no Porto e na Vila. Só que eles não são iguais. A Gale colocou um balanceador na frente e precisa decidir quanto mandar para cada um.",
+  "en": "After the regatta, the Lighthouse got help: three servers for the board, at the Lighthouse, the Harbour and the Village. But they're not the same. Gale put a load balancer in front and must decide how much to send to each."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **balanceador de carga** recebe todos os pedidos e reparte entre vários servidores. Quem está do lado de fora vê um endereço só; atrás dele, vários servidores dividem o trabalho.",
+    "en": "A **load balancer** receives all requests and spreads them across several servers. From outside you see a single address; behind it, several servers share the work."
+   },
+   {
+    "pt": "Repartir **igual** (rodízio, um para cada) só funciona com servidores iguais. Com capacidades diferentes, use **pesos** proporcionais à capacidade. E deixe **folga**: servidor a 100% vira fila (Mundo 08).",
+    "en": "Splitting **equally** (round robin, one each) only works with identical servers. With different capacities, use **weights** proportional to capacity. And leave **headroom**: a server at 100% becomes a queue (World 08)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Balanceador de carga",
+     "en": "Load balancer"
+    },
+    "def": {
+     "pt": "Componente que recebe os pedidos e escolhe para qual servidor cada um vai.",
+     "en": "Component that receives requests and chooses which server each one goes to."
+    },
+    "dia": {
+     "pt": "Sites grandes têm dezenas de servidores atrás de um balanceador.",
+     "en": "Big sites have dozens of servers behind a balancer."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Rodízio (round robin)",
+     "en": "Round robin"
+    },
+    "def": {
+     "pt": "Um pedido para cada servidor, em ordem, sem olhar o tamanho de ninguém.",
+     "en": "One request to each server, in turn, without looking at anyone's size."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Peso",
+     "en": "Weight"
+    },
+    "def": {
+     "pt": "Número que diz quanto cada servidor recebe em relação aos outros. Peso 3 recebe o triplo de peso 1.",
+     "en": "Number saying how much each server gets relative to the others. Weight 3 gets three times weight 1."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Chegam **540** pedidos por segundo. Capacidades: Farol 300, Porto 200, Vila 100. Pesos iguais (1, 1, 1).",
+    "en": "**540** requests per second arrive. Capacities: Lighthouse 300, Harbour 200, Village 100. Equal weights (1, 1, 1)."
+   },
+   "passos": [
+    {
+     "pt": "Cada um recebe 540 ÷ 3 = 180. A Vila (100) transborda, enquanto o Farol tem sobra.",
+     "en": "Each gets 540 ÷ 3 = 180. The Village (100) overflows, while the Lighthouse has room to spare."
+    },
+    {
+     "pt": "Mexa nos pesos e veja as barras.",
+     "en": "Move the weights and watch the bars."
+    }
+   ],
+   "bancada": {
+    "tipo": "balancear",
+    "total": 540,
+    "servidores": [
+     {
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "capacidade": 300,
+      "peso": 1
+     },
+     {
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "capacidade": 200,
+      "peso": 1
+     },
+     {
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "capacidade": 100,
+      "peso": 1
+     }
+    ],
+    "meta": {
+     "tipo": "observar"
+    }
+   },
+   "conclusao": {
+    "pt": "Somadas, as capacidades (600) dão conta dos 540. O problema não é falta de servidor: é a divisão.",
+    "en": "Together, the capacities (600) can handle 540. The problem isn't too few servers: it's the split."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Dois servidores: um aguenta 400/s, o outro 100/s. Rodízio puro com 400 pedidos/s…",
+    "en": "Two servers: one handles 400/s, the other 100/s. Plain round robin with 400 requests/s…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "funciona, sobra capacidade",
+      "en": "works, there's capacity to spare"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada um recebe 200: o pequeno (100) transborda.",
+      "en": "Each gets 200: the small one (100) overflows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "derruba o servidor menor",
+      "en": "brings down the smaller server"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 200 para quem aguenta 100.",
+      "en": "Right: 200 for one that handles 100."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Chegam **540** pedidos por segundo. Ajuste os **pesos** para ninguém transbordar.",
+     "en": "**540** requests per second arrive. Adjust the **weights** so nobody overflows."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para não transbordar, os pesos devem seguir…",
+     "en": "To avoid overflowing, the weights should follow…"
+    },
+    "opcoes": [
+     {
+      "pt": "o mesmo número para todos",
+      "en": "the same number for everyone"
+     },
+     {
+      "pt": "a proporção das capacidades (3 : 2 : 1)",
+      "en": "the ratio of the capacities (3 : 2 : 1)"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com pesos 3, 2 e 1, cada um recebe na mesma proporção da sua capacidade: 270, 180 e 90.",
+     "en": "With weights 3, 2 and 1, each gets in the same ratio as its capacity: 270, 180 and 90."
+    }
+   },
+   "bancada": {
+    "tipo": "balancear",
+    "total": 540,
+    "servidores": [
+     {
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "capacidade": 300,
+      "peso": 1
+     },
+     {
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "capacidade": 200,
+      "peso": 1
+     },
+     {
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "capacidade": 100,
+      "peso": 1
+     }
+    ],
+    "meta": {
+     "tipo": "sem-estouro"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Quem está vermelho precisa de menos peso; quem tem sobra, de mais.",
+     "en": "Whoever is red needs less weight; whoever has room, more."
+    },
+    {
+     "pt": "As capacidades estão na proporção 300 : 200 : 100.",
+     "en": "The capacities are in the ratio 300 : 200 : 100."
+    },
+    {
+     "pt": "Exemplo resolvido: pesos 3, 2, 1 → 270, 180 e 90 pedidos/s. Ninguém passa.",
+     "en": "Worked example: weights 3, 2, 1 → 270, 180 and 90 requests/s. Nobody goes over."
+    }
+   ],
+   "regra": {
+    "pt": "Servidores diferentes: pesos proporcionais à capacidade.",
+    "en": "Different servers: weights proportional to capacity."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Com pesos **3, 2 e 1** e **600** pedidos por segundo, quantos pedidos por segundo vão para o **Farol** (peso 3)?",
+     "en": "With weights **3, 2 and 1** and **600** requests per second, how many per second go to the **Lighthouse** (weight 3)?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 300,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "pedidos/s",
+     "en": "requests/s"
+    },
+    "pergunta": {
+     "pt": "Carga do Farol",
+     "en": "Lighthouse load"
+    },
+    "erros": [
+     {
+      "valor": 200,
+      "fb": {
+       "pt": "200 seria divisão igual. Com pesos, o Farol leva 3 de cada 6 partes.",
+       "en": "200 would be an equal split. With weights, the Lighthouse takes 3 of every 6 parts."
+      }
+     },
+     {
+      "valor": 1800,
+      "fb": {
+       "pt": "Não multiplique pelo peso direto: divida pela soma dos pesos (6) antes.",
+       "en": "Don't multiply by the weight directly: divide by the sum of weights (6) first."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Some os pesos: 3 + 2 + 1.",
+     "en": "Add the weights: 3 + 2 + 1."
+    },
+    {
+     "pt": "O Farol leva 3 partes de 6.",
+     "en": "The Lighthouse takes 3 parts of 6."
+    },
+    {
+     "pt": "Exemplo resolvido: 600 × 3 ÷ 6 = **300**.",
+     "en": "Worked example: 600 × 3 ÷ 6 = **300**."
+    }
+   ],
+   "concluir": {
+    "pt": "300 é exatamente a capacidade do Farol: 100% de uso. Funciona no papel, mas sem folga nenhuma vira fila (Mundo 08).",
+    "en": "300 is exactly the Lighthouse's capacity: 100% use. It works on paper, but with no headroom it becomes a queue (World 08)."
+   },
+   "regra": {
+    "pt": "Carga de um servidor = total × peso ÷ soma dos pesos.",
+    "en": "A server's load = total × weight ÷ sum of weights."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Numa loja on-line, chegam **450** pedidos por segundo para quatro servidores. A regra da equipe: nenhum servidor passa de **80%** da capacidade. Ajuste os pesos.",
+    "en": "At an online shop, **450** requests per second arrive for four servers. The team's rule: no server goes above **80%** of capacity. Adjust the weights."
+   }
+  ],
+  "bancada": {
+   "tipo": "balancear",
+   "total": 450,
+   "servidores": [
+    {
+     "nome": {
+      "pt": "Servidor A",
+      "en": "Server A"
+     },
+     "capacidade": 250,
+     "peso": 1
+    },
+    {
+     "nome": {
+      "pt": "Servidor B",
+      "en": "Server B"
+     },
+     "capacidade": 150,
+     "peso": 1
+    },
+    {
+     "nome": {
+      "pt": "Servidor C",
+      "en": "Server C"
+     },
+     "capacidade": 100,
+     "peso": 1
+    },
+    {
+     "nome": {
+      "pt": "Servidor D",
+      "en": "Server D"
+     },
+     "capacidade": 100,
+     "peso": 1
+    }
+   ],
+   "meta": {
+    "tipo": "sem-estouro",
+    "folga": 0.2
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "80% de 250, 150, 100 e 100 = 200, 120, 80 e 80. Somam 480, então dá.",
+    "en": "80% of 250, 150, 100 and 100 = 200, 120, 80 and 80. They add to 480, so it fits."
+   },
+   {
+    "pt": "Pesos na proporção das capacidades: 5 : 3 : 2 : 2.",
+    "en": "Weights in the ratio of the capacities: 5 : 3 : 2 : 2."
+   },
+   {
+    "pt": "Exemplo resolvido: pesos 5, 3, 2, 2 → 187, 112, 75 e 75 pedidos/s, todos abaixo de 80%.",
+    "en": "Worked example: weights 5, 3, 2, 2 → 187, 112, 75 and 75 requests/s, all under 80%."
+   }
+  ],
+  "regra": {
+   "pt": "Planeje com folga: pesos pela capacidade e um teto de uso abaixo de 100%.",
+   "en": "Plan with headroom: weights by capacity and a usage ceiling below 100%."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Pesos 1 e 3, 400 pedidos/s. Quanto vai para o servidor de peso 3?",
+    "en": "Weights 1 and 3, 400 requests/s. How much goes to the weight-3 server?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 300,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 200,
+      "fb": {
+       "pt": "Isso seria divisão igual: 400 × 3 ÷ 4.",
+       "en": "That would be an equal split: 400 × 3 ÷ 4."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Balanceador reparte os pedidos entre servidores atrás de um endereço só. Rodízio igual só serve para servidores iguais; com capacidades diferentes, pesos proporcionais. Carga = total × peso ÷ soma dos pesos. Deixe folga.",
+  "en": "A load balancer spreads requests across servers behind a single address. Equal round robin only suits identical servers; with different capacities, proportional weights. Load = total × weight ÷ sum of weights. Leave headroom."
+ }
+}

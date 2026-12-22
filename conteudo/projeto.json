@@ -1,0 +1,590 @@
+{
+ "id": "projeto-final",
+ "titulo": {
+  "pt": "A rede do arquipélago",
+  "en": "The archipelago network"
+ },
+ "minimo": 80,
+ "abertura": {
+  "pt": "O conselho das ilhas quer refazer a rede do arquipélago inteiro, e o Beacon pediu que você assine o plano. O dossiê tem tudo o que sabemos. Responda cada decisão como responderia num relatório de verdade: quem vai ler é quem decide onde passa cada cabo.",
+  "en": "The islands' council wants to rebuild the whole archipelago's network, and Beacon asked you to sign the plan. The dossier has everything we know. Answer each decision as you would in a real report: whoever reads it decides where each cable goes."
+ },
+ "dossie": [
+  {
+   "pt": "**Ilhas:** Farol (servidores do mural e do DNS), Vila (180 aparelhos), Porto (90 aparelhos), Recife (roteador, sem moradores), Baía (40 aparelhos) e Mirante (100 aparelhos).",
+   "en": "**Islands:** Lighthouse (board and DNS servers), Village (180 devices), Harbour (90 devices), Reef (router, no residents), Bay (40 devices) and Lookout (100 devices)."
+  },
+  {
+   "pt": "**Bloco de endereços disponível:** 10.0.0.0/16, para dividir em sub-redes, uma por ilha.",
+   "en": "**Available address block:** 10.0.0.0/16, to split into subnets, one per island."
+  },
+  {
+   "pt": "**Enlaces possíveis e custos:** Vila–Farol 4, Vila–Porto 1, Porto–Farol 2, Farol–Recife 1, Recife–Baía 3, Baía–Farol 6, Recife–Mirante 2, Mirante–Vila 5.",
+   "en": "**Possible links and costs:** Village–Lighthouse 4, Village–Harbour 1, Harbour–Lighthouse 2, Lighthouse–Reef 1, Reef–Bay 3, Bay–Lighthouse 6, Reef–Lookout 2, Lookout–Village 5."
+  },
+  {
+   "pt": "**Tráfego:** no pico de sexta à noite chegam 480 pedidos/s ao mural. Cada servidor de mural atende 200 pedidos/s.",
+   "en": "**Traffic:** at Friday-night peak, 480 requests/s reach the board. Each board server handles 200 requests/s."
+  },
+  {
+   "pt": "**Histórico:** as tempestades derrubam um enlace por vez, algumas vezes por mês. O conselho exige que nenhuma queda de um enlace ou de um servidor deixe uma ilha sem mural.",
+   "en": "**History:** storms take down one link at a time, a few times a month. The council requires that no single link or server failure leave an island without the board."
+  }
+ ],
+ "mapa": {
+  "largura": 640,
+  "altura": 400,
+  "livre": true,
+  "nos": [
+   {
+    "id": "F",
+    "nome": {
+     "pt": "Farol",
+     "en": "Lighthouse"
+    },
+    "x": 330,
+    "y": 230,
+    "tipo": "servidor"
+   },
+   {
+    "id": "V",
+    "nome": {
+     "pt": "Vila",
+     "en": "Village"
+    },
+    "x": 110,
+    "y": 150,
+    "tipo": "casa"
+   },
+   {
+    "id": "P",
+    "nome": {
+     "pt": "Porto",
+     "en": "Harbour"
+    },
+    "x": 140,
+    "y": 340,
+    "tipo": "casa"
+   },
+   {
+    "id": "R",
+    "nome": {
+     "pt": "Recife",
+     "en": "Reef"
+    },
+    "x": 500,
+    "y": 150,
+    "tipo": "ilha"
+   },
+   {
+    "id": "B",
+    "nome": {
+     "pt": "Baía",
+     "en": "Bay"
+    },
+    "x": 540,
+    "y": 340,
+    "tipo": "casa"
+   },
+   {
+    "id": "M",
+    "nome": {
+     "pt": "Mirante",
+     "en": "Lookout"
+    },
+    "x": 310,
+    "y": 50,
+    "tipo": "casa"
+   }
+  ],
+  "enlaces": [
+   {
+    "a": "V",
+    "b": "F",
+    "custo": 4
+   },
+   {
+    "a": "V",
+    "b": "P",
+    "custo": 1
+   },
+   {
+    "a": "P",
+    "b": "F",
+    "custo": 2
+   },
+   {
+    "a": "F",
+    "b": "R",
+    "custo": 1
+   },
+   {
+    "a": "R",
+    "b": "B",
+    "custo": 3
+   },
+   {
+    "a": "B",
+    "b": "F",
+    "custo": 6
+   },
+   {
+    "a": "R",
+    "b": "M",
+    "custo": 2
+   },
+   {
+    "a": "M",
+    "b": "V",
+    "custo": 5
+   }
+  ]
+ },
+ "criticos": {
+  "pt": "Dois erros são **críticos** e reprovam mesmo com nota alta: escolher uma sub-rede em que os aparelhos da ilha não cabem, e deixar o mural sem nenhuma redundância de servidor.",
+  "en": "Two errors are **critical** and fail the report even with a high score: choosing a subnet the island's devices don't fit in, and leaving the board with no server redundancy at all."
+ },
+ "criterios": [
+  {
+   "id": "enderecos",
+   "nome": {
+    "pt": "Endereçamento",
+    "en": "Addressing"
+   },
+   "pontos": 20,
+   "desc": {
+    "pt": "Sub-redes do tamanho certo, sem desperdício e sem faltar.",
+    "en": "Right-sized subnets, without waste or shortage."
+   }
+  },
+  {
+   "id": "rotas",
+   "nome": {
+    "pt": "Rotas",
+    "en": "Routes"
+   },
+   "pontos": 20,
+   "desc": {
+    "pt": "Caminhos de menor custo e o que muda quando um enlace cai.",
+    "en": "Lowest-cost paths and what changes when a link fails."
+   }
+  },
+  {
+   "id": "redundancia",
+   "nome": {
+    "pt": "Redundância",
+    "en": "Redundancy"
+   },
+   "pontos": 20,
+   "desc": {
+    "pt": "Nenhum ponto único de falha em enlaces ou servidores.",
+    "en": "No single point of failure in links or servers."
+   }
+  },
+  {
+   "id": "capacidade",
+   "nome": {
+    "pt": "Capacidade",
+    "en": "Capacity"
+   },
+   "pontos": 20,
+   "desc": {
+    "pt": "Servidores e folga suficientes para o pico, mesmo com uma falha.",
+    "en": "Enough servers and headroom for the peak, even with a failure."
+   }
+  },
+  {
+   "id": "operacao",
+   "nome": {
+    "pt": "Operação",
+    "en": "Operations"
+   },
+   "pontos": 20,
+   "desc": {
+    "pt": "Diagnóstico, DNS e segurança no dia a dia.",
+    "en": "Troubleshooting, DNS and security day to day."
+   }
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "e1",
+   "criterio": "enderecos",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "A **Vila** tem 180 aparelhos. Qual sub-rede você reserva para ela?",
+    "en": "The **Village** has 180 devices. Which subnet do you reserve for it?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "10.0.1.0/24 (254 endereços)",
+       "en": "10.0.1.0/24 (254 addresses)"
+      },
+      "ok": true
+     },
+     {
+      "texto": {
+       "pt": "10.0.1.0/25 (126 endereços)",
+       "en": "10.0.1.0/25 (126 addresses)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "180 aparelhos não cabem em 126 endereços: a Vila ficaria sem rede.",
+       "en": "180 devices don't fit in 126 addresses: the Village would be left without network."
+      },
+      "critico": true
+     },
+     {
+      "texto": {
+       "pt": "10.0.0.0/16 (65 534 endereços)",
+       "en": "10.0.0.0/16 (65,534 addresses)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cabe, mas gasta o bloco inteiro do arquipélago numa ilha só.",
+       "en": "It fits, but spends the whole archipelago's block on one island."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "e2",
+   "criterio": "enderecos",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "A **Baía** tem 40 aparelhos. Qual é o **prefixo** do menor bloco que comporta todos? (só o número, por exemplo 24)",
+    "en": "The **Bay** has 40 devices. What is the **prefix** of the smallest block that fits them all? (just the number, e.g. 24)"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 26,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 27,
+      "fb": {
+       "pt": "/27 tem só 30 endereços: 40 não cabem.",
+       "en": "/27 has only 30 addresses: 40 don't fit."
+      }
+     },
+     {
+      "valor": 25,
+      "fb": {
+       "pt": "/25 cabe, mas /26 (62 endereços) já basta e desperdiça menos.",
+       "en": "/25 fits, but /26 (62 addresses) is enough and wastes less."
+      }
+     },
+     {
+      "valor": 24,
+      "fb": {
+       "pt": "/24 cabe com muita sobra. O menor que cabe é /26.",
+       "en": "/24 fits with lots to spare. The smallest that fits is /26."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r1",
+   "criterio": "rotas",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Com todos os enlaces do dossiê no ar, qual é o **custo** do caminho mais barato da **Vila** ao **Farol**?",
+    "en": "With every link in the dossier up, what is the **cost** of the cheapest path from the **Village** to the **Lighthouse**?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "4 é o enlace direto. Pelo Porto: 1 + 2 = 3.",
+       "en": "4 is the direct link. Via the Harbour: 1 + 2 = 3."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "criterio": "rotas",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Uma tempestade derrubou **Farol–Recife**. Qual é o novo custo mais barato do **Mirante** ao **Farol**?",
+    "en": "A storm took down **Lighthouse–Reef**. What is the new cheapest cost from **Lookout** to the **Lighthouse**?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 8,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 usava Farol–Recife, que caiu.",
+       "en": "3 used Lighthouse–Reef, which is down."
+      }
+     },
+     {
+      "valor": 9,
+      "fb": {
+       "pt": "Mirante–Vila–Farol custa 9, mas passando pelo Porto fica 5 + 1 + 2 = 8.",
+       "en": "Lookout–Village–Lighthouse costs 9, but going via the Harbour it's 5 + 1 + 2 = 8."
+      }
+     },
+     {
+      "valor": 11,
+      "fb": {
+       "pt": "Pelo Recife e pela Baía (2 + 3 + 6) custa 11; pela Vila e pelo Porto fica 8.",
+       "en": "Via the Reef and the Bay (2 + 3 + 6) it costs 11; via the Village and Harbour it's 8."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "d1",
+   "criterio": "redundancia",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "O conselho só pode pagar **sete** enlaces. Qual conjunto deixa **todas** as ilhas sem ponto único de falha?",
+    "en": "The council can only pay for **seven** links. Which set leaves **every** island with no single point of failure?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Vila–Porto, Porto–Farol, Vila–Farol, Farol–Recife, Recife–Baía, Baía–Farol, Recife–Mirante",
+       "en": "Village–Harbour, Harbour–Lighthouse, Village–Lighthouse, Lighthouse–Reef, Reef–Bay, Bay–Lighthouse, Reef–Lookout"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O Mirante fica pendurado só em Recife–Mirante: uma queda e ele some.",
+       "en": "Lookout hangs only on Reef–Lookout: one failure and it's gone."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vila–Porto, Porto–Farol, Farol–Recife, Recife–Baía, Baía–Farol, Recife–Mirante, Mirante–Vila",
+       "en": "Village–Harbour, Harbour–Lighthouse, Lighthouse–Reef, Reef–Bay, Bay–Lighthouse, Reef–Lookout, Lookout–Village"
+      },
+      "ok": true
+     },
+     {
+      "texto": {
+       "pt": "Vila–Farol, Porto–Farol, Farol–Recife, Recife–Baía, Recife–Mirante, Mirante–Vila, Vila–Porto",
+       "en": "Village–Lighthouse, Harbour–Lighthouse, Lighthouse–Reef, Reef–Bay, Reef–Lookout, Lookout–Village, Village–Harbour"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A Baía depende só de Recife–Baía: ponto único de falha.",
+       "en": "The Bay depends only on Reef–Bay: a single point of failure."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "criterio": "redundancia",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Quantos servidores de mural o Farol precisa, no mínimo, para **não** ter ponto único de falha de servidor?",
+    "en": "At least how many board servers does the Lighthouse need to have **no** single server point of failure?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "1, se for um servidor bom",
+       "en": "1, if it's a good server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um servidor só é ponto único de falha, por melhor que seja.",
+       "en": "A single server is a single point of failure, however good it is."
+      },
+      "critico": true
+     },
+     {
+      "texto": {
+       "pt": "2 ou mais, atrás de um balanceador com checagem de saúde",
+       "en": "2 or more, behind a balancer with health checks"
+      },
+      "ok": true
+     },
+     {
+      "texto": {
+       "pt": "Tanto faz, a rede é que precisa de redundância",
+       "en": "Doesn't matter, it's the network that needs redundancy"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Rede redundante até um servidor único continua parando quando ele cai.",
+       "en": "A redundant network leading to a single server still stops when it fails."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "c1",
+   "criterio": "capacidade",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Pico de **480** pedidos/s, servidores de **200** pedidos/s. Quantos servidores com **N+1**?",
+    "en": "Peak of **480** requests/s, servers of **200** requests/s. How many servers with **N+1**?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o N (480 ÷ 200 = 2,4 → 3). Some o reserva.",
+       "en": "3 is N (480 ÷ 200 = 2.4 → 3). Add the spare."
+      }
+     },
+     {
+      "valor": 2.4,
+      "fb": {
+       "pt": "Não existe fração de servidor: arredonde para cima e some 1.",
+       "en": "There's no fraction of a server: round up and add 1."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "criterio": "capacidade",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Com **quatro** servidores iguais, um cai na sexta à noite. Quanto **cada um** dos três restantes recebe, em pedidos/s?",
+    "en": "With **four** identical servers, one fails on Friday night. How much does **each** of the remaining three get, in requests/s?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 160,
+    "tol": 0,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 120,
+      "fb": {
+       "pt": "120 é com os quatro de pé. Sem um: 480 ÷ 3.",
+       "en": "120 is with all four up. Without one: 480 ÷ 3."
+      }
+     },
+     {
+      "valor": 200,
+      "fb": {
+       "pt": "200 é a capacidade, não a carga: 480 ÷ 3 = 160.",
+       "en": "200 is the capacity, not the load: 480 ÷ 3 = 160."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "o1",
+   "criterio": "operacao",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "Moradores da Baía dizem: “ping 10.0.2.7 responde, mas o mural não abre pelo nome”. Onde você manda a equipe olhar?",
+    "en": "Bay residents say: “ping 10.0.2.7 answers, but the board won't open by name”. Where do you send the team to look?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "No DNS",
+       "en": "In DNS"
+      },
+      "ok": true
+     },
+     {
+      "texto": {
+       "pt": "No enlace Recife–Baía",
+       "en": "In the Reef–Bay link"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ping pelo IP chegou ao Farol: os enlaces estão bons.",
+       "en": "The ping by IP reached the Lighthouse: the links are fine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na capacidade dos servidores",
+       "en": "In server capacity"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Capacidade deixaria lento, não falharia só pelo nome.",
+       "en": "Capacity would make it slow, not fail only by name."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "o2",
+   "criterio": "operacao",
+   "pontos": 10,
+   "pergunta": {
+    "pt": "O mural tem login para os moradores. O que o plano exige?",
+    "en": "The board has a login for residents. What does the plan require?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "HTTPS com certificado válido para o nome do mural",
+       "en": "HTTPS with a valid certificate for the board's name"
+      },
+      "ok": true
+     },
+     {
+      "texto": {
+       "pt": "HTTP na porta 80, que é mais rápido",
+       "en": "HTTP on port 80, which is faster"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Senhas em HTTP viajam abertas: qualquer um no Wi-Fi do Porto lê.",
+       "en": "Passwords over HTTP travel in the clear: anyone on the Harbour Wi-Fi reads them."
+      }
+     },
+     {
+      "texto": {
+       "pt": "UDP, para não ter aperto de mão",
+       "en": "UDP, to avoid the handshake"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Login precisa chegar inteiro e cifrado: TCP com TLS.",
+       "en": "A login must arrive whole and encrypted: TCP with TLS."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
