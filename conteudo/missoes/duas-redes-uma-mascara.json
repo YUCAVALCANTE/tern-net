@@ -1,0 +1,678 @@
+{
+ "id": "duas-redes-uma-mascara",
+ "mundo": "03",
+ "quem": "tern",
+ "titulo": {
+  "pt": "Duas redes, um portão",
+  "en": "Two networks, one gate"
+ },
+ "seo": {
+  "slug": "gateway-ip-privado-publico-nat",
+  "titulo": {
+   "pt": "Gateway, IP privado e IP público: aula grátis de redes com exercícios",
+   "en": "Gateway, private and public IP: free networking lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Saiba quando um pacote vai direto e quando passa pelo gateway, a diferença entre IP privado e público, o que é NAT e o endereço 127.0.0.1.",
+   "en": "Learn when a packet goes directly and when it goes through the gateway, the difference between private and public IP, what NAT is and the 127.0.0.1 address."
+  }
+ },
+ "abertura": {
+  "pt": "Agora que todo mundo sabe ler endereço, apareceu outra dúvida: quando a carta é para outra ilha, a Tern leva para onde? Ela não conhece o mar todo. A resposta é sempre a mesma: para o portão da ilha, o gateway.",
+  "en": "Now that everyone can read addresses, another question came up: when the letter is for another island, where does Tern take it? She doesn't know the whole sea. The answer is always the same: to the island's gate, the gateway."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Antes de mandar, o aparelho compara os bits de rede do destino com os seus. **Mesma rede**: entrega direto. **Outra rede**: manda para o **gateway padrão**, o roteador da sua rede, que sabe o caminho adiante.",
+    "en": "Before sending, the device compares the destination's network bits with its own. **Same network**: delivers directly. **Another network**: sends to the **default gateway**, its network's router, which knows the way onwards."
+   },
+   {
+    "pt": "Algumas faixas são **privadas** (10.x, 172.16–31.x, 192.168.x): servem dentro de casa e da empresa e se repetem em milhões de lugares. Para sair para a internet, o roteador troca o endereço privado pelo seu **público**: isso é o **NAT**.",
+    "en": "Some ranges are **private** (10.x, 172.16–31.x, 192.168.x): they work inside homes and companies and repeat in millions of places. To go out to the internet, the router swaps the private address for its **public** one: that's **NAT**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Gateway padrão",
+     "en": "Default gateway"
+    },
+    "def": {
+     "pt": "O roteador para onde o aparelho manda tudo o que não é da sua rede.",
+     "en": "The router a device sends everything to that isn't on its own network."
+    },
+    "dia": {
+     "pt": "O roteador de casa, quase sempre 192.168.0.1.",
+     "en": "The home router, almost always 192.168.0.1."
+    },
+    "reserva": {
+     "pt": "O porto da ilha, de onde saem os barcos.",
+     "en": "The island's harbour, where the boats leave from."
+    }
+   },
+   {
+    "termo": {
+     "pt": "IP privado e público",
+     "en": "Private and public IP"
+    },
+    "def": {
+     "pt": "Privado: só vale dentro de uma rede local e se repete por aí. Público: único na internet.",
+     "en": "Private: only valid inside a local network and repeats elsewhere. Public: unique on the internet."
+    },
+    "dia": {
+     "pt": "Seu celular tem 192.168.x em casa; o roteador tem um IP público.",
+     "en": "Your phone has 192.168.x at home; the router has a public IP."
+    }
+   },
+   {
+    "termo": {
+     "pt": "NAT",
+     "en": "NAT"
+    },
+    "def": {
+     "pt": "O roteador reescreve o endereço de origem privado para o seu endereço público na saída, e desfaz a troca na volta.",
+     "en": "The router rewrites the private source address to its public address on the way out, and reverses it on the way back."
+    },
+    "dia": {
+     "pt": "A casa inteira navega com um só IP público.",
+     "en": "The whole house browses with a single public IP."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Loopback (127.0.0.1)",
+     "en": "Loopback (127.0.0.1)"
+    },
+    "def": {
+     "pt": "Endereço que aponta para o próprio aparelho; nunca sai pela rede.",
+     "en": "Address that points to the device itself; it never leaves over the network."
+    },
+    "dia": {
+     "pt": "“localhost” quando você testa um site no seu computador.",
+     "en": "“localhost” when you test a website on your own computer."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Vila (10.0.3.27/24) manda duas cartas: uma para 10.0.3.90 e outra para 10.0.5.4.",
+    "en": "The Village (10.0.3.27/24) sends two letters: one to 10.0.3.90 and one to 10.0.5.4."
+   },
+   "passos": [
+    {
+     "pt": "10.0.3.90: mesmos três primeiros números → entrega direta, na própria ilha.",
+     "en": "10.0.3.90: same first three numbers → direct delivery, on the island itself."
+    },
+    {
+     "pt": "10.0.5.4: rede diferente → vai para o gateway 10.0.3.1, que leva adiante.",
+     "en": "10.0.5.4: different network → goes to the gateway 10.0.3.1, which takes it onwards."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Destino",
+      "en": "Destination"
+     },
+     {
+      "pt": "Mesma rede?",
+      "en": "Same network?"
+     },
+     {
+      "pt": "Vai para",
+      "en": "Goes to"
+     }
+    ],
+    "linhas": [
+     [
+      "10.0.3.90",
+      {
+       "pt": "sim",
+       "en": "yes"
+      },
+      {
+       "pt": "direto",
+       "en": "directly"
+      }
+     ],
+     [
+      "10.0.5.4",
+      {
+       "pt": "não",
+       "en": "no"
+      },
+      {
+       "pt": "gateway 10.0.3.1",
+       "en": "gateway 10.0.3.1"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "Decisões da Vila (10.0.3.27/24)",
+     "en": "The Village's decisions (10.0.3.27/24)"
+    }
+   },
+   "conclusao": {
+    "pt": "O aparelho não precisa conhecer o mundo: só a própria rede e o gateway.",
+    "en": "A device doesn't need to know the world: only its own network and the gateway."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Seu computador (192.168.0.20/24) quer abrir um site em 93.184.216.34. Para onde ele manda o pacote primeiro?",
+    "en": "Your computer (192.168.0.20/24) wants to open a site at 93.184.216.34. Where does it send the packet first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Direto para 93.184.216.34",
+      "en": "Directly to 93.184.216.34"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele não está na sua rede: não dá para entregar direto.",
+      "en": "It isn't on your network: it can't be delivered directly."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para o gateway, o roteador de casa",
+      "en": "To the gateway, the home router"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: tudo o que é de fora vai para o gateway.",
+      "en": "Right: everything from outside goes to the gateway."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para 127.0.0.1",
+      "en": "To 127.0.0.1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "127.0.0.1 é o próprio computador.",
+      "en": "127.0.0.1 is the computer itself."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "A Vila é **10.0.3.27/24** e o gateway dela é 10.0.3.1. Para cada carta, a Tern entrega direto ou leva ao gateway?",
+     "en": "The Village is **10.0.3.27/24** and its gateway is 10.0.3.1. For each letter, does Tern deliver directly or take it to the gateway?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Direto ou pelo gateway",
+     "en": "Direct or through the gateway"
+    },
+    "categorias": [
+     {
+      "id": "direto",
+      "texto": {
+       "pt": "Entrega direta (mesma rede)",
+       "en": "Direct delivery (same network)"
+      }
+     },
+     {
+      "id": "gateway",
+      "texto": {
+       "pt": "Pelo gateway (outra rede)",
+       "en": "Through the gateway (another network)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "carta para **10.0.3.140**",
+       "en": "letter to **10.0.3.140**"
+      },
+      "certa": "direto",
+      "fb": {
+       "pt": "10.0.3 é a rede da Vila: direto.",
+       "en": "10.0.3 is the Village network: direct."
+      }
+     },
+     {
+      "texto": {
+       "pt": "carta para **10.0.4.140**",
+       "en": "letter to **10.0.4.140**"
+      },
+      "certa": "gateway",
+      "fb": {
+       "pt": "10.0.4 é outra rede: gateway.",
+       "en": "10.0.4 is another network: gateway."
+      }
+     },
+     {
+      "texto": {
+       "pt": "carta para **8.8.8.8**",
+       "en": "letter to **8.8.8.8**"
+      },
+      "certa": "gateway",
+      "fb": {
+       "pt": "Fora do arquipélago inteiro: gateway.",
+       "en": "Outside the whole archipelago: gateway."
+      }
+     },
+     {
+      "texto": {
+       "pt": "carta para **10.0.3.1** (o próprio gateway)",
+       "en": "letter to **10.0.3.1** (the gateway itself)"
+      },
+      "certa": "direto",
+      "fb": {
+       "pt": "O gateway está na rede da Vila: dá para entregar direto a ele.",
+       "en": "The gateway is on the Village network: it can be delivered to directly."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Compare os três primeiros números com 10.0.3.",
+     "en": "Compare the first three numbers with 10.0.3."
+    },
+    {
+     "pt": "O gateway também é um aparelho da rede local.",
+     "en": "The gateway is also a device on the local network."
+    },
+    {
+     "pt": "Exemplo resolvido: .140 e o gateway .1 → direto; 10.0.4.140 e 8.8.8.8 → gateway.",
+     "en": "Worked example: .140 and the gateway .1 → direct; 10.0.4.140 and 8.8.8.8 → gateway."
+    }
+   ],
+   "regra": {
+    "pt": "Destino na mesma rede: entrega direta. Fora dela: entrega ao gateway padrão.",
+    "en": "Destination on the same network: direct delivery. Outside it: deliver to the default gateway."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Anotei uns endereços nos meus mapas. Quais são **privados**, quais são **públicos** e qual é **especial**?",
+     "en": "I noted some addresses on my maps. Which are **private**, which are **public** and which is **special**?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Duas casas em cidades diferentes podem ter, cada uma, um computador 192.168.0.10?",
+     "en": "Can two houses in different cities each have a computer at 192.168.0.10?"
+    },
+    "opcoes": [
+     {
+      "pt": "não, endereço é único no mundo",
+      "en": "no, an address is unique in the world"
+     },
+     {
+      "pt": "sim, é endereço privado",
+      "en": "yes, it's a private address"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "192.168.x é faixa privada: vale só dentro de cada casa e se repete à vontade. Quem precisa ser único é o IP público do roteador.",
+     "en": "192.168.x is a private range: it only counts inside each house and repeats freely. What must be unique is the router's public IP."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Que tipo de endereço?",
+     "en": "What kind of address?"
+    },
+    "categorias": [
+     {
+      "id": "privado",
+      "texto": {
+       "pt": "Privado (só dentro de casa ou da empresa)",
+       "en": "Private (only inside a home or company)"
+      }
+     },
+     {
+      "id": "publico",
+      "texto": {
+       "pt": "Público (alcançável pela internet)",
+       "en": "Public (reachable from the internet)"
+      }
+     },
+     {
+      "id": "especial",
+      "texto": {
+       "pt": "Especial (o próprio aparelho)",
+       "en": "Special (the device itself)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**192.168.0.10**, o notebook da sala",
+       "en": "**192.168.0.10**, the living-room laptop"
+      },
+      "certa": "privado",
+      "fb": {
+       "pt": "192.168.x é faixa privada.",
+       "en": "192.168.x is a private range."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**10.20.30.40**, a câmera da portaria",
+       "en": "**10.20.30.40**, the front-desk camera"
+      },
+      "certa": "privado",
+      "fb": {
+       "pt": "Tudo que começa com 10. é privado.",
+       "en": "Everything starting with 10. is private."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**127.0.0.1**, o site que você testa no seu computador",
+       "en": "**127.0.0.1**, the site you test on your computer"
+      },
+      "certa": "especial",
+      "fb": {
+       "pt": "127.0.0.1 é o loopback: o próprio aparelho.",
+       "en": "127.0.0.1 is the loopback: the device itself."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**8.8.8.8**, um serviço na internet",
+       "en": "**8.8.8.8**, a service on the internet"
+      },
+      "certa": "publico",
+      "fb": {
+       "pt": "Fora das faixas privadas e alcançável de qualquer lugar: público.",
+       "en": "Outside the private ranges and reachable from anywhere: public."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**172.20.1.5**, um servidor dentro da empresa",
+       "en": "**172.20.1.5**, a server inside the company"
+      },
+      "certa": "privado",
+      "fb": {
+       "pt": "172.16 a 172.31 é faixa privada; 172.20 está dentro.",
+       "en": "172.16 to 172.31 is a private range; 172.20 is inside it."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "As faixas privadas: 10.x, 172.16 a 172.31, 192.168.x.",
+     "en": "Private ranges: 10.x, 172.16 to 172.31, 192.168.x."
+    },
+    {
+     "pt": "127.0.0.1 nunca sai do aparelho.",
+     "en": "127.0.0.1 never leaves the device."
+    },
+    {
+     "pt": "Exemplo resolvido: 192.168…, 10.20… e 172.20… → privados; 8.8.8.8 → público; 127.0.0.1 → especial.",
+     "en": "Worked example: 192.168…, 10.20… and 172.20… → private; 8.8.8.8 → public; 127.0.0.1 → special."
+    }
+   ],
+   "regra": {
+    "pt": "Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. O resto é público.",
+    "en": "Private: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 is the device itself. The rest is public."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Um site na internet recebe pedidos de **três** celulares da mesma casa ao mesmo tempo. Que endereço de origem o site vê nesses pedidos?",
+     "en": "A website receives requests from **three** phones in the same house at the same time. What source address does the site see on those requests?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Os três pedidos chegam ao site…",
+     "en": "The three requests reach the site…"
+    },
+    "opcoes": [
+     {
+      "pt": "com três IPs privados diferentes",
+      "en": "with three different private IPs"
+     },
+     {
+      "pt": "com o mesmo IP público, o do roteador",
+      "en": "with the same public IP, the router's"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Na saída, o NAT troca o endereço privado de cada celular pelo IP público do roteador. Para o site, os três vêm do mesmo lugar.",
+     "en": "On the way out, NAT swaps each phone's private address for the router's public IP. To the site, all three come from the same place."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O IP público do roteador, igual para os três",
+       "en": "The router's public IP, the same for all three"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o NAT esconde a rede de dentro atrás de um endereço só e lembra quem pediu o quê para devolver as respostas.",
+       "en": "Right: NAT hides the inside network behind a single address and remembers who asked for what to return the answers."
+      }
+     },
+     {
+      "texto": {
+       "pt": "192.168.0.10, .11 e .12",
+       "en": "192.168.0.10, .11 and .12"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esses endereços privados não andam pela internet: o roteador troca antes de sair.",
+       "en": "Those private addresses don't travel the internet: the router swaps them before they leave."
+      }
+     },
+     {
+      "texto": {
+       "pt": "127.0.0.1",
+       "en": "127.0.0.1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o loopback, nunca sai do aparelho.",
+       "en": "That's the loopback, it never leaves the device."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Endereço privado se repete em milhões de casas. Ele serviria para o site responder?",
+     "en": "A private address repeats in millions of houses. Would it work for the site to reply?"
+    },
+    {
+     "pt": "Quem fica na fronteira entre a casa e a internet?",
+     "en": "Who sits on the border between the house and the internet?"
+    },
+    {
+     "pt": "Exemplo resolvido: o roteador troca 192.168.0.10/11/12 pelo seu IP público (por exemplo 200.10.20.30) e anota a troca para desfazer na volta.",
+     "en": "Worked example: the router swaps 192.168.0.10/11/12 for its public IP (e.g. 200.10.20.30) and notes the swap to undo it on the way back."
+    }
+   ],
+   "regra": {
+    "pt": "NAT: na saída, o roteador troca o IP privado pelo público e guarda a troca para entregar a resposta certa.",
+    "en": "NAT: on the way out, the router swaps the private IP for the public one and keeps the swap to deliver the right answer."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tern",
+  "pergunta": [
+   {
+    "pt": "Num laboratório da faculdade, o computador do professor é **192.168.10.37/24**, gateway 192.168.10.1. Para onde vai cada pedido?",
+    "en": "In a university lab, the teacher's computer is **192.168.10.37/24**, gateway 192.168.10.1. Where does each request go?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "O laboratório",
+    "en": "The lab"
+   },
+   "categorias": [
+    {
+     "id": "direto",
+     "texto": {
+      "pt": "Entrega direta (mesma rede)",
+      "en": "Direct delivery (same network)"
+     }
+    },
+    {
+     "id": "gateway",
+     "texto": {
+      "pt": "Pelo gateway (outra rede)",
+      "en": "Through the gateway (another network)"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "imprimir na impressora **192.168.10.200**",
+      "en": "print on the printer at **192.168.10.200**"
+     },
+     "certa": "direto",
+     "fb": {
+      "pt": "Mesma rede 192.168.10: direto.",
+      "en": "Same network 192.168.10: direct."
+     }
+    },
+    {
+     "texto": {
+      "pt": "abrir o sistema da biblioteca em **192.168.11.5**",
+      "en": "open the library system at **192.168.11.5**"
+     },
+     "certa": "gateway",
+     "fb": {
+      "pt": "192.168.11 é outra rede, mesmo parecida: gateway.",
+      "en": "192.168.11 is another network, however similar: gateway."
+     }
+    },
+    {
+     "texto": {
+      "pt": "ver um vídeo num site da internet",
+      "en": "watch a video on an internet site"
+     },
+     "certa": "gateway",
+     "fb": {
+      "pt": "Internet é sempre fora: gateway.",
+      "en": "The internet is always outside: gateway."
+     }
+    },
+    {
+     "texto": {
+      "pt": "copiar arquivos do colega em **192.168.10.38**",
+      "en": "copy files from a colleague at **192.168.10.38**"
+     },
+     "certa": "direto",
+     "fb": {
+      "pt": "Vizinho de rede: direto.",
+      "en": "Network neighbour: direct."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Rede do professor: 192.168.10.",
+    "en": "The teacher's network: 192.168.10."
+   },
+   {
+    "pt": "Um número diferente no terceiro lugar já é outra rede.",
+    "en": "A different number in third place is already another network."
+   },
+   {
+    "pt": "Exemplo resolvido: .200 e .38 → direto; 192.168.11.5 e a internet → gateway.",
+    "en": "Worked example: .200 and .38 → direct; 192.168.11.5 and the internet → gateway."
+   }
+  ],
+  "regra": {
+   "pt": "“Parecido” não é “mesma rede”: compare os bits de rede inteiros.",
+   "en": "“Similar” isn't “same network”: compare the whole network bits."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Para que serve o gateway padrão?",
+    "en": "What is the default gateway for?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Receber tudo que vai para fora da rede local",
+       "en": "To receive everything going outside the local network"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é a saída da rede.",
+       "en": "Right: it's the network's way out."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dar nome aos sites",
+       "en": "To give names to sites"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é o DNS, o próximo mundo.",
+       "en": "That's DNS, the next world."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Guardar os arquivos da rede",
+       "en": "To store the network's files"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria um servidor de arquivos.",
+       "en": "That would be a file server."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Mesma rede: entrega direta. Outra rede: gateway padrão. Faixas privadas (10.x, 172.16–31.x, 192.168.x) se repetem e não andam na internet; o NAT troca o IP privado pelo público do roteador. 127.0.0.1 é o próprio aparelho.",
+  "en": "Same network: direct delivery. Another network: default gateway. Private ranges (10.x, 172.16–31.x, 192.168.x) repeat and don't travel the internet; NAT swaps the private IP for the router's public one. 127.0.0.1 is the device itself."
+ }
+}

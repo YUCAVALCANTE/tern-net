@@ -32,6 +32,54 @@
     "a-carta-em-camadas",
     "quem-cuida-de-que"
    ]
+  },
+  {
+   "numero": "03",
+   "nome": "Address",
+   "tema": {
+    "pt": "Endereços IP e sub-redes",
+    "en": "IP addresses and subnets"
+   },
+   "resumo": {
+    "pt": "Ler endereços em bits, separar rede e host, dimensionar sub-redes e saber quando usar o gateway.",
+    "en": "Read addresses in bits, split network and host, size subnets and know when to use the gateway."
+   },
+   "missoes": [
+    "enderecos-do-arquipelago",
+    "duas-redes-uma-mascara"
+   ]
+  },
+  {
+   "numero": "04",
+   "nome": "Names",
+   "tema": {
+    "pt": "DNS",
+    "en": "DNS"
+   },
+   "resumo": {
+    "pt": "Seguir uma consulta DNS, entender cache e TTL e separar falha de DNS de falha de rede.",
+    "en": "Follow a DNS query, understand cache and TTL and separate DNS failures from network failures."
+   },
+   "missoes": [
+    "o-nome-e-o-numero",
+    "dns-ou-rede"
+   ]
+  },
+  {
+   "numero": "05",
+   "nome": "Routes",
+   "tema": {
+    "pt": "Roteamento",
+    "en": "Routing"
+   },
+   "resumo": {
+    "pt": "Achar o caminho de menor custo, ler tabelas de roteamento e recalcular quando um enlace cai.",
+    "en": "Find the lowest-cost path, read routing tables and recalculate when a link fails."
+   },
+   "missoes": [
+    "o-caminho-mais-barato",
+    "o-enlace-que-caiu"
+   ]
   }
  ],
  "atos": [
@@ -99,30 +147,6 @@
   }
  ],
  "futuros": [
-  {
-   "numero": "03",
-   "nome": "Address",
-   "tema": {
-    "pt": "Endereços IP e sub-redes",
-    "en": "IP addresses and subnets"
-   }
-  },
-  {
-   "numero": "04",
-   "nome": "Names",
-   "tema": {
-    "pt": "DNS",
-    "en": "DNS"
-   }
-  },
-  {
-   "numero": "05",
-   "nome": "Routes",
-   "tema": {
-    "pt": "Roteamento",
-    "en": "Routing"
-   }
-  },
   {
    "numero": "06",
    "nome": "Transport",

@@ -1,0 +1,489 @@
+{
+ "id": "enderecos-do-arquipelago",
+ "mundo": "03",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "Endereços do arquipélago",
+  "en": "Addresses of the archipelago"
+ },
+ "seo": {
+  "slug": "endereco-ip-mascara-sub-rede",
+  "titulo": {
+   "pt": "Endereço IP, máscara e sub-rede: aula grátis de redes com bits na tela",
+   "en": "IP address, mask and subnet: free networking lesson with bits on screen"
+  },
+  "descricao": {
+   "pt": "Entenda o endereço IPv4 em decimal e em bits, a parte da rede e a do host, o prefixo /24 e como escolher o tamanho de uma sub-rede.",
+   "en": "Understand the IPv4 address in decimal and in bits, the network and host parts, the /24 prefix and how to choose the size of a subnet."
+  }
+ },
+ "abertura": {
+  "pt": "Cada ilha ganhou um número, mas ninguém sabe ler. A Tern recebe uma carta para 10.0.3.27 e não faz ideia se é ali na Vila ou do outro lado do mar. O Beacon vai ensinar a ler endereço como ele lê mapa: primeiro a região, depois a casa.",
+  "en": "Every island got a number, but nobody can read them. Tern gets a letter for 10.0.3.27 and has no idea whether it's right here in the Village or across the sea. Beacon will teach how to read an address the way he reads a map: first the region, then the house."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **endereço IPv4** são 4 números de 0 a 255 (cada um é um byte, 8 bits): 32 bits ao todo. Uma parte do endereço diz **qual rede**, o resto diz **qual aparelho** (host) dentro dela.",
+    "en": "An **IPv4 address** is 4 numbers from 0 to 255 (each one is a byte, 8 bits): 32 bits in all. Part of the address says **which network**, the rest says **which device** (host) inside it."
+   },
+   {
+    "pt": "Quem diz onde fica o corte é o **prefixo**: /24 quer dizer “os primeiros 24 bits são a rede”. A mesma informação escrita como número é a **máscara** (255.255.255.0). Dois aparelhos com os mesmos bits de rede estão na **mesma sub-rede** e se falam direto.",
+    "en": "The **prefix** says where the cut is: /24 means “the first 24 bits are the network”. The same thing written as a number is the **mask** (255.255.255.0). Two devices with the same network bits are on the **same subnet** and talk directly."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Endereço IP",
+     "en": "IP address"
+    },
+    "def": {
+     "pt": "Número que identifica um aparelho numa rede IP. No IPv4 são 32 bits, escritos como 4 números separados por ponto.",
+     "en": "Number that identifies a device on an IP network. In IPv4 it's 32 bits, written as 4 numbers separated by dots."
+    },
+    "dia": {
+     "pt": "192.168.0.10, o endereço do notebook em casa.",
+     "en": "192.168.0.10, the laptop's address at home."
+    },
+    "reserva": {
+     "pt": "10.0.3.27, a casa 27 da rede da Vila.",
+     "en": "10.0.3.27, house 27 on the Village network."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Prefixo e máscara",
+     "en": "Prefix and mask"
+    },
+    "def": {
+     "pt": "Dizem quantos bits do começo são a rede. /24 = máscara 255.255.255.0 = 24 uns e 8 zeros.",
+     "en": "They say how many leading bits are the network. /24 = mask 255.255.255.0 = 24 ones and 8 zeros."
+    },
+    "dia": {
+     "pt": "A rede de casa costuma ser 192.168.0.0/24.",
+     "en": "A home network is usually 192.168.0.0/24."
+    },
+    "reserva": {
+     "pt": "A Vila é 10.0.3.0/24.",
+     "en": "The Village is 10.0.3.0/24."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Endereço de rede e broadcast",
+     "en": "Network and broadcast address"
+    },
+    "def": {
+     "pt": "O primeiro endereço do bloco (host todo em 0) nomeia a rede; o último (host todo em 1) fala com todos. Nenhum dos dois vai para um aparelho.",
+     "en": "The block's first address (host all 0) names the network; the last (host all 1) talks to everyone. Neither goes to a device."
+    },
+    "dia": {
+     "pt": "Em 192.168.0.0/24: .0 é a rede, .255 é o broadcast.",
+     "en": "In 192.168.0.0/24: .0 is the network, .255 is the broadcast."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O endereço da carta, **10.0.3.27/24**, em bits. As 24 casas amarelas são a rede; as 8 verdes, o host.",
+    "en": "The letter's address, **10.0.3.27/24**, in bits. The 24 yellow places are the network; the 8 green ones, the host."
+   },
+   "passos": [
+    {
+     "pt": "Rede: 10.0.3 (os 3 primeiros números, 24 bits).",
+     "en": "Network: 10.0.3 (the first 3 numbers, 24 bits)."
+    },
+    {
+     "pt": "Host: 27, a casa dentro da rede.",
+     "en": "Host: 27, the house inside the network."
+    },
+    {
+     "pt": "Sobram 8 bits de host: 256 combinações, menos rede e broadcast = 254 aparelhos.",
+     "en": "8 host bits are left: 256 combinations, minus network and broadcast = 254 devices."
+    }
+   ],
+   "bancada": {
+    "tipo": "subrede",
+    "ip": "10.0.3.27",
+    "prefixo": 24,
+    "meta": {
+     "tipo": "observar"
+    }
+   },
+   "conclusao": {
+    "pt": "Ler endereço é como ler “Rua 3, casa 27”: o prefixo diz onde termina a rua.",
+    "en": "Reading an address is like reading “Street 3, house 27”: the prefix says where the street ends."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Em 192.168.5.40/24, qual parte é a rede?",
+    "en": "In 192.168.5.40/24, which part is the network?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "192.168.5",
+      "en": "192.168.5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: /24 são os 3 primeiros números.",
+      "en": "Right: /24 is the first 3 numbers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "192.168",
+      "en": "192.168"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria /16. Com /24, a rede vai até o terceiro número.",
+      "en": "That would be /16. With /24, the network runs to the third number."
+     }
+    },
+    {
+     "texto": {
+      "pt": "40",
+      "en": "40"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "40 é o host, a casa dentro da rede.",
+      "en": "40 is the host, the house inside the network."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Chegaram cinco cartas. Quais destes endereços estão na **mesma rede** que a Vila, **10.0.3.27/24**? Essas a Tern entrega sem sair da ilha.",
+     "en": "Five letters arrived. Which of these addresses are on the **same network** as the Village, **10.0.3.27/24**? Those Tern delivers without leaving the island."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "10.0.30.5 está na mesma rede que 10.0.3.27/24?",
+     "en": "Is 10.0.30.5 on the same network as 10.0.3.27/24?"
+    },
+    "opcoes": [
+     {
+      "pt": "sim, começa parecido",
+      "en": "yes, it starts the same way"
+     },
+     {
+      "pt": "não, o terceiro número é outro",
+      "en": "no, the third number is different"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com /24, os três primeiros números inteiros precisam ser iguais. 3 e 30 são números diferentes, não importa que “pareçam”.",
+     "en": "With /24, the first three whole numbers must match. 3 and 30 are different numbers, however similar they look."
+    }
+   },
+   "bancada": {
+    "tipo": "subrede",
+    "ip": "10.0.3.27",
+    "prefixo": 24,
+    "hosts": [
+     "10.0.3.200",
+     "10.0.30.5",
+     "10.0.3.1",
+     "10.1.3.27",
+     "10.0.4.27"
+    ],
+    "meta": {
+     "tipo": "mesma"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Compare só os três primeiros números com 10.0.3.",
+     "en": "Compare only the first three numbers with 10.0.3."
+    },
+    {
+     "pt": "O último número pode ser qualquer um de 1 a 254.",
+     "en": "The last number can be anything from 1 to 254."
+    },
+    {
+     "pt": "Exemplo resolvido: 10.0.3.200 e 10.0.3.1 → mesma rede. 10.0.30.5, 10.1.3.27 e 10.0.4.27 → outras redes.",
+     "en": "Worked example: 10.0.3.200 and 10.0.3.1 → same network. 10.0.30.5, 10.1.3.27 and 10.0.4.27 → other networks."
+    }
+   ],
+   "regra": {
+    "pt": "Mesma rede = mesmos bits de rede. Com /24, os três primeiros números precisam ser iguais.",
+    "en": "Same network = same network bits. With /24, the first three numbers must match."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "A Vila vai crescer. Numa rede /24, quantos aparelhos cabem, no máximo?",
+     "en": "The Village is going to grow. On a /24 network, how many devices fit at most?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 8 bits de host, cabem…",
+     "en": "With 8 host bits, there's room for…"
+    },
+    "opcoes": [
+     {
+      "pt": "256 aparelhos",
+      "en": "256 devices"
+     },
+     {
+      "pt": "254 aparelhos",
+      "en": "254 devices"
+     },
+     {
+      "pt": "255 aparelhos",
+      "en": "255 devices"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "8 bits dão 2⁸ = 256 combinações. Duas são reservadas: o endereço da rede (tudo 0) e o broadcast (tudo 1). Sobram 254.",
+     "en": "8 bits give 2⁸ = 256 combinations. Two are reserved: the network address (all 0) and the broadcast (all 1). 254 are left."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 254,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "aparelhos",
+     "en": "devices"
+    },
+    "pergunta": {
+     "pt": "Quantos endereços para aparelhos tem uma rede /24?",
+     "en": "How many device addresses does a /24 network have?"
+    },
+    "erros": [
+     {
+      "valor": 256,
+      "fb": {
+       "pt": "256 é o total do bloco. Tire o endereço da rede e o de broadcast.",
+       "en": "256 is the whole block. Take away the network and broadcast addresses."
+      }
+     },
+     {
+      "valor": 255,
+      "fb": {
+       "pt": "Faltou tirar um: são dois reservados, a rede (.0) e o broadcast (.255).",
+       "en": "One more to remove: two are reserved, the network (.0) and broadcast (.255)."
+      }
+     },
+     {
+      "valor": 24,
+      "fb": {
+       "pt": "24 é a quantidade de bits de rede. Os de host são 32 − 24 = 8.",
+       "en": "24 is the number of network bits. Host bits are 32 − 24 = 8."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantos bits sobram para o host? 32 − 24.",
+     "en": "How many bits are left for the host? 32 − 24."
+    },
+    {
+     "pt": "Com 8 bits, 2⁸ combinações. Duas são reservadas.",
+     "en": "With 8 bits, 2⁸ combinations. Two are reserved."
+    },
+    {
+     "pt": "Exemplo resolvido: 2⁸ = 256; 256 − 2 = **254**.",
+     "en": "Worked example: 2⁸ = 256; 256 − 2 = **254**."
+    }
+   ],
+   "regra": {
+    "pt": "Aparelhos numa sub-rede = 2^(bits de host) − 2.",
+    "en": "Devices on a subnet = 2^(host bits) − 2."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "O Porto tem **50** aparelhos e quer a própria sub-rede. Não quero desperdiçar endereço: arraste o prefixo até o **menor bloco em que os 50 cabem**.",
+     "en": "The Harbour has **50** devices and wants its own subnet. I don't want to waste addresses: drag the prefix to the **smallest block that fits all 50**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para caber mais aparelhos, o prefixo…",
+     "en": "To fit more devices, the prefix…"
+    },
+    "opcoes": [
+     {
+      "pt": "aumenta (/25, /26…)",
+      "en": "goes up (/25, /26…)"
+     },
+     {
+      "pt": "diminui (/23, /22…)",
+      "en": "goes down (/23, /22…)"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Cada bit tirado da rede vira bit de host e dobra o bloco. Prefixo menor = bloco maior.",
+     "en": "Every bit taken from the network becomes a host bit and doubles the block. Smaller prefix = bigger block."
+    }
+   },
+   "bancada": {
+    "tipo": "subrede",
+    "ip": "10.0.8.0",
+    "prefixo": 24,
+    "editavel": true,
+    "min": 22,
+    "max": 30,
+    "meta": {
+     "tipo": "prefixo",
+     "precisa": 50
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Veja o número de “Endereços para hosts” mudar a cada passo.",
+     "en": "Watch “Host addresses” change at each step."
+    },
+    {
+     "pt": "/27 dá 30 endereços; /26 dá 62.",
+     "en": "/27 gives 30 addresses; /26 gives 62."
+    },
+    {
+     "pt": "Exemplo resolvido: 50 precisa de 6 bits de host (2⁶ − 2 = 62). 32 − 6 = **/26**.",
+     "en": "Worked example: 50 needs 6 host bits (2⁶ − 2 = 62). 32 − 6 = **/26**."
+    }
+   ],
+   "concluir": {
+    "pt": "/26 sobra pouco (62 para 50) e ainda deixa o resto do /24 para outras ilhas: dá para cortar 10.0.8.0/24 em quatro /26.",
+    "en": "/26 leaves little spare (62 for 50) and still leaves the rest of the /24 for other islands: 10.0.8.0/24 can be cut into four /26s."
+   },
+   "regra": {
+    "pt": "Para n aparelhos, ache o menor h com 2^h − 2 ≥ n; o prefixo é 32 − h.",
+    "en": "For n devices, find the smallest h with 2^h − 2 ≥ n; the prefix is 32 − h."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Agora num escritório de verdade: a impressora é **172.16.4.70/26**. Quais computadores estão na mesma sub-rede que ela? Cuidado: com /26, o corte cai **no meio** do último número.",
+    "en": "Now in a real office: the printer is **172.16.4.70/26**. Which computers are on the same subnet? Careful: with /26, the cut falls **in the middle** of the last number."
+   }
+  ],
+  "bancada": {
+   "tipo": "subrede",
+   "ip": "172.16.4.70",
+   "prefixo": 26,
+   "hosts": [
+    "172.16.4.65",
+    "172.16.4.100",
+    "172.16.4.130",
+    "172.16.4.20",
+    "172.16.4.127"
+   ],
+   "meta": {
+    "tipo": "mesma"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Um /26 tem blocos de 64: 0–63, 64–127, 128–191, 192–255.",
+    "en": "A /26 has blocks of 64: 0–63, 64–127, 128–191, 192–255."
+   },
+   {
+    "pt": "70 cai no bloco 64–127. Quais outros caem nele?",
+    "en": "70 falls in the 64–127 block. Which others fall in it?"
+   },
+   {
+    "pt": "Exemplo resolvido: .65 e .100 → mesma sub-rede. .127 é o broadcast desse bloco, não é aparelho, mas pertence a ela: marque também. .20 e .130 → outras.",
+    "en": "Worked example: .65 and .100 → same subnet. .127 is that block's broadcast, not a device, but it belongs to it: tick it too. .20 and .130 → others."
+   }
+  ],
+  "regra": {
+   "pt": "Quando o prefixo não é múltiplo de 8, divida o último número em blocos de 2^(bits de host) e veja em qual bloco cada um cai.",
+   "en": "When the prefix isn't a multiple of 8, split the last number into blocks of 2^(host bits) and see which block each one falls in."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Quantos aparelhos cabem numa rede /25?",
+    "en": "How many devices fit on a /25 network?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 126,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 128,
+      "fb": {
+       "pt": "Tire a rede e o broadcast: 2⁷ − 2.",
+       "en": "Remove network and broadcast: 2⁷ − 2."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "192.168.1.10/24 e 192.168.2.10/24 estão na mesma rede?",
+    "en": "Are 192.168.1.10/24 and 192.168.2.10/24 on the same network?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, terminam igual",
+       "en": "Yes, they end the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O fim é o host. A rede (três primeiros números) é diferente.",
+       "en": "The end is the host. The network (first three numbers) differs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não, o terceiro número muda",
+       "en": "No, the third number differs"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 192.168.1 e 192.168.2 são redes diferentes.",
+       "en": "Right: 192.168.1 and 192.168.2 are different networks."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "IPv4 = 32 bits em 4 números. O prefixo (/24) diz quantos bits são a rede; a máscara é o mesmo corte escrito em número. Mesma rede = mesmos bits de rede. Aparelhos = 2^(bits de host) − 2. Mais aparelhos → prefixo menor.",
+  "en": "IPv4 = 32 bits in 4 numbers. The prefix (/24) says how many bits are the network; the mask is the same cut written as a number. Same network = same network bits. Devices = 2^(host bits) − 2. More devices → smaller prefix."
+ }
+}

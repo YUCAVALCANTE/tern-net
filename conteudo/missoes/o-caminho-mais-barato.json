@@ -1,0 +1,704 @@
+{
+ "id": "o-caminho-mais-barato",
+ "mundo": "05",
+ "quem": "tern",
+ "titulo": {
+  "pt": "O caminho mais barato",
+  "en": "The cheapest path"
+ },
+ "seo": {
+  "slug": "roteamento-menor-caminho-custo",
+  "titulo": {
+   "pt": "Roteamento e menor caminho: aula grátis com custos de enlace e tabela de rotas",
+   "en": "Routing and shortest path: free lesson with link costs and routing tables"
+  },
+  "descricao": {
+   "pt": "Entenda como roteadores escolhem o caminho de menor custo (não o de menos saltos), o que é uma tabela de roteamento e o próximo salto.",
+   "en": "Understand how routers choose the lowest-cost path (not the fewest hops), what a routing table is and the next hop."
+  }
+ },
+ "abertura": {
+  "pt": "Entre a Vila e o Farol há vários caminhos. Alguns enlaces são de fibra, rápidos; outros são rádio velho, lentos. A Tern quer voar sempre pelo caminho mais barato, e o Beacon marcou no mapa o custo de cada enlace.",
+  "en": "Between the Village and the Lighthouse there are several paths. Some links are fibre, fast; others are old radio, slow. Tern wants to always fly the cheapest path, and Beacon marked each link's cost on the map."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Roteamento** é escolher por onde o pacote vai. Cada enlace tem um **custo** (quanto mais lento ou caro, maior). O melhor caminho é o de **menor custo somado**, que nem sempre é o de menos saltos.",
+    "en": "**Routing** is choosing where the packet goes. Each link has a **cost** (the slower or pricier, the higher). The best path has the **lowest total cost**, which isn't always the one with fewest hops."
+   },
+   {
+    "pt": "Nenhum roteador guarda o caminho inteiro. Ele guarda uma **tabela de roteamento**: para cada rede de destino, o **próximo salto**. O pacote anda de salto em salto, cada roteador decidindo só o próximo passo.",
+    "en": "No router stores the whole path. It keeps a **routing table**: for each destination network, the **next hop**. The packet moves hop by hop, each router deciding only the next step."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Roteador",
+     "en": "Router"
+    },
+    "def": {
+     "pt": "Nó que liga redes diferentes e decide para onde mandar cada pacote.",
+     "en": "A node that joins different networks and decides where to send each packet."
+    },
+    "dia": {
+     "pt": "O roteador de casa liga a sua rede à do provedor.",
+     "en": "The home router joins your network to the provider's."
+    },
+    "reserva": {
+     "pt": "O Recife e a Baía.",
+     "en": "The Reef and the Bay."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Custo (métrica)",
+     "en": "Cost (metric)"
+    },
+    "def": {
+     "pt": "Número que diz quão ruim é usar um enlace. O caminho bom minimiza a soma.",
+     "en": "A number saying how bad it is to use a link. A good path minimises the sum."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Tabela de roteamento",
+     "en": "Routing table"
+    },
+    "def": {
+     "pt": "Lista em cada roteador: destino → próximo salto (e custo).",
+     "en": "List in each router: destination → next hop (and cost)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Próximo salto",
+     "en": "Next hop"
+    },
+    "def": {
+     "pt": "O vizinho para quem o roteador entrega o pacote rumo ao destino.",
+     "en": "The neighbour the router hands the packet to on the way to the destination."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Vila → Farol: pelo Recife (custo 2 + 9 = 11) ou pelo Porto e pela Baía (3 + 2 + 3 = 8)?",
+    "en": "Village → Lighthouse: via the Reef (cost 2 + 9 = 11) or via the Harbour and the Bay (3 + 2 + 3 = 8)?"
+   },
+   "passos": [
+    {
+     "pt": "Pelo Recife são 2 saltos, mas o enlace Recife–Farol é rádio velho: custo 9.",
+     "en": "Via the Reef it's 2 hops, but the Reef–Lighthouse link is old radio: cost 9."
+    },
+    {
+     "pt": "Pelo Porto e pela Baía são 3 saltos, todos de fibra: soma 8. Ganha.",
+     "en": "Via the Harbour and the Bay it's 3 hops, all fibre: total 8. It wins."
+    }
+   ],
+   "bancada": {
+    "tipo": "rede",
+    "modo": "derrubar",
+    "meta": {
+     "tipo": "observar"
+    },
+    "mostrarCusto": true,
+    "mostrarUnicos": false,
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 80,
+      "y": 190,
+      "tipo": "casa"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 320,
+      "y": 70,
+      "tipo": "ilha"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 230,
+      "y": 310,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 410,
+      "y": 310,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 560,
+      "y": 190,
+      "tipo": "servidor"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "R",
+      "custo": 2
+     },
+     {
+      "a": "R",
+      "b": "F",
+      "custo": 9
+     },
+     {
+      "a": "V",
+      "b": "P",
+      "custo": 3
+     },
+     {
+      "a": "P",
+      "b": "B",
+      "custo": 2
+     },
+     {
+      "a": "B",
+      "b": "F",
+      "custo": 3
+     }
+    ],
+    "pacote": {
+     "de": "V",
+     "para": "F"
+    }
+   },
+   "conclusao": {
+    "pt": "Menos saltos não quer dizer mais rápido: o que conta é o custo somado.",
+    "en": "Fewer hops doesn't mean faster: what counts is the total cost."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um caminho tem 2 saltos com custos 5 e 6; outro tem 4 saltos com custo 2 cada. Qual é melhor?",
+    "en": "One path has 2 hops costing 5 and 6; another has 4 hops costing 2 each. Which is better?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O de 2 saltos",
+      "en": "The 2-hop one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Soma 11. O outro soma 8.",
+      "en": "Total 11. The other totals 8."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O de 4 saltos",
+      "en": "The 4-hop one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 2 + 2 + 2 + 2 = 8 < 11.",
+      "en": "Right: 2 + 2 + 2 + 2 = 8 < 11."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Leve um pacote da **Vila** ao **Farol** pelo caminho de **menor custo**. Escolha o próximo salto a cada ilha.",
+     "en": "Take a packet from the **Village** to the **Lighthouse** along the **lowest-cost** path. Choose the next hop at each island."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O caminho mais barato…",
+     "en": "The cheapest path…"
+    },
+    "opcoes": [
+     {
+      "pt": "é sempre o de menos saltos",
+      "en": "is always the one with fewest hops"
+     },
+     {
+      "pt": "pode ter mais saltos, se forem baratos",
+      "en": "may have more hops, if they're cheap"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Vários enlaces baratos podem somar menos que um caro.",
+     "en": "Several cheap links can add up to less than one expensive one."
+    }
+   },
+   "bancada": {
+    "tipo": "rotas",
+    "de": "V",
+    "para": "F",
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 70,
+      "y": 190,
+      "tipo": "casa"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 220,
+      "y": 80,
+      "tipo": "ilha"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 220,
+      "y": 300,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 400,
+      "y": 190,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 570,
+      "y": 190,
+      "tipo": "servidor"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "R",
+      "custo": 1
+     },
+     {
+      "a": "V",
+      "b": "P",
+      "custo": 4
+     },
+     {
+      "a": "R",
+      "b": "B",
+      "custo": 6
+     },
+     {
+      "a": "R",
+      "b": "P",
+      "custo": 1
+     },
+     {
+      "a": "P",
+      "b": "B",
+      "custo": 2
+     },
+     {
+      "a": "B",
+      "b": "F",
+      "custo": 1
+     },
+     {
+      "a": "R",
+      "b": "F",
+      "custo": 10
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Some os custos de cada caminho antes de escolher.",
+     "en": "Add up each path's costs before choosing."
+    },
+    {
+     "pt": "O enlace direto Recife–Farol custa 10: caro demais.",
+     "en": "The direct Reef–Lighthouse link costs 10: too expensive."
+    },
+    {
+     "pt": "Exemplo resolvido: Vila → Recife (1) → Porto (1) → Baía (2) → Farol (1) = **5**.",
+     "en": "Worked example: Village → Reef (1) → Harbour (1) → Bay (2) → Lighthouse (1) = **5**."
+    }
+   ],
+   "regra": {
+    "pt": "O melhor caminho é o de menor custo somado, não o de menos saltos.",
+    "en": "The best path has the lowest total cost, not the fewest hops."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "A tabela de roteamento do **Recife** diz, para cada destino, o próximo salto. Pelo mapa que você acabou de percorrer, para onde o Recife manda um pacote que vai ao **Farol**?",
+     "en": "The **Reef**'s routing table says, for each destination, the next hop. From the map you just travelled, where does the Reef send a packet bound for the **Lighthouse**?"
+    }
+   ],
+   "dados": {
+    "colunas": [
+     {
+      "pt": "Destino",
+      "en": "Destination"
+     },
+     {
+      "pt": "Próximo salto",
+      "en": "Next hop"
+     },
+     {
+      "pt": "Custo total",
+      "en": "Total cost"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      1
+     ],
+     [
+      {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      1
+     ],
+     [
+      {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      3
+     ],
+     [
+      {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "?",
+      "?"
+     ]
+    ],
+    "legenda": {
+     "pt": "Tabela do Recife",
+     "en": "The Reef's table"
+    }
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O Recife tem enlace direto com o Farol (custo 10). Ele usa esse enlace?",
+     "en": "The Reef has a direct link to the Lighthouse (cost 10). Does it use that link?"
+    },
+    "opcoes": [
+     {
+      "pt": "sim, direto é sempre melhor",
+      "en": "yes, direct is always better"
+     },
+     {
+      "pt": "não, se houver caminho mais barato",
+      "en": "no, if there's a cheaper path"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Pelo Porto e pela Baía custa 1 + 2 + 1 = 4, bem menos que 10.",
+     "en": "Via the Harbour and the Bay it costs 1 + 2 + 1 = 4, much less than 10."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porto (custo total 4)",
+       "en": "Harbour (total cost 4)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o Recife só precisa saber que o próximo salto é o Porto; o Porto decide o resto.",
+       "en": "Right: the Reef only needs to know the next hop is the Harbour; the Harbour decides the rest."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Farol, direto (custo 10)",
+       "en": "Lighthouse, directly (cost 10)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Existe caminho de custo 4 pelo Porto.",
+       "en": "There's a cost-4 path via the Harbour."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O Recife até tem enlace com a Baía, mas custa 6: pelo Porto fica 3.",
+       "en": "The Reef does have a link to the Bay, but it costs 6: via the Harbour it's 3."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Do Recife ao Farol, quais caminhos existem?",
+     "en": "From the Reef to the Lighthouse, which paths exist?"
+    },
+    {
+     "pt": "Compare: direto (10), pela Baía (6 + 1 = 7), pelo Porto (1 + 2 + 1 = 4).",
+     "en": "Compare: direct (10), via the Bay (6 + 1 = 7), via the Harbour (1 + 2 + 1 = 4)."
+    },
+    {
+     "pt": "Exemplo resolvido: o mais barato é pelo Porto, custo 4. Próximo salto = **Porto**.",
+     "en": "Worked example: the cheapest is via the Harbour, cost 4. Next hop = **Harbour**."
+    }
+   ],
+   "regra": {
+    "pt": "A tabela de roteamento guarda só o próximo salto do melhor caminho; cada roteador decide um passo.",
+    "en": "A routing table stores only the next hop of the best path; each router decides one step."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Fora do arquipélago: uma empresa com escritórios em quatro cidades. Leve um pedido de **Recife** (a cidade) até **Porto Alegre** pelo caminho mais barato. Custos são a latência em ms de cada ligação.",
+    "en": "Outside the archipelago: a company with offices in four cities. Take a request from **Recife** (the city) to **Porto Alegre** along the cheapest path. Costs are each link's latency in ms."
+   }
+  ],
+  "bancada": {
+   "tipo": "rotas",
+   "de": "REC",
+   "para": "POA",
+   "largura": 640,
+   "altura": 400,
+   "nos": [
+    {
+     "id": "REC",
+     "nome": {
+      "pt": "Recife",
+      "en": "Recife"
+     },
+     "x": 560,
+     "y": 60,
+     "tipo": "ilha"
+    },
+    {
+     "id": "SAL",
+     "nome": {
+      "pt": "Salvador",
+      "en": "Salvador"
+     },
+     "x": 470,
+     "y": 160,
+     "tipo": "ilha"
+    },
+    {
+     "id": "BSB",
+     "nome": {
+      "pt": "Brasília",
+      "en": "Brasília"
+     },
+     "x": 300,
+     "y": 170,
+     "tipo": "ilha"
+    },
+    {
+     "id": "SP",
+     "nome": {
+      "pt": "São Paulo",
+      "en": "São Paulo"
+     },
+     "x": 380,
+     "y": 290,
+     "tipo": "ilha"
+    },
+    {
+     "id": "POA",
+     "nome": {
+      "pt": "Porto Alegre",
+      "en": "Porto Alegre"
+     },
+     "x": 220,
+     "y": 360,
+     "tipo": "ilha"
+    }
+   ],
+   "enlaces": [
+    {
+     "a": "REC",
+     "b": "SAL",
+     "custo": 12
+    },
+    {
+     "a": "REC",
+     "b": "BSB",
+     "custo": 30
+    },
+    {
+     "a": "SAL",
+     "b": "BSB",
+     "custo": 20
+    },
+    {
+     "a": "SAL",
+     "b": "SP",
+     "custo": 25
+    },
+    {
+     "a": "BSB",
+     "b": "SP",
+     "custo": 15
+    },
+    {
+     "a": "BSB",
+     "b": "POA",
+     "custo": 35
+    },
+    {
+     "a": "SP",
+     "b": "POA",
+     "custo": 14
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Compare os caminhos que passam por Salvador com os que vão direto a Brasília.",
+    "en": "Compare the paths through Salvador with those going straight to Brasília."
+   },
+   {
+    "pt": "São Paulo–Porto Alegre custa só 14.",
+    "en": "São Paulo–Porto Alegre costs only 14."
+   },
+   {
+    "pt": "Exemplo resolvido: Recife → Salvador (12) → São Paulo (25) → Porto Alegre (14) = **51 ms**.",
+    "en": "Worked example: Recife → Salvador (12) → São Paulo (25) → Porto Alegre (14) = **51 ms**."
+   }
+  ],
+  "regra": {
+   "pt": "Menor caminho vale para qualquer custo: distância, latência, dinheiro. Some e compare.",
+   "en": "Shortest path works for any cost: distance, latency, money. Add up and compare."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "O que um roteador guarda para cada destino?",
+    "en": "What does a router store for each destination?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O caminho inteiro até lá",
+       "en": "The whole path there"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só o próximo passo; o resto é com os próximos roteadores.",
+       "en": "Only the next step; the rest is up to the next routers."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O próximo salto",
+       "en": "The next hop"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O nome do site",
+       "en": "The site's name"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nomes são com o DNS.",
+       "en": "Names are DNS's job."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Roteamento escolhe o caminho de menor custo somado, que pode ter mais saltos. Cada roteador guarda só o próximo salto para cada destino (tabela de roteamento) e o pacote anda de salto em salto.",
+  "en": "Routing picks the lowest total-cost path, which may have more hops. Each router stores only the next hop for each destination (routing table) and the packet moves hop by hop."
+ }
+}

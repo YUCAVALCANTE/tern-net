@@ -1,0 +1,558 @@
+{
+ "id": "dns-ou-rede",
+ "mundo": "04",
+ "quem": "gale",
+ "titulo": {
+  "pt": "É o DNS ou é a rede?",
+  "en": "Is it DNS or the network?"
+ },
+ "seo": {
+  "slug": "diagnosticar-dns-ping-nslookup",
+  "titulo": {
+   "pt": "Como saber se o problema é DNS ou rede: aula grátis com ping e nslookup",
+   "en": "How to tell whether it's DNS or the network: free lesson with ping and nslookup"
+  },
+  "descricao": {
+   "pt": "Aprenda a separar falha de DNS de falha de rede com ping no IP, ping no nome e nslookup, e entenda por que uma mudança de IP demora a chegar a todos.",
+   "en": "Learn to separate a DNS failure from a network failure with ping by IP, ping by name and nslookup, and why an IP change takes time to reach everyone."
+  }
+ },
+ "abertura": {
+  "pt": "“O mural não abre” virou a frase mais ouvida do arquipélago. Às vezes o barco nem sai; às vezes sai, mas ninguém sabe o endereço. A Gale quer que você descubra qual dos dois é, com dois testes só.",
+  "en": "“The board won't open” became the archipelago's most-heard phrase. Sometimes the boat doesn't even leave; sometimes it leaves, but nobody knows the address. Gale wants you to find out which, with just two tests."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Se você consegue falar com o servidor **pelo IP** mas não **pelo nome**, a rede está boa e o problema é a tradução: **DNS**. Se nem pelo IP responde, o problema é de rede (enlace, rota, endereço).",
+    "en": "If you can reach the server **by IP** but not **by name**, the network is fine and the problem is the translation: **DNS**. If it doesn't answer even by IP, the problem is the network (link, route, address)."
+   },
+   {
+    "pt": "O **nslookup** (ou dig) pergunta só ao DNS, sem mandar nada ao servidor: mostra que IP o nome está dando. Se ele mostra um IP velho, é **cache** com TTL ainda valendo.",
+    "en": "**nslookup** (or dig) asks only DNS, without sending anything to the server: it shows which IP the name is giving. If it shows an old IP, it's **cache** with the TTL still valid."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "ping",
+     "en": "ping"
+    },
+    "def": {
+     "pt": "Manda uma mensagem curta e espera o eco: prova que a rota até o destino funciona.",
+     "en": "Sends a short message and waits for the echo: proves the route to the destination works."
+    },
+    "dia": {
+     "pt": "ping 8.8.8.8",
+     "en": "ping 8.8.8.8"
+    }
+   },
+   {
+    "termo": {
+     "pt": "nslookup",
+     "en": "nslookup"
+    },
+    "def": {
+     "pt": "Pergunta ao DNS que IP corresponde a um nome, sem falar com o servidor do site.",
+     "en": "Asks DNS which IP matches a name, without talking to the site's server."
+    },
+    "dia": {
+     "pt": "nslookup site.exemplo",
+     "en": "nslookup site.exemplo"
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Na Vila: **ping 10.0.2.7** responde; **ping mural.farol.exemplo** diz “nome desconhecido”.",
+    "en": "At the Village: **ping 10.0.2.7** answers; **ping mural.farol.exemplo** says “unknown name”."
+   },
+   "passos": [
+    {
+     "pt": "Pelo IP chega: enlace, rota e servidor estão vivos.",
+     "en": "By IP it gets there: link, route and server are alive."
+    },
+    {
+     "pt": "Pelo nome não: a falha está em traduzir o nome. É DNS.",
+     "en": "By name it doesn't: the failure is in translating the name. It's DNS."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Teste",
+      "en": "Test"
+     },
+     {
+      "pt": "Resultado",
+      "en": "Result"
+     },
+     {
+      "pt": "Conclusão",
+      "en": "Conclusion"
+     }
+    ],
+    "linhas": [
+     [
+      "ping 10.0.2.7",
+      {
+       "pt": "responde",
+       "en": "answers"
+      },
+      {
+       "pt": "rede ok",
+       "en": "network ok"
+      }
+     ],
+     [
+      "ping mural.farol.exemplo",
+      {
+       "pt": "nome desconhecido",
+       "en": "unknown name"
+      },
+      {
+       "pt": "DNS falhou",
+       "en": "DNS failed"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "Dois testes, uma conclusão",
+     "en": "Two tests, one conclusion"
+    }
+   },
+   "conclusao": {
+    "pt": "Testar pelo IP separa as duas metades do problema.",
+    "en": "Testing by IP splits the problem in two halves."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O ping pelo IP **não** responde. Vale a pena mexer no DNS?",
+    "en": "Ping by IP does **not** answer. Is it worth touching DNS?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, DNS sempre é o culpado",
+      "en": "Yes, DNS is always to blame"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O teste pelo IP nem usa DNS: a falha é antes.",
+      "en": "The IP test doesn't even use DNS: the failure is earlier."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: sem rota pelo IP, a falha é de rede",
+      "en": "No: with no route by IP, it's a network failure"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: conserte a rede primeiro.",
+      "en": "Right: fix the network first."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O Porto diz que “o mural não abre”. Rode os testes e descubra se é rede ou DNS.",
+     "en": "The Harbour says “the board won't open”. Run the tests and find out whether it's the network or DNS."
+    }
+   ],
+   "bancada": {
+    "tipo": "diagnostico",
+    "titulo": {
+     "pt": "Testes no Porto",
+     "en": "Tests at the Harbour"
+    },
+    "minimo": 3,
+    "testes": [
+     {
+      "rotulo": {
+       "pt": "Luz do enlace",
+       "en": "Link light"
+      },
+      "saida": {
+       "pt": "acesa",
+       "en": "on"
+      },
+      "ok": true
+     },
+     {
+      "rotulo": {
+       "pt": "Ping no Farol pelo IP",
+       "en": "Ping the Lighthouse by IP"
+      },
+      "comando": "ping 10.0.2.7",
+      "saida": {
+       "pt": "resposta em 28 ms",
+       "en": "reply in 28 ms"
+      },
+      "ok": true,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Ping no Farol pelo nome",
+       "en": "Ping the Lighthouse by name"
+      },
+      "comando": "ping mural.farol.exemplo",
+      "saida": {
+       "pt": "nome desconhecido",
+       "en": "unknown name"
+      },
+      "ok": false,
+      "chave": true
+     },
+     {
+      "rotulo": {
+       "pt": "Perguntar ao DNS",
+       "en": "Ask DNS"
+      },
+      "comando": "nslookup mural.farol.exemplo",
+      "saida": {
+       "pt": "servidor DNS não respondeu",
+       "en": "DNS server did not respond"
+      },
+      "ok": false
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Onde está o defeito?",
+     "en": "Where is the fault?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "No DNS: o nome não está sendo traduzido",
+       "en": "In DNS: the name isn't being translated"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: pelo IP chega, pelo nome não.",
+       "en": "Right: by IP it gets there, by name it doesn't."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na rota até o Farol",
+       "en": "In the route to the Lighthouse"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ping pelo IP voltou: a rota está boa.",
+       "en": "The ping by IP came back: the route is fine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No servidor do mural",
+       "en": "In the board server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O servidor respondeu ao ping pelo IP.",
+       "en": "The server answered the ping by IP."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare o ping pelo IP com o ping pelo nome.",
+     "en": "Compare the ping by IP with the ping by name."
+    },
+    {
+     "pt": "Se pelo IP funciona, o que sobra?",
+     "en": "If it works by IP, what's left?"
+    },
+    {
+     "pt": "Exemplo resolvido: IP responde, nome não, nslookup falha → problema de DNS.",
+     "en": "Worked example: IP answers, name doesn't, nslookup fails → DNS problem."
+    }
+   ],
+   "regra": {
+    "pt": "IP responde e nome não: é DNS. Nem o IP responde: é rede.",
+    "en": "IP answers and name doesn't: it's DNS. Not even the IP answers: it's the network."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Mudei o mural para um servidor novo, **10.0.2.9**, e atualizei o DNS às 9h. O registro antigo tinha **TTL de 1 dia**. Às 10h, metade da Vila ainda cai no servidor velho. Por quê?",
+     "en": "I moved the board to a new server, **10.0.2.9**, and updated DNS at 9am. The old record had a **1-day TTL**. At 10am, half the Village still lands on the old server. Why?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quem ainda vai ao servidor velho…",
+     "en": "Whoever still goes to the old server…"
+    },
+    "opcoes": [
+     {
+      "pt": "tem o DNS quebrado",
+      "en": "has broken DNS"
+     },
+     {
+      "pt": "ainda tem a resposta velha no cache",
+      "en": "still has the old answer cached"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Quem perguntou antes das 9h guardou 10.0.2.7 por até um dia. Até o TTL vencer, não pergunta de novo.",
+     "en": "Whoever asked before 9am stored 10.0.2.7 for up to a day. Until the TTL expires, it doesn't ask again."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O cache guardou o IP antigo e só vai perguntar de novo quando o TTL vencer",
+       "en": "The cache kept the old IP and will only ask again when the TTL expires"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Por isso, antes de mudar de servidor, se baixa o TTL com antecedência.",
+       "en": "Right. That's why, before moving servers, you lower the TTL in advance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O DNS novo está errado",
+       "en": "The new DNS is wrong"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem pergunta agora recebe 10.0.2.9: o registro novo está certo.",
+       "en": "Whoever asks now gets 10.0.2.9: the new record is right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O enlace até o servidor novo caiu",
+       "en": "The link to the new server is down"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A outra metade chega ao novo: a rota existe.",
+       "en": "The other half reaches the new one: the route exists."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que o TTL de 1 dia permite que os resolvedores façam?",
+     "en": "What does a 1-day TTL allow resolvers to do?"
+    },
+    {
+     "pt": "Quem perguntou às 8h vai perguntar de novo quando?",
+     "en": "When will whoever asked at 8am ask again?"
+    },
+    {
+     "pt": "Exemplo resolvido: perguntou às 8h, guardou até as 8h do dia seguinte. Até lá, continua indo para 10.0.2.7.",
+     "en": "Worked example: asked at 8am, kept it until 8am the next day. Until then, it keeps going to 10.0.2.7."
+    }
+   ],
+   "regra": {
+    "pt": "Mudança de DNS chega a todos só depois do TTL antigo vencer: baixe o TTL antes de trocar de servidor.",
+    "en": "A DNS change reaches everyone only after the old TTL expires: lower the TTL before switching servers."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Num escritório, ninguém abre o sistema de vendas. A equipe jura que é DNS. Rode os testes antes de concordar.",
+    "en": "In an office, nobody can open the sales system. The team swears it's DNS. Run the tests before agreeing."
+   }
+  ],
+  "bancada": {
+   "tipo": "diagnostico",
+   "titulo": {
+    "pt": "Testes no escritório",
+    "en": "Tests at the office"
+   },
+   "minimo": 3,
+   "testes": [
+    {
+     "rotulo": {
+      "pt": "Perguntar ao DNS",
+      "en": "Ask DNS"
+     },
+     "comando": "nslookup vendas.empresa.exemplo",
+     "saida": {
+      "pt": "192.0.2.40",
+      "en": "192.0.2.40"
+     },
+     "ok": true,
+     "chave": true
+    },
+    {
+     "rotulo": {
+      "pt": "Ping no gateway",
+      "en": "Ping the gateway"
+     },
+     "comando": "ping 10.1.0.1",
+     "saida": {
+      "pt": "resposta em 1 ms",
+      "en": "reply in 1 ms"
+     },
+     "ok": true
+    },
+    {
+     "rotulo": {
+      "pt": "Ping no sistema pelo IP",
+      "en": "Ping the system by IP"
+     },
+     "comando": "ping 192.0.2.40",
+     "saida": {
+      "pt": "sem resposta",
+      "en": "no reply"
+     },
+     "ok": false,
+     "chave": true
+    },
+    {
+     "rotulo": {
+      "pt": "Ping no sistema pelo nome",
+      "en": "Ping the system by name"
+     },
+     "comando": "ping vendas.empresa.exemplo",
+     "saida": {
+      "pt": "192.0.2.40: sem resposta",
+      "en": "192.0.2.40: no reply"
+     },
+     "ok": false
+    }
+   ]
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A equipe tem razão?",
+    "en": "Is the team right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: o DNS traduz certo; o caminho depois do gateway até o sistema é que falha",
+      "en": "No: DNS translates correctly; the path past the gateway to the system is what fails"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o nome virou IP, mas nem o IP responde.",
+      "en": "Right: the name became an IP, but not even the IP answers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, é DNS",
+      "en": "Yes, it's DNS"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O nslookup respondeu com o IP: o DNS funcionou.",
+      "en": "nslookup replied with the IP: DNS worked."
+     }
+    },
+    {
+     "texto": {
+      "pt": "É o cabo do computador",
+      "en": "It's the computer's cable"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O gateway respondeu: o cabo local está bom.",
+      "en": "The gateway answered: the local cable is fine."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O nslookup deu um IP?",
+    "en": "Did nslookup give an IP?"
+   },
+   {
+    "pt": "E esse IP responde ao ping?",
+    "en": "And does that IP answer ping?"
+   },
+   {
+    "pt": "Exemplo resolvido: nslookup ok, gateway ok, IP do sistema não responde → falha de rede depois do gateway.",
+    "en": "Worked example: nslookup ok, gateway ok, the system's IP doesn't answer → network failure past the gateway."
+   }
+  ],
+  "regra": {
+   "pt": "“É DNS” só quando o IP responde e o nome não. Se o DNS dá o IP e o IP não responde, procure na rede.",
+   "en": "“It's DNS” only when the IP answers and the name doesn't. If DNS gives the IP and the IP doesn't answer, look at the network."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "ping 10.0.2.7 responde, ping mural.farol.exemplo não. O problema é…",
+    "en": "ping 10.0.2.7 answers, ping mural.farol.exemplo doesn't. The problem is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "DNS",
+       "en": "DNS"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a rede chega, o nome não é traduzido.",
+       "en": "Right: the network gets there, the name isn't translated."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o enlace",
+       "en": "the link"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O ping pelo IP passou pelo enlace.",
+       "en": "The ping by IP went through the link."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o servidor",
+       "en": "the server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O servidor respondeu ao ping pelo IP.",
+       "en": "The server answered the ping by IP."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Teste pelo IP e pelo nome. IP ok e nome não: DNS. Nem o IP: rede. O nslookup pergunta só ao DNS. Mudança de DNS demora o TTL antigo para chegar a todos.",
+  "en": "Test by IP and by name. IP ok but name not: DNS. Not even the IP: network. nslookup asks only DNS. A DNS change takes the old TTL to reach everyone."
+ }
+}

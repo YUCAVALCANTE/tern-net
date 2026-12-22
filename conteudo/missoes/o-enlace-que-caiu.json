@@ -1,0 +1,686 @@
+{
+ "id": "o-enlace-que-caiu",
+ "mundo": "05",
+ "quem": "gale",
+ "titulo": {
+  "pt": "O enlace que caiu",
+  "en": "The link that went down"
+ },
+ "seo": {
+  "slug": "roteamento-dinamico-convergencia",
+  "titulo": {
+   "pt": "Roteamento dinâmico e convergência: aula grátis com enlaces que caem",
+   "en": "Dynamic routing and convergence: free lesson with links going down"
+  },
+  "descricao": {
+   "pt": "Veja o que acontece quando um enlace cai: rota estática x dinâmica, recálculo do menor caminho e convergência, num arquipélago simulado.",
+   "en": "See what happens when a link goes down: static vs dynamic routing, recalculating the shortest path and convergence, in a simulated archipelago."
+  }
+ },
+ "abertura": {
+  "pt": "Uma tempestade passou e derrubou o enlace entre o Porto e a Baía, justamente o do caminho mais barato. A Gale quer saber: a rede descobre sozinha outro caminho? Quanto fica mais caro?",
+  "en": "A storm passed and took down the link between the Harbour and the Bay, exactly the one on the cheapest path. Gale wants to know: does the network find another path on its own? How much more expensive is it?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Numa **rota estática**, alguém escreveu à mão o próximo salto. Se o enlace cai, a rota fica apontando para o nada até uma pessoa mudar. No **roteamento dinâmico**, os roteadores conversam (protocolos como OSPF) e recalculam o menor caminho sozinhos.",
+    "en": "In a **static route**, someone wrote the next hop by hand. If the link goes down, the route keeps pointing at nothing until a person changes it. In **dynamic routing**, routers talk to each other (protocols like OSPF) and recalculate the shortest path on their own."
+   },
+   {
+    "pt": "O tempo até todos os roteadores concordarem sobre o novo mapa é a **convergência**. Durante esse tempo, alguns pacotes podem se perder. Depois, tudo volta a andar, por um caminho às vezes mais caro.",
+    "en": "The time until every router agrees on the new map is **convergence**. During that time, some packets may be lost. Afterwards, everything flows again, along a sometimes costlier path."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Rota estática",
+     "en": "Static route"
+    },
+    "def": {
+     "pt": "Rota escrita à mão por quem administra a rede. Não muda sozinha.",
+     "en": "A route written by hand by whoever runs the network. It doesn't change on its own."
+    },
+    "dia": {
+     "pt": "O gateway padrão do seu computador é uma rota estática.",
+     "en": "Your computer's default gateway is a static route."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Roteamento dinâmico",
+     "en": "Dynamic routing"
+    },
+    "def": {
+     "pt": "Roteadores trocam informações sobre enlaces e custos e recalculam as rotas quando algo muda.",
+     "en": "Routers exchange information about links and costs and recalculate routes when something changes."
+    },
+    "dia": {
+     "pt": "OSPF dentro de uma empresa; BGP entre provedores.",
+     "en": "OSPF inside a company; BGP between providers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Convergência",
+     "en": "Convergence"
+    },
+    "def": {
+     "pt": "O tempo até todos os roteadores terem o mesmo mapa atualizado depois de uma mudança.",
+     "en": "The time until all routers have the same updated map after a change."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O mesmo mapa da missão anterior, com o enlace Porto–Baía fora do ar.",
+    "en": "The same map as the previous mission, with the Harbour–Bay link down."
+   },
+   "passos": [
+    {
+     "pt": "O melhor caminho antigo (custo 5) passava por Porto–Baía. Não existe mais.",
+     "en": "The old best path (cost 5) went through Harbour–Bay. It no longer exists."
+    },
+    {
+     "pt": "Os roteadores recalculam: Vila → Recife → Baía → Farol = 1 + 6 + 1 = 8.",
+     "en": "The routers recalculate: Village → Reef → Bay → Lighthouse = 1 + 6 + 1 = 8."
+    }
+   ],
+   "bancada": {
+    "tipo": "rede",
+    "modo": "derrubar",
+    "meta": {
+     "tipo": "observar"
+    },
+    "mostrarCusto": true,
+    "mostrarUnicos": false,
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 70,
+      "y": 190,
+      "tipo": "casa"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 220,
+      "y": 80,
+      "tipo": "ilha"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 220,
+      "y": 300,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 400,
+      "y": 190,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 570,
+      "y": 190,
+      "tipo": "servidor"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "R",
+      "custo": 1
+     },
+     {
+      "a": "V",
+      "b": "P",
+      "custo": 4
+     },
+     {
+      "a": "R",
+      "b": "B",
+      "custo": 6
+     },
+     {
+      "a": "R",
+      "b": "P",
+      "custo": 1
+     },
+     {
+      "a": "B",
+      "b": "F",
+      "custo": 1
+     },
+     {
+      "a": "R",
+      "b": "F",
+      "custo": 10
+     }
+    ],
+    "pacote": {
+     "de": "V",
+     "para": "F"
+    }
+   },
+   "conclusao": {
+    "pt": "A rede sobreviveu porque tinha redundância (Mundo 01) e roteamento dinâmico para usá-la.",
+    "en": "The network survived because it had redundancy (World 01) and dynamic routing to use it."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma rota estática aponta para um enlace que caiu. O que acontece?",
+    "en": "A static route points to a link that went down. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ela se corrige sozinha",
+      "en": "It fixes itself"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Estática não muda sozinha: é isso que a define.",
+      "en": "Static doesn't change on its own: that's what defines it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os pacotes se perdem até alguém trocar a rota",
+      "en": "Packets are lost until someone changes the route"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso.",
+      "en": "Right."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O enlace **Porto–Baía** caiu (✕ no mapa). Ache o novo caminho mais barato da **Vila** ao **Farol**.",
+     "en": "The **Harbour–Bay** link went down (✕ on the map). Find the new cheapest path from the **Village** to the **Lighthouse**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Sem o Porto–Baía, o novo caminho mais barato…",
+     "en": "Without Harbour–Bay, the new cheapest path…"
+    },
+    "opcoes": [
+     {
+      "pt": "custa o mesmo, 5",
+      "en": "costs the same, 5"
+     },
+     {
+      "pt": "fica mais caro",
+      "en": "gets more expensive"
+     },
+     {
+      "pt": "não existe: o Farol ficou isolado",
+      "en": "doesn't exist: the Lighthouse is cut off"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Ainda há caminhos (pelo Recife–Baía ou direto Recife–Farol), mas todos mais caros que o de antes.",
+     "en": "There are still paths (via Reef–Bay or directly Reef–Lighthouse), but all costlier than before."
+    }
+   },
+   "bancada": {
+    "tipo": "rotas",
+    "de": "V",
+    "para": "F",
+    "largura": 640,
+    "altura": 380,
+    "nos": [
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 70,
+      "y": 190,
+      "tipo": "casa"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 220,
+      "y": 80,
+      "tipo": "ilha"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 220,
+      "y": 300,
+      "tipo": "ilha"
+     },
+     {
+      "id": "B",
+      "nome": {
+       "pt": "Baía",
+       "en": "Bay"
+      },
+      "x": 400,
+      "y": 190,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 570,
+      "y": 190,
+      "tipo": "servidor"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "R",
+      "custo": 1
+     },
+     {
+      "a": "V",
+      "b": "P",
+      "custo": 4
+     },
+     {
+      "a": "R",
+      "b": "B",
+      "custo": 6
+     },
+     {
+      "a": "R",
+      "b": "P",
+      "custo": 1
+     },
+     {
+      "a": "P",
+      "b": "B",
+      "custo": 2,
+      "fora": true
+     },
+     {
+      "a": "B",
+      "b": "F",
+      "custo": 1
+     },
+     {
+      "a": "R",
+      "b": "F",
+      "custo": 10
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para chegar à Baía, que enlaces sobraram?",
+     "en": "To reach the Bay, which links are left?"
+    },
+    {
+     "pt": "Compare Recife–Baía–Farol (6 + 1) com Recife–Farol (10).",
+     "en": "Compare Reef–Bay–Lighthouse (6 + 1) with Reef–Lighthouse (10)."
+    },
+    {
+     "pt": "Exemplo resolvido: Vila → Recife (1) → Baía (6) → Farol (1) = **8**.",
+     "en": "Worked example: Village → Reef (1) → Bay (6) → Lighthouse (1) = **8**."
+    }
+   ],
+   "regra": {
+    "pt": "Quando um enlace cai, o menor caminho é recalculado só com os enlaces que sobraram.",
+    "en": "When a link goes down, the shortest path is recalculated using only the remaining links."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Antes da tempestade, Vila → Farol custava **5**. Agora custa **8**. Quanto **mais caro** ficou, em porcentagem?",
+     "en": "Before the storm, Village → Lighthouse cost **5**. Now it costs **8**. How much **more expensive** is it, as a percentage?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 60,
+    "tol": 0.5,
+    "casas": 0,
+    "unidade": "%",
+    "pergunta": {
+     "pt": "Aumento do custo, em %",
+     "en": "Cost increase, in %"
+    },
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é a diferença absoluta. Em relação ao custo antigo (5): 3 ÷ 5.",
+       "en": "3 is the absolute difference. Relative to the old cost (5): 3 ÷ 5."
+      }
+     },
+     {
+      "valor": 37.5,
+      "fb": {
+       "pt": "Você dividiu pelo custo novo. O aumento é medido em relação ao antigo: 3 ÷ 5.",
+       "en": "You divided by the new cost. The increase is measured against the old one: 3 ÷ 5."
+      }
+     },
+     {
+      "valor": 160,
+      "fb": {
+       "pt": "160% é o custo novo em relação ao antigo. O aumento é 160 − 100.",
+       "en": "160% is the new cost relative to the old. The increase is 160 − 100."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Diferença: 8 − 5.",
+     "en": "Difference: 8 − 5."
+    },
+    {
+     "pt": "Divida a diferença pelo custo de antes.",
+     "en": "Divide the difference by the earlier cost."
+    },
+    {
+     "pt": "Exemplo resolvido: (8 − 5) ÷ 5 = 0,6 = **60%**.",
+     "en": "Worked example: (8 − 5) ÷ 5 = 0.6 = **60%**."
+    }
+   ],
+   "concluir": {
+    "pt": "A rede seguiu funcionando, só que 60% mais cara. Isso é o normal de uma falha bem absorvida: degrada, não para.",
+    "en": "The network kept working, just 60% costlier. That's normal for a well-absorbed failure: it degrades, it doesn't stop."
+   },
+   "regra": {
+    "pt": "Redundância não evita a falha: transforma “parou” em “ficou mais lento”.",
+    "en": "Redundancy doesn't prevent the failure: it turns “stopped” into “got slower”."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Logo depois que o enlace caiu, alguns pacotes se perderam por alguns segundos, e depois tudo voltou. O que aconteceu nesses segundos?",
+     "en": "Right after the link went down, some packets were lost for a few seconds, and then everything came back. What happened in those seconds?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Convergência: os roteadores ainda estavam trocando o mapa novo",
+       "en": "Convergence: the routers were still exchanging the new map"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: até todos concordarem, alguns ainda mandavam pelo enlace caído.",
+       "en": "Right: until all of them agreed, some still sent via the downed link."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O DNS estava errado",
+       "en": "DNS was wrong"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O DNS não sabe de enlaces; o problema era de rota.",
+       "en": "DNS knows nothing of links; the problem was routing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O Farol desligou",
+       "en": "The Lighthouse switched off"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se o Farol tivesse desligado, nada teria voltado sozinho.",
+       "en": "If the Lighthouse had switched off, nothing would have come back on its own."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Os roteadores descobrem a queda todos no mesmo instante?",
+     "en": "Do the routers all discover the failure at the same instant?"
+    },
+    {
+     "pt": "Enquanto um roteador não sabe, para onde ele manda?",
+     "en": "While a router doesn't know, where does it send?"
+    },
+    {
+     "pt": "Exemplo resolvido: o Porto percebe primeiro e avisa; até o aviso chegar a todos (convergência), há pacotes indo para o enlace morto.",
+     "en": "Worked example: the Harbour notices first and warns the others; until the warning reaches everyone (convergence), packets go to the dead link."
+    }
+   ],
+   "regra": {
+    "pt": "Depois de uma mudança, há um tempo de convergência em que pacotes podem se perder.",
+    "en": "After a change, there's a convergence time during which packets may be lost."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "A ligação **Salvador–São Paulo** da empresa caiu. Leve o pedido de **Recife** a **Porto Alegre** pelo novo caminho mais barato.",
+    "en": "The company's **Salvador–São Paulo** link went down. Take the request from **Recife** to **Porto Alegre** along the new cheapest path."
+   }
+  ],
+  "bancada": {
+   "tipo": "rotas",
+   "de": "REC",
+   "para": "POA",
+   "largura": 640,
+   "altura": 400,
+   "nos": [
+    {
+     "id": "REC",
+     "nome": {
+      "pt": "Recife",
+      "en": "Recife"
+     },
+     "x": 560,
+     "y": 60,
+     "tipo": "ilha"
+    },
+    {
+     "id": "SAL",
+     "nome": {
+      "pt": "Salvador",
+      "en": "Salvador"
+     },
+     "x": 470,
+     "y": 160,
+     "tipo": "ilha"
+    },
+    {
+     "id": "BSB",
+     "nome": {
+      "pt": "Brasília",
+      "en": "Brasília"
+     },
+     "x": 300,
+     "y": 170,
+     "tipo": "ilha"
+    },
+    {
+     "id": "SP",
+     "nome": {
+      "pt": "São Paulo",
+      "en": "São Paulo"
+     },
+     "x": 380,
+     "y": 290,
+     "tipo": "ilha"
+    },
+    {
+     "id": "POA",
+     "nome": {
+      "pt": "Porto Alegre",
+      "en": "Porto Alegre"
+     },
+     "x": 220,
+     "y": 360,
+     "tipo": "ilha"
+    }
+   ],
+   "enlaces": [
+    {
+     "a": "REC",
+     "b": "SAL",
+     "custo": 12
+    },
+    {
+     "a": "REC",
+     "b": "BSB",
+     "custo": 30
+    },
+    {
+     "a": "SAL",
+     "b": "BSB",
+     "custo": 20
+    },
+    {
+     "a": "SAL",
+     "b": "SP",
+     "custo": 25,
+     "fora": true
+    },
+    {
+     "a": "BSB",
+     "b": "SP",
+     "custo": 15
+    },
+    {
+     "a": "BSB",
+     "b": "POA",
+     "custo": 35
+    },
+    {
+     "a": "SP",
+     "b": "POA",
+     "custo": 14
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Sem Salvador–São Paulo, como se chega a São Paulo?",
+    "en": "Without Salvador–São Paulo, how do you reach São Paulo?"
+   },
+   {
+    "pt": "Compare: por Brasília direto a Porto Alegre (35) ou por Brasília e São Paulo (15 + 14).",
+    "en": "Compare: via Brasília straight to Porto Alegre (35) or via Brasília and São Paulo (15 + 14)."
+   },
+   {
+    "pt": "Exemplo resolvido: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**.",
+    "en": "Worked example: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**."
+   }
+  ],
+  "regra": {
+   "pt": "Falhou um enlace: recalcule com o que sobrou. O caminho novo pode ter mais saltos e ainda ser o melhor.",
+   "en": "A link failed: recalculate with what's left. The new path may have more hops and still be the best."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Qual a vantagem do roteamento dinâmico sobre o estático?",
+    "en": "What's the advantage of dynamic over static routing?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Recalcula sozinho quando um enlace cai",
+       "en": "It recalculates on its own when a link goes down"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nunca perde pacotes",
+       "en": "It never loses packets"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Durante a convergência, pode perder.",
+       "en": "During convergence, it can lose some."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não precisa de enlaces redundantes",
+       "en": "It doesn't need redundant links"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem outro caminho, não há o que recalcular.",
+       "en": "Without another path, there's nothing to recalculate."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Rota estática não muda sozinha; roteamento dinâmico (OSPF, BGP) recalcula o menor caminho quando um enlace cai. Até todos concordarem (convergência), pacotes podem se perder. Com redundância, a falha vira lentidão, não parada.",
+  "en": "A static route doesn't change on its own; dynamic routing (OSPF, BGP) recalculates the shortest path when a link fails. Until all agree (convergence), packets may be lost. With redundancy, a failure becomes slowness, not a stop."
+ }
+}

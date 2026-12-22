@@ -40,5 +40,25 @@ export async function resolverBancada(p, corpo, b, M) {
     for (const i of solucaoRede(b, M)) await corpo.locator('.enlace-chip').nth(livres.indexOf(i)).click();
     return;
   }
+  if (b.tipo === 'subrede') {
+    const tipo = b.meta?.tipo || 'observar';
+    if (tipo === 'observar') return;
+    if (tipo === 'prefixo') {
+      const alvo = M.prefixoPara(b.meta.precisa);
+      const r = corpo.locator('.sr-controle input[type=range]');
+      await r.evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, alvo);
+    } else if (tipo === 'mesma') {
+      for (const ip of b.hosts) if (M.mesmaRede(ip, b.ip, b.prefixo)) await corpo.locator(`.sr-host input[value="${ip}"]`).check();
+    }
+    await corpo.locator('button.btn').click();
+    return;
+  }
+  if (b.tipo === 'rotas') {
+    const noAr = b.enlaces.filter(e => !e.fora);
+    const { caminho } = M.menorCaminho(b.de, b.para, b.nos.map(n => n.id), noAr);
+    const nome = id => b.nos.find(n => n.id === id).nome.pt;
+    for (const id of caminho.slice(1)) await corpo.locator('.chip', { hasText: `→ ${nome(id)} (` }).first().click();
+    return;
+  }
   throw new Error(`teste não sabe resolver a bancada ${b.tipo}`);
 }
