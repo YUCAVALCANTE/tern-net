@@ -18,7 +18,7 @@ def arquivos():
     for pasta in PASTAS:
         for p in sorted((RAIZ / pasta).rglob("*")):
             rel = p.relative_to(RAIZ).as_posix()
-            if p.is_file() and rel not in IGNORAR and not rel.endswith(".txt"):
+            if p.is_file() and rel not in IGNORAR and not rel.endswith(".txt") and not rel.startswith("js/vendor/"):
                 lista.append(rel)
     return lista
 

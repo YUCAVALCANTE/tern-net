@@ -1,0 +1,1 @@
+// supabase-js 2.121.0 (MIT), cópia servida pelo próprio site: só é carregada quando a pessoa clica em Entrar.
