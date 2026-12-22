@@ -28,7 +28,7 @@ async function auditar(p, nome) {
     const erros = [];
     p.on('pageerror', (e) => erros.push(e.message));
     p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
-    await p.goto(URL_BASE);
+    await p.goto(URL_BASE + 'ementa/');
     await p.waitForSelector('.arquipelago .ilha');
 
     ok(await p.locator('.arquipelago .ilha').count() === 10, 'mapa com 10 ilhas');
@@ -78,7 +78,7 @@ async function auditar(p, nome) {
   console.log('\nmovimento reduzido');
   const ctx = await b.newContext({ reducedMotion: 'reduce', locale: 'pt-BR' });
   const p = await ctx.newPage();
-  await p.goto(URL_BASE);
+  await p.goto(URL_BASE + 'ementa/');
   await p.waitForSelector('.arquipelago .ilha');
   ok(await p.locator('html.sem-movimento').count() === 1, 'respeita prefers-reduced-motion');
   ok(await p.locator('.arquipelago.parado').count() === 1, 'mapa parado com cena estática');

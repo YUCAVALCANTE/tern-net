@@ -8,8 +8,8 @@ import pathlib
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PASTAS = ["css", "js", "fontes", "img"]
-SOLTOS = ["index.html", "manifest.webmanifest"]
+PASTAS = ["css", "js", "fontes", "img", "conteudo"]
+SOLTOS = ["index.html", "ementa/index.html", "manifest.webmanifest"]
 IGNORAR = {"img/og.png"}
 
 
@@ -18,7 +18,7 @@ def arquivos():
     for pasta in PASTAS:
         for p in sorted((RAIZ / pasta).rglob("*")):
             rel = p.relative_to(RAIZ).as_posix()
-            if p.is_file() and rel not in IGNORAR and not rel.endswith(".txt"):
+            if p.is_file() and rel not in IGNORAR and not rel.endswith(".txt") and not rel.startswith("js/vendor/"):
                 lista.append(rel)
     return lista
 

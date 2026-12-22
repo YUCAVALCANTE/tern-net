@@ -68,7 +68,8 @@ export function rota(de, para, fora = new Set(), n = POS.length, enlaces = ENLAC
 
 export function chave(a, b) { return a < b ? `${a}-${b}` : `${b}-${a}`; }
 
-export function criarMapa(alvo, { mundos, textos, registrar }) {
+// Opções do jogo: href(m, i) troca o link de cada ilha; estado(m, i) devolve 'feito' | 'atual' | 'travado' | '' (classe da ilha).
+export function criarMapa(alvo, { mundos, textos, registrar, href, estado }) {
   const svg = el('svg', { viewBox: '0 0 1000 640', role: 'group', 'aria-labelledby': 'mapa-t mapa-d', class: 'arquipelago' });
   const titulo = el('title', { id: 'mapa-t' }, svg);
   const desc = el('desc', { id: 'mapa-d' }, svg);
@@ -103,7 +104,7 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
   const gIlhas = el('g', { class: 'ilhas' }, svg);
   const ilhas = mundos.map((m, i) => {
     const [cx, cy] = POS[i];
-    const a = el('a', { href: `#mundo-${m.id}`, class: `ilha ato-${m.ato}`, 'data-i': i }, gIlhas);
+    const a = el('a', { href: href ? href(m, i) : `#mundo-${m.id}`, class: `ilha ato-${m.ato} ${estado ? estado(m, i) : ''}`.trim(), 'data-i': i }, gIlhas);
     const g = el('g', { class: 'ilha-corpo' }, a);
     const r = m.forma === 'tri' ? R_TRI : R;
     el('polygon', { points: poligono(cx, cy, r + 16, m.forma), class: 'raso' }, g);
@@ -111,6 +112,7 @@ export function criarMapa(alvo, { mundos, textos, registrar }) {
     el('polygon', { points: poligono(cx, cy, r, m.forma), class: 'face' }, g);
     if (m.forma !== 'tri') el('polygon', { points: poligono(cx, cy, R * 0.45, m.forma), class: 'miolo' }, g);
     el('circle', { cx, cy, r: R + 20, class: 'pulso' }, g);
+    if (estado && estado(m, i) === 'feito') el('path', { d: `M${cx + 22} ${cy - 40}l6 6 12-13`, class: 'visto' }, g);
     const num = el('text', { x: cx, y: cy + (m.forma === 'tri' ? 12 : 5), class: 'num', 'aria-hidden': 'true' }, g);
     num.textContent = m.n;
     const nome = el('text', { x: cx, y: cy + R + 36, class: 'nome', lang: 'en' }, a);

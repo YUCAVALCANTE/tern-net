@@ -230,4 +230,4 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.secao').forEach((s) => s.classList.add('visivel'));
 }
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});

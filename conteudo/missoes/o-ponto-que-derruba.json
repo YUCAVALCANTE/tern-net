@@ -1,0 +1,778 @@
+{
+ "id": "o-ponto-que-derruba",
+ "mundo": "01",
+ "quem": "gale",
+ "titulo": {
+  "pt": "O ponto que derruba",
+  "en": "The point that brings it down"
+ },
+ "seo": {
+  "slug": "ponto-unico-de-falha-redundancia",
+  "titulo": {
+   "pt": "Ponto único de falha e redundância em redes: aula grátis com simulação",
+   "en": "Single point of failure and network redundancy: free lesson with simulation"
+  },
+  "descricao": {
+   "pt": "Aprenda a achar o ponto único de falha de uma rede, por que a estrela depende do centro e quantos enlaces dão redundância, derrubando enlaces num arquipélago simulado.",
+   "en": "Learn to find a network's single point of failure, why a star depends on its centre and how many links give redundancy, by taking links down in a simulated archipelago."
+  }
+ },
+ "abertura": {
+  "pt": "Ontem uma tempestade derrubou um único enlace e o Recife ficou o dia todo sem receber o mural. A Gale quer saber: onde estão os enlaces que, sozinhos, deixam uma ilha isolada? E quanto custa para nenhuma queda isolar ninguém?",
+  "en": "Yesterday a storm took down a single link and the Reef went all day without the board. Gale wants to know: where are the links that, on their own, leave an island cut off? And what does it cost for no single failure to isolate anyone?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **ponto único de falha** é uma peça que, se cair sozinha, separa a rede: alguém fica sem rota. Na estrela, o centro é o ponto único de falha de todo mundo.",
+    "en": "A **single point of failure** is a part that, if it fails on its own, splits the network: someone loses their route. In a star, the centre is everyone's single point of failure."
+   },
+   {
+    "pt": "**Redundância** é ter outro caminho pronto. Um anel já aguenta qualquer queda de um enlace; uma malha aguenta mais, mas custa mais enlaces. Projetar rede é equilibrar as duas coisas.",
+    "en": "**Redundancy** is having another path ready. A ring already survives any single link failure; a mesh survives more, but costs more links. Network design is balancing the two."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Ponto único de falha",
+     "en": "Single point of failure"
+    },
+    "def": {
+     "pt": "Enlace ou nó cuja queda, sozinha, deixa parte da rede sem rota.",
+     "en": "A link or node whose failure, on its own, leaves part of the network without a route."
+    },
+    "dia": {
+     "pt": "O único roteador da casa: se ele desliga, nada funciona.",
+     "en": "The house's only router: if it switches off, nothing works."
+    },
+    "reserva": {
+     "pt": "O enlace que é a única ponte até o Recife.",
+     "en": "The link that is the only bridge to the Reef."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Redundância",
+     "en": "Redundancy"
+    },
+    "def": {
+     "pt": "Ter mais de um caminho (ou peça) para o mesmo destino, para aguentar uma falha.",
+     "en": "Having more than one path (or part) to the same destination, to survive a failure."
+    },
+    "dia": {
+     "pt": "Ter internet pelo cabo e pelo celular.",
+     "en": "Having internet over cable and over mobile."
+    },
+    "reserva": {
+     "pt": "Duas rotas diferentes até o Farol.",
+     "en": "Two different routes to the Lighthouse."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Anel",
+     "en": "Ring"
+    },
+    "def": {
+     "pt": "Topologia em que cada nó liga a dois vizinhos, fechando uma volta. Com n nós, usa n enlaces e aguenta a queda de qualquer um.",
+     "en": "A topology where each node joins two neighbours, closing a loop. With n nodes, it uses n links and survives any one failing."
+    },
+    "dia": {
+     "pt": "Linhas de metrô circulares.",
+     "en": "Circular metro lines."
+    },
+    "reserva": {
+     "pt": "Quatro ilhas em volta, cada uma ligada às duas vizinhas.",
+     "en": "Four islands in a loop, each joined to its two neighbours."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Quatro ilhas em linha: Mural – Porto – Vila – Farol. Derrube o enlace do meio e veja quem perde o mural.",
+    "en": "Four islands in a line: Board – Harbour – Village – Lighthouse. Take down the middle link and see who loses the board."
+   },
+   "passos": [
+    {
+     "pt": "Na linha, **todo** enlace é ponto único de falha (aparecem tracejados).",
+     "en": "In a line, **every** link is a single point of failure (they show dashed)."
+    },
+    {
+     "pt": "Derrubar Porto–Vila deixa Vila e Farol sem rota até o Mural.",
+     "en": "Taking down Harbour–Village leaves the Village and Lighthouse with no route to the Board."
+    }
+   ],
+   "bancada": {
+    "tipo": "rede",
+    "modo": "derrubar",
+    "meta": {
+     "tipo": "observar",
+     "de": "M"
+    },
+    "largura": 600,
+    "altura": 260,
+    "livre": true,
+    "nos": [
+     {
+      "id": "M",
+      "nome": {
+       "pt": "Mural",
+       "en": "Board"
+      },
+      "x": 70,
+      "y": 120,
+      "tipo": "servidor"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 230,
+      "y": 120,
+      "tipo": "ilha"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 390,
+      "y": 120,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 540,
+      "y": 120,
+      "tipo": "ilha"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "M",
+      "b": "P"
+     },
+     {
+      "a": "P",
+      "b": "V"
+     },
+     {
+      "a": "V",
+      "b": "F"
+     }
+    ],
+    "pacote": {
+     "de": "F",
+     "para": "M"
+    }
+   },
+   "conclusao": {
+    "pt": "Uma linha é barata (n − 1 enlaces) e frágil: qualquer queda parte a rede em dois.",
+    "en": "A line is cheap (n − 1 links) and fragile: any failure splits the network in two."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Numa estrela com 6 casas em volta de um roteador, qual é o ponto único de falha que afeta **todo mundo**?",
+    "en": "In a star with 6 homes around a router, which single point of failure affects **everyone**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O enlace de uma das casas",
+      "en": "One home's link"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse só isola aquela casa.",
+      "en": "That one only isolates that home."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O roteador do centro",
+      "en": "The router in the centre"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: tudo passa por ele.",
+      "en": "Right: everything goes through it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não há ponto único de falha na estrela",
+      "en": "A star has no single point of failure"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Há, sim: o centro.",
+      "en": "It does: the centre."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Este é o mapa de hoje. Derrube **um** enlace de cada vez e ache aquele que, sozinho, deixa o **Recife** sem o mural.",
+     "en": "This is today's map. Take down **one** link at a time and find the one that, alone, leaves the **Reef** without the board."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos enlaces deste mapa, sozinhos, isolam o Recife?",
+     "en": "How many links on this map, alone, isolate the Reef?"
+    },
+    "opcoes": [
+     {
+      "pt": "nenhum, há caminhos de sobra",
+      "en": "none, there are plenty of paths"
+     },
+     {
+      "pt": "só um",
+      "en": "just one"
+     },
+     {
+      "pt": "vários",
+      "en": "several"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O Recife só tem uma ligação, com o Farol. Os outros enlaces fazem parte de uma volta (Porto, Vila, Farol), então têm desvio.",
+     "en": "The Reef has only one connection, to the Lighthouse. The other links are part of a loop (Harbour, Village, Lighthouse), so they have a detour."
+    }
+   },
+   "bancada": {
+    "tipo": "rede",
+    "titulo": {
+     "pt": "Derrubar enlaces",
+     "en": "Take links down"
+    },
+    "modo": "derrubar",
+    "largura": 640,
+    "altura": 360,
+    "nos": [
+     {
+      "id": "M",
+      "nome": {
+       "pt": "Mural",
+       "en": "Board"
+      },
+      "x": 90,
+      "y": 190,
+      "tipo": "servidor"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 230,
+      "y": 90,
+      "tipo": "ilha"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 240,
+      "y": 290,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 400,
+      "y": 180,
+      "tipo": "ilha"
+     },
+     {
+      "id": "R",
+      "nome": {
+       "pt": "Recife",
+       "en": "Reef"
+      },
+      "x": 560,
+      "y": 190,
+      "tipo": "ilha"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "M",
+      "b": "P"
+     },
+     {
+      "a": "M",
+      "b": "V"
+     },
+     {
+      "a": "P",
+      "b": "F"
+     },
+     {
+      "a": "V",
+      "b": "F"
+     },
+     {
+      "a": "F",
+      "b": "R"
+     }
+    ],
+    "pacote": {
+     "de": "R",
+     "para": "M"
+    },
+    "meta": {
+     "tipo": "isolar",
+     "de": "M",
+     "alvo": "R",
+     "ok": {
+      "pt": "Achou: Farol–Recife é o ponto único de falha do Recife.",
+      "en": "Found it: Lighthouse–Reef is the Reef's single point of failure."
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Quantos enlaces chegam ao Recife?",
+     "en": "How many links reach the Reef?"
+    },
+    {
+     "pt": "Os enlaces tracejados são pontos únicos de falha.",
+     "en": "Dashed links are single points of failure."
+    },
+    {
+     "pt": "Exemplo resolvido: o Recife só se liga ao Farol. Derrubar Farol–Recife isola o Recife; derrubar qualquer outro, as mensagens dão a volta.",
+     "en": "Worked example: the Reef only connects to the Lighthouse. Taking down Lighthouse–Reef isolates it; take down any other and messages go around."
+    }
+   ],
+   "regra": {
+    "pt": "Ilha com um só enlace tem um ponto único de falha: o próprio enlace.",
+    "en": "An island with a single link has a single point of failure: that link itself."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "Quero ligar quatro ilhas sem **nenhum** ponto único de falha, mas o rádio é caro. Monte a rede com o mínimo de enlaces.",
+     "en": "I want to join four islands with **no** single point of failure, but radios are expensive. Build the network with as few links as possible."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos enlaces, no mínimo, para 4 ilhas aguentarem a queda de qualquer enlace?",
+     "en": "How many links, at least, for 4 islands to survive any single link failure?"
+    },
+    "opcoes": [
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "6",
+      "en": "6"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com 3 fica uma linha ou estrela, e cada enlace é ponto único. Com 4 dá para fechar um anel: qualquer queda deixa a volta pelo outro lado. 6 é a malha completa, mais do que precisa.",
+     "en": "With 3 you get a line or a star, and every link is a single point. With 4 you can close a ring: any failure leaves the way around the other side. 6 is the full mesh, more than needed."
+    }
+   },
+   "bancada": {
+    "tipo": "rede",
+    "titulo": {
+     "pt": "Rede sem ponto único",
+     "en": "Network with no single point"
+    },
+    "modo": "construir",
+    "largura": 560,
+    "altura": 360,
+    "nos": [
+     {
+      "id": "M",
+      "nome": {
+       "pt": "Mural",
+       "en": "Board"
+      },
+      "x": 120,
+      "y": 100,
+      "tipo": "servidor"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 440,
+      "y": 100,
+      "tipo": "ilha"
+     },
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 440,
+      "y": 270,
+      "tipo": "ilha"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 120,
+      "y": 270,
+      "tipo": "ilha"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "M",
+      "b": "P"
+     },
+     {
+      "a": "P",
+      "b": "F"
+     },
+     {
+      "a": "F",
+      "b": "V"
+     },
+     {
+      "a": "V",
+      "b": "M"
+     },
+     {
+      "a": "M",
+      "b": "F"
+     },
+     {
+      "a": "P",
+      "b": "V"
+     }
+    ],
+    "meta": {
+     "tipo": "redundante",
+     "orcamento": 4,
+     "ok": {
+      "pt": "Um anel: 4 enlaces e nenhum ponto único de falha.",
+      "en": "A ring: 4 links and no single point of failure."
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Cada ilha precisa de pelo menos dois enlaces. Por quê?",
+     "en": "Each island needs at least two links. Why?"
+    },
+    {
+     "pt": "Feche uma volta passando por todas as ilhas.",
+     "en": "Close a loop that passes through every island."
+    },
+    {
+     "pt": "Exemplo resolvido: Mural–Porto, Porto–Farol, Farol–Vila, Vila–Mural. É um anel com 4 enlaces.",
+     "en": "Worked example: Board–Harbour, Harbour–Lighthouse, Lighthouse–Village, Village–Board. A ring with 4 links."
+    }
+   ],
+   "concluir": {
+    "pt": "O anel resolve com n enlaces. Mas repare: se dois enlaces caírem ao mesmo tempo, o anel pode partir. Mais redundância custa mais enlaces.",
+    "en": "A ring does it with n links. But notice: if two links fail at once, the ring can break. More redundancy costs more links."
+   },
+   "regra": {
+    "pt": "Para nenhuma queda de um enlace isolar ninguém, cada nó precisa de dois caminhos: o anel faz isso com n enlaces.",
+    "en": "For no single link failure to cut anyone off, every node needs two paths: a ring does it with n links."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "O conselho tem verba para **5 enlaces** entre **5 ilhas** e uma prioridade: nenhuma ilha pode ficar isolada por uma única queda. Que desenho você recomenda?",
+     "en": "The council can pay for **5 links** between **5 islands** and has one priority: no island may be cut off by a single failure. Which design do you recommend?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Estrela: 4 enlaces até um centro e sobra um",
+       "en": "Star: 4 links to a centre and one to spare"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na estrela o centro e cada enlace são pontos únicos de falha; o enlace que sobra protege só uma ilha.",
+       "en": "In a star the centre and every link are single points of failure; the spare link protects only one island."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Anel: as 5 ilhas em volta, 5 enlaces",
+       "en": "Ring: the 5 islands in a loop, 5 links"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com 5 enlaces, o anel dá dois caminhos a cada ilha.",
+       "en": "Right: with 5 links, the ring gives every island two paths."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Linha: uma ilha atrás da outra",
+       "en": "Line: one island after another"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na linha, qualquer queda parte a rede.",
+       "en": "In a line, any failure splits the network."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Malha completa",
+       "en": "Full mesh"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Malha de 5 ilhas pede 10 enlaces: não cabe na verba.",
+       "en": "A mesh of 5 islands needs 10 links: it doesn't fit the budget."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada desenho: existe algum enlace que, sozinho, separa uma ilha?",
+     "en": "For each design: is there a link that, alone, separates an island?"
+    },
+    {
+     "pt": "Conte os enlaces que cada desenho usa.",
+     "en": "Count the links each design uses."
+    },
+    {
+     "pt": "Exemplo resolvido: o anel de 5 ilhas usa exatamente 5 enlaces e qualquer queda deixa o caminho pelo outro lado.",
+     "en": "Worked example: a ring of 5 islands uses exactly 5 links and any failure leaves the way around the other side."
+    }
+   ],
+   "regra": {
+    "pt": "Com orçamento de n enlaces para n nós, o anel é o desenho que tira todos os pontos únicos de falha.",
+    "en": "With a budget of n links for n nodes, the ring is the design that removes every single point of failure."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Num escritório, a Biblioteca reclama que fica sem o servidor de arquivos sempre que chove. Ache o enlace que, sozinho, isola a **Biblioteca**.",
+    "en": "In an office, the Library complains it loses the file server every time it rains. Find the link that, alone, isolates the **Library**."
+   }
+  ],
+  "bancada": {
+   "tipo": "rede",
+   "titulo": {
+    "pt": "O escritório",
+    "en": "The office"
+   },
+   "modo": "derrubar",
+   "largura": 640,
+   "altura": 360,
+   "nos": [
+    {
+     "id": "S",
+     "nome": {
+      "pt": "Servidor",
+      "en": "Server"
+     },
+     "x": 90,
+     "y": 180,
+     "tipo": "servidor"
+    },
+    {
+     "id": "A",
+     "nome": {
+      "pt": "Sala A",
+      "en": "Room A"
+     },
+     "x": 250,
+     "y": 80,
+     "tipo": "ilha"
+    },
+    {
+     "id": "B",
+     "nome": {
+      "pt": "Sala B",
+      "en": "Room B"
+     },
+     "x": 250,
+     "y": 290,
+     "tipo": "ilha"
+    },
+    {
+     "id": "C",
+     "nome": {
+      "pt": "Corredor",
+      "en": "Corridor"
+     },
+     "x": 410,
+     "y": 180,
+     "tipo": "roteador"
+    },
+    {
+     "id": "L",
+     "nome": {
+      "pt": "Biblioteca",
+      "en": "Library"
+     },
+     "x": 570,
+     "y": 180,
+     "tipo": "ilha"
+    }
+   ],
+   "enlaces": [
+    {
+     "a": "S",
+     "b": "A"
+    },
+    {
+     "a": "S",
+     "b": "B"
+    },
+    {
+     "a": "A",
+     "b": "C"
+    },
+    {
+     "a": "B",
+     "b": "C"
+    },
+    {
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "a": "C",
+     "b": "L"
+    }
+   ],
+   "pacote": {
+    "de": "L",
+    "para": "S"
+   },
+   "meta": {
+    "tipo": "isolar",
+    "de": "S",
+    "alvo": "L",
+    "ok": {
+     "pt": "Corredor–Biblioteca é o ponto único de falha.",
+     "en": "Corridor–Library is the single point of failure."
+    }
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Procure o enlace que chega na Biblioteca.",
+    "en": "Look for the link that reaches the Library."
+   },
+   {
+    "pt": "Os outros enlaces fazem parte de voltas.",
+    "en": "The other links are part of loops."
+   },
+   {
+    "pt": "Exemplo resolvido: a Biblioteca só se liga ao Corredor. Derrube Corredor–Biblioteca.",
+    "en": "Worked example: the Library only connects to the Corridor. Take down Corridor–Library."
+   }
+  ],
+  "regra": {
+   "pt": "Para achar o ponto único de falha de alguém, procure onde todos os caminhos até ele se juntam num só.",
+   "en": "To find someone's single point of failure, look for where all paths to them merge into one."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Qual destas redes de 4 ilhas aguenta a queda de **qualquer** enlace?",
+    "en": "Which of these 4-island networks survives **any** single link failure?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Estrela com 3 enlaces",
+       "en": "A star with 3 links"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada enlace da estrela isola uma ilha.",
+       "en": "Each star link isolates an island."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Anel com 4 enlaces",
+       "en": "A ring with 4 links"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: sempre sobra o caminho pelo outro lado.",
+       "en": "Right: the way around the other side always remains."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Linha com 3 enlaces",
+       "en": "A line with 3 links"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na linha, qualquer queda parte a rede.",
+       "en": "In a line, any failure splits the network."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Ponto único de falha: o que, caindo sozinho, deixa alguém sem rota. Estrela e linha estão cheias deles; o anel (n enlaces) aguenta qualquer queda de um enlace; malha aguenta mais e custa mais. Redundância é ter outro caminho pronto.",
+  "en": "Single point of failure: whatever, failing alone, leaves someone without a route. Stars and lines are full of them; a ring (n links) survives any single link failure; a mesh survives more and costs more. Redundancy is having another path ready."
+ }
+}

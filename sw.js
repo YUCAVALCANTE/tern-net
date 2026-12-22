@@ -1,17 +1,37 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-ad0b6d2b31';
+const VERSAO = 'tern-net-5ef149e3b9';
 const BASICO = [
   "./",
   "index.html",
+  "ementa/index.html",
   "manifest.webmanifest",
   "css/fontes.css",
+  "css/jogo.css",
   "css/tern.css",
   "js/app.js",
   "js/arte.js",
   "js/ementa.js",
   "js/i18n.js",
+  "js/jogo/app.js",
+  "js/jogo/arquipelago.js",
+  "js/jogo/bancadas-trafego.js",
+  "js/jogo/bancadas.js",
+  "js/jogo/certificado.js",
+  "js/jogo/conquistas.js",
+  "js/jogo/conta.js",
+  "js/jogo/estado.js",
+  "js/jogo/foco.js",
+  "js/jogo/i18n.js",
+  "js/jogo/jornada.js",
+  "js/jogo/logica.js",
+  "js/jogo/mascote.js",
+  "js/jogo/metricas.js",
+  "js/jogo/motor.js",
+  "js/jogo/projeto.js",
+  "js/jogo/revisao.js",
+  "js/jogo/ui.js",
   "js/mapa.js",
   "fontes/atkinson-hyperlegible-latin-400-normal.woff2",
   "fontes/atkinson-hyperlegible-latin-700-normal.woff2",
@@ -23,7 +43,12 @@ const BASICO = [
   "img/icone-192.png",
   "img/icone-512.png",
   "img/icone-mascaravel.png",
-  "img/icone.svg"
+  "img/icone.svg",
+  "conteudo/missoes/a-carta-em-camadas.json",
+  "conteudo/missoes/duas-ilhas-um-servico.json",
+  "conteudo/missoes/o-ponto-que-derruba.json",
+  "conteudo/missoes/quem-cuida-de-que.json",
+  "conteudo/mundos.json"
 ];
 
 self.addEventListener('install', (e) => {

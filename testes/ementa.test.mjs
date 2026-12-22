@@ -41,9 +41,9 @@ test('textos da interface têm as mesmas chaves nos dois idiomas', () => {
   for (const l of ['pt', 'en']) for (const [k, v] of Object.entries(UI[l])) assert.ok(String(v).trim(), `UI.${l}.${k} vazio`);
 });
 
-test('chaves data-t do index.html existem no dicionário', async () => {
+test('chaves data-t da ementa existem no dicionário', async () => {
   const { readFile } = await import('node:fs/promises');
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../ementa/index.html', import.meta.url), 'utf8');
   const chaves = [...html.matchAll(/data-t(?:-aria)?="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(chaves.length > 20);
   for (const k of chaves) assert.ok(k in UI.pt, `chave ${k} sem texto`);

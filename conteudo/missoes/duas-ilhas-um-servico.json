@@ -1,0 +1,752 @@
+{
+ "id": "duas-ilhas-um-servico",
+ "mundo": "01",
+ "quem": "tern",
+ "titulo": {
+  "pt": "Duas ilhas, um serviço",
+  "en": "Two islands, one service"
+ },
+ "seo": {
+  "slug": "nos-enlaces-cliente-servidor",
+  "titulo": {
+   "pt": "Nós, enlaces e cliente-servidor: aula grátis de redes com exercícios",
+   "en": "Nodes, links and client-server: free networking lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Entenda o que são nós e enlaces, a diferença entre cliente e servidor e as topologias estrela, anel e malha, ligando ilhas numa rede simulada.",
+   "en": "Understand nodes and links, the difference between client and server and the star, ring and mesh topologies, by connecting islands in a simulated network."
+  }
+ },
+ "abertura": {
+  "pt": "O mural de avisos do arquipélago fica na Ilha do Farol. Toda manhã, a Vila e o Porto querem ler o mural, e quem leva o pedido e traz a resposta é a Tern. Antes de abrir qualquer rota, é preciso saber quem pede, quem responde e por onde a mensagem passa.",
+  "en": "The archipelago's notice board is on Lighthouse Island. Every morning, the Village and the Harbour want to read it, and Tern carries the request and brings back the answer. Before opening any route, we need to know who asks, who answers and which way the message goes."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma rede é feita de **nós** (quem manda e recebe mensagens: computadores, celulares, roteadores) ligados por **enlaces** (o cabo, o Wi-Fi, a fibra).",
+    "en": "A network is made of **nodes** (whatever sends and receives messages: computers, phones, routers) joined by **links** (the cable, the Wi-Fi, the fibre)."
+   },
+   {
+    "pt": "Quase tudo na internet é uma conversa de **cliente e servidor**: o cliente pede (“me mostra o mural”), o servidor atende (manda o mural). Entre os dois, podem existir nós que só **repassam** a mensagem. O desenho de quem liga com quem é a **topologia**.",
+    "en": "Almost everything on the internet is a **client-server** conversation: the client asks (“show me the board”), the server answers (sends the board). Between them, there may be nodes that only **forward** the message. The drawing of who connects to whom is the **topology**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Nó",
+     "en": "Node"
+    },
+    "def": {
+     "pt": "Qualquer aparelho que manda, recebe ou repassa mensagens na rede.",
+     "en": "Any device that sends, receives or forwards messages on the network."
+    },
+    "dia": {
+     "pt": "Seu celular, o notebook, o roteador de casa.",
+     "en": "Your phone, the laptop, the home router."
+    },
+    "reserva": {
+     "pt": "Cada ilha do arquipélago.",
+     "en": "Each island in the archipelago."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Enlace",
+     "en": "Link"
+    },
+    "def": {
+     "pt": "A ligação direta entre dois nós: cabo, fibra, rádio ou Wi-Fi.",
+     "en": "The direct connection between two nodes: cable, fibre, radio or Wi-Fi."
+    },
+    "dia": {
+     "pt": "O cabo entre o computador e o roteador.",
+     "en": "The cable between the computer and the router."
+    },
+    "reserva": {
+     "pt": "A rota marcada entre duas ilhas.",
+     "en": "The marked route between two islands."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Cliente e servidor",
+     "en": "Client and server"
+    },
+    "def": {
+     "pt": "O **cliente** pede um serviço; o **servidor** fica esperando pedidos e responde. É um papel na conversa, não um tipo de máquina.",
+     "en": "The **client** asks for a service; the **server** waits for requests and answers. It's a role in the conversation, not a kind of machine."
+    },
+    "dia": {
+     "pt": "O navegador (cliente) pede a página ao site (servidor).",
+     "en": "The browser (client) asks the website (server) for the page."
+    },
+    "reserva": {
+     "pt": "A Vila pede o mural; o Farol responde.",
+     "en": "The Village asks for the board; the Lighthouse answers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Topologia",
+     "en": "Topology"
+    },
+    "def": {
+     "pt": "O desenho das ligações. **Estrela**: todos ligados a um centro. **Anel**: cada um ligado a dois vizinhos, fechando uma volta. **Malha**: muitos caminhos, cada nó ligado a vários.",
+     "en": "The shape of the connections. **Star**: everyone joined to a centre. **Ring**: each one joined to two neighbours, closing a loop. **Mesh**: many paths, each node joined to several."
+    },
+    "dia": {
+     "pt": "O Wi-Fi de casa é uma estrela em volta do roteador.",
+     "en": "Home Wi-Fi is a star around the router."
+    },
+    "reserva": {
+     "pt": "O mapa do arquipélago é uma malha.",
+     "en": "The archipelago map is a mesh."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Três ilhas em estrela: o **Farol** no centro, com o mural, e a **Vila** e o **Porto** ligados a ele. Veja a mensagem saindo da Vila.",
+    "en": "Three islands in a star: the **Lighthouse** in the centre, with the board, and the **Village** and **Harbour** joined to it. Watch the message leaving the Village."
+   },
+   "passos": [
+    {
+     "pt": "A Vila **pede** o mural: ela é a cliente.",
+     "en": "The Village **asks** for the board: it's the client."
+    },
+    {
+     "pt": "O Farol guarda o mural e **responde**: ele é o servidor.",
+     "en": "The Lighthouse keeps the board and **answers**: it's the server."
+    },
+    {
+     "pt": "Dois enlaces bastam para as três ilhas se alcançarem.",
+     "en": "Two links are enough for the three islands to reach each other."
+    }
+   ],
+   "bancada": {
+    "tipo": "rede",
+    "modo": "derrubar",
+    "meta": {
+     "tipo": "observar"
+    },
+    "mostrarUnicos": false,
+    "largura": 560,
+    "altura": 300,
+    "nos": [
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 280,
+      "y": 120,
+      "tipo": "servidor"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 100,
+      "y": 210,
+      "tipo": "casa"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 460,
+      "y": 210,
+      "tipo": "casa"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "F"
+     },
+     {
+      "a": "F",
+      "b": "P"
+     }
+    ],
+    "pacote": {
+     "de": "V",
+     "para": "F"
+    }
+   },
+   "conclusao": {
+    "pt": "Se a Vila também fosse guardar um mural e o Porto pedisse a ela, a Vila seria servidora nessa conversa. Cliente e servidor são papéis, não etiquetas fixas.",
+    "en": "If the Village kept a board too and the Harbour asked it, the Village would be the server in that conversation. Client and server are roles, not fixed labels."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Você abre um vídeo no celular. Nessa conversa, quem é o cliente?",
+    "en": "You open a video on your phone. In this conversation, who is the client?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O site de vídeos, porque é grande",
+      "en": "The video site, because it's big"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tamanho não define o papel. O site atende o pedido: é o servidor.",
+      "en": "Size doesn't decide the role. The site answers the request: it's the server."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O celular, porque ele pede o vídeo",
+      "en": "The phone, because it asks for the video"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: quem pede é o cliente.",
+      "en": "Right: whoever asks is the client."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O roteador de casa",
+      "en": "The home router"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O roteador só repassa as mensagens: é um nó de passagem.",
+      "en": "The router only forwards the messages: it's a relay node."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Hoje de manhã passaram três mensagens pelo arquipélago. Me ajuda a anotar o **papel** de cada ilha nessas conversas?",
+     "en": "Three messages crossed the archipelago this morning. Will you help me note down the **role** of each island in these conversations?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Quem faz o quê",
+     "en": "Who does what"
+    },
+    "categorias": [
+     {
+      "id": "cliente",
+      "texto": {
+       "pt": "Cliente (pede)",
+       "en": "Client (asks)"
+      }
+     },
+     {
+      "id": "servidor",
+      "texto": {
+       "pt": "Servidor (atende)",
+       "en": "Server (serves)"
+      }
+     },
+     {
+      "id": "passagem",
+      "texto": {
+       "pt": "Nó de passagem (só repassa)",
+       "en": "Relay node (only forwards)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**Farol**: guarda o mural e manda uma cópia a quem pedir",
+       "en": "**Lighthouse**: keeps the board and sends a copy to whoever asks"
+      },
+      "certa": "servidor",
+      "fb": {
+       "pt": "Quem espera pedidos e responde é o servidor.",
+       "en": "Whoever waits for requests and answers is the server."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Vila**: pede o mural para ler os avisos",
+       "en": "**Village**: asks for the board to read the notices"
+      },
+      "certa": "cliente",
+      "fb": {
+       "pt": "Quem pede é o cliente.",
+       "en": "Whoever asks is the client."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Recife**: fica no meio do caminho e só passa a mensagem adiante",
+       "en": "**Reef**: sits in the middle of the route and just passes the message on"
+      },
+      "certa": "passagem",
+      "fb": {
+       "pt": "O Recife não pede nem responde nada: só repassa.",
+       "en": "The Reef neither asks nor answers anything: it only forwards."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Porto**: pede a previsão do tempo ao Farol",
+       "en": "**Harbour**: asks the Lighthouse for the weather forecast"
+      },
+      "certa": "cliente",
+      "fb": {
+       "pt": "Pedir a previsão faz do Porto o cliente.",
+       "en": "Asking for the forecast makes the Harbour the client."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada ilha: ela pede, responde ou só repassa?",
+     "en": "For each island: does it ask, answer or just forward?"
+    },
+    {
+     "pt": "O servidor é quem tem o que os outros querem (o mural, a previsão).",
+     "en": "The server is whoever has what the others want (the board, the forecast)."
+    },
+    {
+     "pt": "Exemplo resolvido: Farol → servidor; Vila e Porto → clientes; Recife → nó de passagem.",
+     "en": "Worked example: Lighthouse → server; Village and Harbour → clients; Reef → relay node."
+    }
+   ],
+   "regra": {
+    "pt": "Cliente pede, servidor responde, nó de passagem repassa. O papel é da conversa, não da máquina.",
+    "en": "The client asks, the server answers, a relay forwards. The role belongs to the conversation, not the machine."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Sou a Gale, cuido dos enlaces. Tenho rádio para poucas ligações. Ligue a **Vila**, o **Porto** e o **Farol** para que todos se alcancem, gastando o mínimo.",
+     "en": "I'm Gale, I look after the links. I have radios for only a few connections. Join the **Village**, **Harbour** and **Lighthouse** so everyone reaches everyone, spending as little as possible."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 3 ilhas, quantos enlaces **no mínimo** para todas se alcançarem?",
+     "en": "With 3 islands, how many links **at least** for all of them to reach each other?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Cada enlace novo pode juntar uma ilha que estava sozinha. Para juntar 3 ilhas, bastam 2. Com n nós, o mínimo é n − 1.",
+     "en": "Each new link can join one island that was on its own. To join 3 islands, 2 are enough. With n nodes, the minimum is n − 1."
+    }
+   },
+   "bancada": {
+    "tipo": "rede",
+    "titulo": {
+     "pt": "Ligar as ilhas",
+     "en": "Join the islands"
+    },
+    "instrucao": {
+     "pt": "Ligue enlaces até todas as ilhas se alcançarem, com no máximo 2.",
+     "en": "Switch on links until all islands reach each other, using at most 2."
+    },
+    "modo": "construir",
+    "mostrarUnicos": false,
+    "largura": 560,
+    "altura": 300,
+    "nos": [
+     {
+      "id": "F",
+      "nome": {
+       "pt": "Farol",
+       "en": "Lighthouse"
+      },
+      "x": 280,
+      "y": 90,
+      "tipo": "servidor"
+     },
+     {
+      "id": "V",
+      "nome": {
+       "pt": "Vila",
+       "en": "Village"
+      },
+      "x": 110,
+      "y": 220,
+      "tipo": "casa"
+     },
+     {
+      "id": "P",
+      "nome": {
+       "pt": "Porto",
+       "en": "Harbour"
+      },
+      "x": 450,
+      "y": 220,
+      "tipo": "casa"
+     }
+    ],
+    "enlaces": [
+     {
+      "a": "V",
+      "b": "F"
+     },
+     {
+      "a": "F",
+      "b": "P"
+     },
+     {
+      "a": "V",
+      "b": "P"
+     }
+    ],
+    "pacote": {
+     "de": "P",
+     "para": "F"
+    },
+    "meta": {
+     "tipo": "conectar",
+     "orcamento": 2,
+     "ok": {
+      "pt": "As três ilhas se alcançam com 2 enlaces.",
+      "en": "All three islands reach each other with 2 links."
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Um enlace junta só duas ilhas. Quantos faltam para a terceira?",
+     "en": "A link joins only two islands. How many more for the third?"
+    },
+    {
+     "pt": "Uma mensagem pode passar por uma ilha no meio do caminho.",
+     "en": "A message can pass through an island in the middle."
+    },
+    {
+     "pt": "Exemplo resolvido: ligue Vila–Farol e Farol–Porto. O Porto alcança a Vila passando pelo Farol: 2 enlaces.",
+     "en": "Worked example: switch on Village–Lighthouse and Lighthouse–Harbour. The Harbour reaches the Village through the Lighthouse: 2 links."
+    }
+   ],
+   "concluir": {
+    "pt": "Qualquer par de enlaces funciona aqui. Mas repare: com 2 enlaces, uma das ilhas virou passagem obrigatória para as outras duas.",
+    "en": "Any pair of links works here. But notice: with 2 links, one island became a mandatory stop for the other two."
+   },
+   "regra": {
+    "pt": "Para ligar n ilhas, bastam n − 1 enlaces; menos que isso, alguém fica de fora.",
+    "en": "To join n islands, n − 1 links are enough; fewer than that and someone is left out."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Sou o Beacon, faço os mapas. Cinco ilhas querem conversar. Em **estrela**, cada uma liga a um centro: 4 enlaces. E em **malha completa**, cada ilha ligada **direto** a todas as outras?",
+     "en": "I'm Beacon, I make the maps. Five islands want to talk. In a **star**, each joins a centre: 4 links. And in a **full mesh**, each island joined **directly** to all the others?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A malha completa de 5 ilhas precisa de…",
+     "en": "A full mesh of 5 islands needs…"
+    },
+    "opcoes": [
+     {
+      "pt": "uns 5 enlaces, quase igual à estrela",
+      "en": "about 5 links, almost the same as the star"
+     },
+     {
+      "pt": "o dobro da estrela, 8",
+      "en": "twice the star, 8"
+     },
+     {
+      "pt": "bem mais: 10",
+      "en": "a lot more: 10"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Cada uma das 5 ilhas liga às outras 4 (5 × 4 = 20), mas assim cada enlace foi contado duas vezes, uma de cada ponta: 20 ÷ 2 = 10. A malha cresce muito mais rápido que a estrela.",
+     "en": "Each of the 5 islands joins the other 4 (5 × 4 = 20), but that counts every link twice, once from each end: 20 ÷ 2 = 10. A mesh grows much faster than a star."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 10,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "enlaces",
+     "en": "links"
+    },
+    "pergunta": {
+     "pt": "Quantos enlaces tem a **malha completa** de 5 ilhas?",
+     "en": "How many links does the **full mesh** of 5 islands have?"
+    },
+    "erros": [
+     {
+      "valor": 20,
+      "fb": {
+       "pt": "20 conta cada enlace duas vezes (de A para B e de B para A). Um enlace é um só: divida por 2.",
+       "en": "20 counts each link twice (A to B and B to A). A link is just one: divide by 2."
+      }
+     },
+     {
+      "valor": 25,
+      "fb": {
+       "pt": "5 × 5 incluiria cada ilha ligada a ela mesma. Cada ilha liga só às outras 4.",
+       "en": "5 × 5 would include each island joined to itself. Each island joins only the other 4."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "4 é a estrela. Na malha, todo par de ilhas tem o próprio enlace.",
+       "en": "4 is the star. In a mesh, every pair of islands has its own link."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantas ligações saem de cada ilha?",
+     "en": "How many connections leave each island?"
+    },
+    {
+     "pt": "5 ilhas × 4 ligações cada, mas cada enlace tem duas pontas.",
+     "en": "5 islands × 4 connections each, but each link has two ends."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 × 4 = 20 pontas de enlace; 20 ÷ 2 = **10 enlaces**.",
+     "en": "Worked example: 5 × 4 = 20 link ends; 20 ÷ 2 = **10 links**."
+    }
+   ],
+   "concluir": {
+    "pt": "Malha dá muitos caminhos, mas custa caro: com n ilhas são n × (n − 1) ÷ 2 enlaces. Por isso as redes reais misturam: estrela dentro de casa, malha parcial entre cidades.",
+    "en": "A mesh gives many paths, but it's costly: with n islands it takes n × (n − 1) ÷ 2 links. That's why real networks mix: a star at home, a partial mesh between cities."
+   },
+   "regra": {
+    "pt": "Estrela: n − 1 enlaces, um centro. Malha completa: n × (n − 1) ÷ 2 enlaces, muitos caminhos.",
+    "en": "Star: n − 1 links, one centre. Full mesh: n × (n − 1) ÷ 2 links, many paths."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Agora fora do arquipélago: a rede de uma escola. Anote o papel de cada aparelho na conversa descrita.",
+    "en": "Now outside the archipelago: a school network. Note the role of each device in the conversation described."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "A rede da escola",
+    "en": "The school network"
+   },
+   "categorias": [
+    {
+     "id": "cliente",
+     "texto": {
+      "pt": "Cliente (pede)",
+      "en": "Client (asks)"
+     }
+    },
+    {
+     "id": "servidor",
+     "texto": {
+      "pt": "Servidor (atende)",
+      "en": "Server (serves)"
+     }
+    },
+    {
+     "id": "passagem",
+     "texto": {
+      "pt": "Nó de passagem (só repassa)",
+      "en": "Relay node (only forwards)"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "a **impressora compartilhada**, que recebe trabalhos de impressão",
+      "en": "the **shared printer**, which receives print jobs"
+     },
+     "certa": "servidor",
+     "fb": {
+      "pt": "Ela atende pedidos de impressão: é o servidor dessa conversa.",
+      "en": "It serves print requests: it's the server in that conversation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o **computador da secretaria**, que manda imprimir um boletim",
+      "en": "the **office computer**, which sends a report card to print"
+     },
+     "certa": "cliente",
+     "fb": {
+      "pt": "Quem manda o pedido é o cliente.",
+      "en": "Whoever sends the request is the client."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o **switch** do corredor, que liga os cabos e só passa os dados",
+      "en": "the corridor **switch**, which joins the cables and just passes data along"
+     },
+     "certa": "passagem",
+     "fb": {
+      "pt": "O switch não pede nem atende: repassa.",
+      "en": "The switch neither asks nor serves: it forwards."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o **site da escola**, que entrega o calendário a quem acessa",
+      "en": "the **school website**, which delivers the calendar to visitors"
+     },
+     "certa": "servidor",
+     "fb": {
+      "pt": "Entrega o calendário a quem pede: servidor.",
+      "en": "It delivers the calendar to whoever asks: server."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o **celular de um aluno** abrindo o calendário",
+      "en": "a **student's phone** opening the calendar"
+     },
+     "certa": "cliente",
+     "fb": {
+      "pt": "Abre (pede) o calendário: cliente.",
+      "en": "It opens (asks for) the calendar: client."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Leia o verbo de cada linha: pede, atende ou passa adiante?",
+    "en": "Read the verb in each line: asks, serves or passes on?"
+   },
+   {
+    "pt": "Uma impressora também pode ser servidora: ela atende pedidos.",
+    "en": "A printer can be a server too: it serves requests."
+   },
+   {
+    "pt": "Exemplo resolvido: impressora e site → servidores; secretaria e celular → clientes; switch → passagem.",
+    "en": "Worked example: printer and website → servers; office and phone → clients; switch → relay."
+   }
+  ],
+  "regra": {
+   "pt": "Servidor não é só “computadorzão”: qualquer aparelho que atende pedidos faz esse papel.",
+   "en": "A server isn't just a “big computer”: any device that serves requests plays that role."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "Num jogo online, o computador de quem joga é, na conversa com o jogo…",
+    "en": "In an online game, the player's computer is, in the conversation with the game…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "o servidor",
+       "en": "the server"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O servidor é o do jogo, que guarda a partida e atende todos.",
+       "en": "The server is the game's, which holds the match and serves everyone."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o cliente",
+       "en": "the client"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: ele pede e recebe o estado da partida.",
+       "en": "Right: it asks for and receives the state of the match."
+      }
+     },
+     {
+      "texto": {
+       "pt": "um enlace",
+       "en": "a link"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Enlace é a ligação, não o aparelho.",
+       "en": "A link is the connection, not the device."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Quantos enlaces tem uma malha completa de 4 ilhas?",
+    "en": "How many links does a full mesh of 4 islands have?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 6,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 12,
+      "fb": {
+       "pt": "Cada enlace foi contado duas vezes: 4 × 3 ÷ 2.",
+       "en": "Each link was counted twice: 4 × 3 ÷ 2."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Rede = nós ligados por enlaces. Cliente pede, servidor responde, nó de passagem repassa (papéis, não máquinas). n ilhas precisam de pelo menos n − 1 enlaces; estrela usa n − 1, malha completa n × (n − 1) ÷ 2.",
+  "en": "Network = nodes joined by links. The client asks, the server answers, a relay forwards (roles, not machines). n islands need at least n − 1 links; a star uses n − 1, a full mesh n × (n − 1) ÷ 2."
+ }
+}
