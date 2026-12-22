@@ -1,0 +1,505 @@
+{
+ "id": "tcp-ou-udp",
+ "mundo": "06",
+ "quem": "tern",
+ "titulo": {
+  "pt": "TCP ou UDP?",
+  "en": "TCP or UDP?"
+ },
+ "seo": {
+  "slug": "tcp-vs-udp-diferenca",
+  "titulo": {
+   "pt": "TCP vs UDP: aula grátis com simulação de perda de pacotes",
+   "en": "TCP vs UDP: free lesson with packet loss simulation"
+  },
+  "descricao": {
+   "pt": "Veja na prática a diferença entre TCP e UDP mandando pacotes por um enlace com perda: confiabilidade, reenvio, atraso e quando usar cada um.",
+   "en": "See the difference between TCP and UDP in practice by sending packets over a lossy link: reliability, resending, delay and when to use each."
+  }
+ },
+ "abertura": {
+  "pt": "A Gale instalou um rádio novo até o Recife, mas ele perde uma em cada cinco mensagens. A Tern tem dois jeitos de voar: o cuidadoso, que espera o recibo e volta para buscar o que caiu, e o apressado, que nunca olha para trás. Qual serve para cada coisa?",
+  "en": "Gale installed a new radio to the Reef, but it loses one in every five messages. Tern has two ways of flying: the careful one, which waits for the receipt and goes back for what fell, and the hasty one, which never looks back. Which suits what?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**TCP** numera os pacotes, espera o **recibo (ACK)** e **reenvia** o que se perdeu: tudo chega, na ordem, mas cada perda custa tempo. **UDP** só manda: é rápido e leve, mas o que se perde, se perdeu.",
+    "en": "**TCP** numbers packets, waits for the **receipt (ACK)** and **resends** what was lost: everything arrives, in order, but each loss costs time. **UDP** just sends: it's fast and light, but whatever is lost stays lost."
+   },
+   {
+    "pt": "A escolha depende do que dói mais: **faltar um pedaço** (um arquivo, uma página, um pagamento → TCP) ou **chegar atrasado** (uma chamada de voz, um jogo, uma transmissão ao vivo → UDP).",
+    "en": "The choice depends on what hurts more: **a missing piece** (a file, a page, a payment → TCP) or **arriving late** (a voice call, a game, a live stream → UDP)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "TCP",
+     "en": "TCP"
+    },
+    "def": {
+     "pt": "Transporte confiável: conexão, números de sequência, recibos e reenvio.",
+     "en": "Reliable transport: connection, sequence numbers, receipts and resending."
+    },
+    "dia": {
+     "pt": "Baixar um arquivo, abrir uma página.",
+     "en": "Downloading a file, opening a page."
+    }
+   },
+   {
+    "termo": {
+     "pt": "UDP",
+     "en": "UDP"
+    },
+    "def": {
+     "pt": "Transporte simples: manda e não confere. Sem conexão e sem reenvio.",
+     "en": "Simple transport: sends and doesn't check. No connection and no resending."
+    },
+    "dia": {
+     "pt": "Chamada de vídeo, jogo on-line, DNS.",
+     "en": "Video call, online game, DNS."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Perda de pacotes",
+     "en": "Packet loss"
+    },
+    "def": {
+     "pt": "Fração de pacotes que não chega, por ruído, fila cheia ou enlace ruim.",
+     "en": "Fraction of packets that don't arrive, due to noise, full queues or a bad link."
+    },
+    "dia": {
+     "pt": "Wi-Fi fraco perdendo 5% dos pacotes.",
+     "en": "Weak Wi-Fi losing 5% of packets."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Dez pacotes por um enlace que perde 20%. Aperte **Enviar** e compare as duas raias.",
+    "en": "Ten packets over a link that loses 20%. Press **Send** and compare the two lanes."
+   },
+   "passos": [
+    {
+     "pt": "UDP: os que caem ficam vazios. Termina rápido.",
+     "en": "UDP: the ones that fall stay empty. It finishes fast."
+    },
+    {
+     "pt": "TCP: todos chegam; os reenviados aparecem com ×2, ×3. Termina mais tarde.",
+     "en": "TCP: all arrive; resent ones show ×2, ×3. It finishes later."
+    }
+   ],
+   "bancada": {
+    "tipo": "transporte",
+    "pacotes": 10,
+    "perda": 0.2,
+    "semente": 3,
+    "rtt": 40
+   },
+   "conclusao": {
+    "pt": "Nenhum dos dois é melhor: um troca tempo por garantia, o outro garantia por tempo.",
+    "en": "Neither is better: one trades time for certainty, the other certainty for time."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Numa chamada de voz, um pedaço de som que chega 2 segundos atrasado…",
+    "en": "In a voice call, a bit of sound arriving 2 seconds late…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "ainda é útil",
+      "en": "is still useful"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A conversa já andou: ouvir aquilo agora atrapalha.",
+      "en": "The conversation has moved on: hearing it now gets in the way."
+     }
+    },
+    {
+     "texto": {
+      "pt": "já não serve; melhor perder e seguir (UDP)",
+      "en": "is no use; better to lose it and move on (UDP)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: em tempo real, atraso dói mais que perda.",
+      "en": "Right: in real time, delay hurts more than loss."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O rádio até o Recife perde **20%**. Mande 20 pacotes e veja o que cada protocolo faz.",
+     "en": "The radio to the Reef loses **20%**. Send 20 packets and see what each protocol does."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 20% de perda, o TCP entrega…",
+     "en": "With 20% loss, TCP delivers…"
+    },
+    "opcoes": [
+     {
+      "pt": "uns 80% dos pacotes",
+      "en": "about 80% of the packets"
+     },
+     {
+      "pt": "todos, mas demora mais",
+      "en": "all of them, but takes longer"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O TCP reenvia até chegar. O preço é tempo: cada reenvio espera uma ida e volta.",
+     "en": "TCP resends until it arrives. The price is time: each resend waits a round trip."
+    }
+   },
+   "bancada": {
+    "tipo": "transporte",
+    "pacotes": 20,
+    "perda": 0.2,
+    "semente": 11,
+    "rtt": 40
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Aperte Enviar e olhe as duas raias.",
+     "en": "Press Send and look at both lanes."
+    },
+    {
+     "pt": "Compare quantos chegaram e o tempo de cada um.",
+     "en": "Compare how many arrived and each one's time."
+    },
+    {
+     "pt": "Exemplo resolvido: o UDP perde alguns e termina em ~60 ms; o TCP entrega 20 de 20, mas com vários reenvios de 40 ms cada.",
+     "en": "Worked example: UDP loses some and finishes in ~60 ms; TCP delivers 20 of 20, but with several 40 ms resends."
+    }
+   ],
+   "regra": {
+    "pt": "TCP troca tempo por garantia (reenvia); UDP troca garantia por tempo (não reenvia).",
+    "en": "TCP trades time for certainty (resends); UDP trades certainty for time (doesn't resend)."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Num enlace com **5%** de perda, um jogo manda **400** atualizações por UDP. Quantas se perdem, em média?",
+     "en": "On a link with **5%** loss, a game sends **400** updates over UDP. How many are lost, on average?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 20,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "atualizações",
+     "en": "updates"
+    },
+    "pergunta": {
+     "pt": "Atualizações perdidas (média)",
+     "en": "Lost updates (average)"
+    },
+    "erros": [
+     {
+      "valor": 380,
+      "fb": {
+       "pt": "380 são as que chegam. Pergunta foi as perdidas: 5% de 400.",
+       "en": "380 are the ones that arrive. The question asked for the lost ones: 5% of 400."
+      }
+     },
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "UDP não reenvia: o que se perde, fica perdido.",
+       "en": "UDP doesn't resend: what's lost stays lost."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "5% quer dizer 5 em cada 100.",
+     "en": "5% means 5 in every 100."
+    },
+    {
+     "pt": "400 tem quantos grupos de 100?",
+     "en": "How many groups of 100 are in 400?"
+    },
+    {
+     "pt": "Exemplo resolvido: 400 × 0,05 = **20**.",
+     "en": "Worked example: 400 × 0.05 = **20**."
+    }
+   ],
+   "concluir": {
+    "pt": "No jogo, 20 atualizações perdidas viram um personagem que “pula” um pouquinho. Esperar por elas travaria o jogo todo.",
+    "en": "In the game, 20 lost updates become a character that “skips” a little. Waiting for them would freeze the whole game."
+   },
+   "regra": {
+    "pt": "No UDP, perdas esperadas = pacotes × taxa de perda; a aplicação convive com elas.",
+    "en": "With UDP, expected losses = packets × loss rate; the application lives with them."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "Ajude o arquipélago a escolher: cada serviço vai de **TCP** ou de **UDP**?",
+     "en": "Help the archipelago choose: does each service go over **TCP** or **UDP**?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Qual transporte?",
+     "en": "Which transport?"
+    },
+    "categorias": [
+     {
+      "id": "tcp",
+      "texto": {
+       "pt": "TCP (tudo chega, em ordem)",
+       "en": "TCP (everything arrives, in order)"
+      }
+     },
+     {
+      "id": "udp",
+      "texto": {
+       "pt": "UDP (rápido, pode perder)",
+       "en": "UDP (fast, may lose)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "baixar o mapa do Beacon (um arquivo)",
+       "en": "downloading Beacon's map (a file)"
+      },
+      "certa": "tcp",
+      "fb": {
+       "pt": "Arquivo com pedaço faltando é arquivo estragado: TCP.",
+       "en": "A file with a missing piece is a broken file: TCP."
+      }
+     },
+     {
+      "texto": {
+       "pt": "chamada de voz entre a Vila e o Porto",
+       "en": "voice call between the Village and the Harbour"
+      },
+      "certa": "udp",
+      "fb": {
+       "pt": "Tempo real: atraso dói mais que perda. UDP.",
+       "en": "Real time: delay hurts more than loss. UDP."
+      }
+     },
+     {
+      "texto": {
+       "pt": "abrir o mural no navegador",
+       "en": "opening the board in the browser"
+      },
+      "certa": "tcp",
+      "fb": {
+       "pt": "Página precisa chegar inteira: TCP.",
+       "en": "A page must arrive whole: TCP."
+      }
+     },
+     {
+      "texto": {
+       "pt": "a transmissão ao vivo da regata",
+       "en": "the live stream of the regatta"
+      },
+      "certa": "udp",
+      "fb": {
+       "pt": "Ao vivo: melhor pular um quadro do que congelar.",
+       "en": "Live: better to skip a frame than freeze."
+      }
+     },
+     {
+      "texto": {
+       "pt": "transferir o pagamento do porto",
+       "en": "transferring the harbour's payment"
+      },
+      "certa": "tcp",
+      "fb": {
+       "pt": "Dinheiro não pode chegar pela metade: TCP.",
+       "en": "Money can't arrive halfway: TCP."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: o que dói mais aqui, faltar ou atrasar?",
+     "en": "Ask: what hurts more here, missing or delayed?"
+    },
+    {
+     "pt": "Tempo real (voz, vídeo ao vivo, jogo) costuma ser UDP.",
+     "en": "Real time (voice, live video, games) is usually UDP."
+    },
+    {
+     "pt": "Exemplo resolvido: mapa, mural e pagamento → TCP; voz e ao vivo → UDP.",
+     "en": "Worked example: map, board and payment → TCP; voice and live → UDP."
+    }
+   ],
+   "regra": {
+    "pt": "Precisa chegar inteiro: TCP. Precisa chegar na hora: UDP.",
+    "en": "Must arrive whole: TCP. Must arrive on time: UDP."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "No celular de uma pessoa comum, cada app escolhe um transporte. Qual?",
+    "en": "On an ordinary person's phone, each app picks a transport. Which?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Os apps do celular",
+    "en": "The phone's apps"
+   },
+   "categorias": [
+    {
+     "id": "tcp",
+     "texto": {
+      "pt": "TCP (tudo chega, em ordem)",
+      "en": "TCP (everything arrives, in order)"
+     }
+    },
+    {
+     "id": "udp",
+     "texto": {
+      "pt": "UDP (rápido, pode perder)",
+      "en": "UDP (fast, may lose)"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "mandar uma foto por mensagem",
+      "en": "sending a photo by message"
+     },
+     "certa": "tcp",
+     "fb": {
+      "pt": "A foto precisa chegar inteira.",
+      "en": "The photo must arrive whole."
+     }
+    },
+    {
+     "texto": {
+      "pt": "videochamada com a família",
+      "en": "video call with family"
+     },
+     "certa": "udp",
+     "fb": {
+      "pt": "Tempo real.",
+      "en": "Real time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "jogo de tiro on-line",
+      "en": "online shooter game"
+     },
+     "certa": "udp",
+     "fb": {
+      "pt": "Posição velha não serve: UDP.",
+      "en": "An old position is useless: UDP."
+     }
+    },
+    {
+     "texto": {
+      "pt": "baixar um app na loja",
+      "en": "downloading an app from the store"
+     },
+     "certa": "tcp",
+     "fb": {
+      "pt": "App pela metade não instala.",
+      "en": "Half an app won't install."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Mesma pergunta: faltar ou atrasar?",
+    "en": "Same question: missing or late?"
+   },
+   {
+    "pt": "Fotos e apps são arquivos.",
+    "en": "Photos and apps are files."
+   },
+   {
+    "pt": "Exemplo resolvido: foto e app → TCP; videochamada e jogo → UDP.",
+    "en": "Worked example: photo and app → TCP; video call and game → UDP."
+   }
+  ],
+  "regra": {
+   "pt": "A mesma regra vale fora do arquipélago: arquivos em TCP, tempo real em UDP.",
+   "en": "The same rule holds outside the archipelago: files over TCP, real time over UDP."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "Qual transporte reenvia pacotes perdidos?",
+    "en": "Which transport resends lost packets?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "TCP",
+       "en": "TCP"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: espera o recibo e reenvia.",
+       "en": "Right: waits for the receipt and resends."
+      }
+     },
+     {
+      "texto": {
+       "pt": "UDP",
+       "en": "UDP"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "UDP não confere nem reenvia.",
+       "en": "UDP neither checks nor resends."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "TCP: conexão, recibos e reenvio; tudo chega em ordem, mas perda vira atraso. UDP: manda e segue; rápido, mas perde. Arquivos, páginas e pagamentos → TCP; voz, vídeo ao vivo e jogos → UDP.",
+  "en": "TCP: connection, receipts and resending; everything arrives in order, but loss becomes delay. UDP: sends and moves on; fast, but lossy. Files, pages and payments → TCP; voice, live video and games → UDP."
+ }
+}

@@ -60,5 +60,14 @@ export async function resolverBancada(p, corpo, b, M) {
     for (const id of caminho.slice(1)) await corpo.locator('.chip', { hasText: `→ ${nome(id)} (` }).first().click();
     return;
   }
+  if (b.tipo === 'transporte') { await corpo.locator('button.btn').first().click(); return; }
+  if (b.tipo === 'fila') {
+    if ((b.meta?.tipo || 'observar') === 'observar') return;
+    const passo = b.passo ?? 5, min = b.min ?? b.chegadas;
+    let c = min; while (M.fila(b.chegadas, c).tempo * 1000 > b.meta.maxMs) c += passo;
+    await corpo.locator('input[type=range]').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, c);
+    await corpo.locator('button.btn').click();
+    return;
+  }
   throw new Error(`teste não sabe resolver a bancada ${b.tipo}`);
 }

@@ -1,0 +1,601 @@
+{
+ "id": "portas-do-porto",
+ "mundo": "06",
+ "quem": "gale",
+ "titulo": {
+  "pt": "As portas do porto",
+  "en": "The harbour's gates"
+ },
+ "seo": {
+  "slug": "portas-tcp-handshake",
+  "titulo": {
+   "pt": "Portas, sockets e o aperto de mão do TCP: aula grátis de redes",
+   "en": "Ports, sockets and the TCP handshake: free networking lesson"
+  },
+  "descricao": {
+   "pt": "Entenda o que é uma porta (80, 443, 53, 22), como o IP e a porta formam um socket e as três mensagens do aperto de mão do TCP.",
+   "en": "Understand what a port is (80, 443, 53, 22), how IP and port form a socket and the three messages of the TCP handshake."
+  }
+ },
+ "abertura": {
+  "pt": "O pacote chegou ao Farol. Mas o Farol roda o mural, o DNS e o painel da Gale ao mesmo tempo. Para qual programa entregar? O endereço IP trouxe a carta até a ilha; agora falta a porta certa do cais.",
+  "en": "The packet reached the Lighthouse. But the Lighthouse runs the board, DNS and Gale's panel at the same time. Which program gets it? The IP address brought the letter to the island; now it needs the right gate at the dock."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O IP leva o pacote até o aparelho. A **porta** (um número de 0 a 65535) diz **qual programa** dentro dele recebe. IP + porta = **socket**, o endereço completo de uma conversa.",
+    "en": "IP takes the packet to the device. The **port** (a number from 0 to 65535) says **which program** inside it receives it. IP + port = **socket**, the full address of a conversation."
+   },
+   {
+    "pt": "O **TCP** é o transporte cuidadoso: antes de mandar dados, abre a conversa com um **aperto de mão** em três mensagens (SYN, SYN-ACK, ACK), numera tudo e confere o recebimento.",
+    "en": "**TCP** is the careful transport: before sending data, it opens the conversation with a three-message **handshake** (SYN, SYN-ACK, ACK), numbers everything and checks receipt."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Porta",
+     "en": "Port"
+    },
+    "def": {
+     "pt": "Número que identifica um programa num aparelho. Servidores usam portas conhecidas: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH.",
+     "en": "Number identifying a program on a device. Servers use well-known ports: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH."
+    },
+    "dia": {
+     "pt": "Um site HTTPS atende na porta 443.",
+     "en": "An HTTPS site listens on port 443."
+    },
+    "reserva": {
+     "pt": "Cada portão do cais do Farol.",
+     "en": "Each gate at the Lighthouse dock."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Socket",
+     "en": "Socket"
+    },
+    "def": {
+     "pt": "A combinação IP + porta, dos dois lados. Identifica uma conversa única.",
+     "en": "The IP + port combination, on both sides. Identifies a single conversation."
+    },
+    "dia": {
+     "pt": "10.0.2.7:443",
+     "en": "10.0.2.7:443"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Aperto de mão (handshake)",
+     "en": "Handshake"
+    },
+    "def": {
+     "pt": "As três mensagens que abrem uma conexão TCP: SYN, SYN-ACK, ACK.",
+     "en": "The three messages that open a TCP connection: SYN, SYN-ACK, ACK."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Vila abre o mural: destino **10.0.2.7:443**. O celular escolhe para si uma porta qualquer, 51000.",
+    "en": "The Village opens the board: destination **10.0.2.7:443**. The phone picks itself any port, 51000."
+   },
+   "passos": [
+    {
+     "pt": "IP 10.0.2.7 leva ao Farol; porta 443 leva ao programa do mural (HTTPS).",
+     "en": "IP 10.0.2.7 leads to the Lighthouse; port 443 leads to the board program (HTTPS)."
+    },
+    {
+     "pt": "A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual aba do navegador pediu.",
+     "en": "The reply goes back to 10.0.3.27:51000: the client's port says which browser tab asked."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Lado",
+      "en": "Side"
+     },
+     {
+      "pt": "IP",
+      "en": "IP"
+     },
+     {
+      "pt": "Porta",
+      "en": "Port"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "cliente (Vila)",
+       "en": "client (Village)"
+      },
+      "10.0.3.27",
+      "51000"
+     ],
+     [
+      {
+       "pt": "servidor (Farol)",
+       "en": "server (Lighthouse)"
+      },
+      "10.0.2.7",
+      "443"
+     ]
+    ],
+    "legenda": {
+     "pt": "Os dois sockets de uma conversa",
+     "en": "The two sockets of a conversation"
+    }
+   },
+   "conclusao": {
+    "pt": "Duas abas abertas no mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes.",
+    "en": "Two tabs open on the same site are two conversations: same server IP and port, different client ports."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O IP levou o pacote até o servidor. O que decide qual programa recebe?",
+    "en": "IP took the packet to the server. What decides which program receives it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A porta",
+      "en": "The port"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso.",
+      "en": "Right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O DNS",
+      "en": "DNS"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O DNS só traduziu o nome, lá no começo.",
+      "en": "DNS only translated the name, at the start."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A máscara",
+      "en": "The mask"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A máscara diz qual é a rede, não o programa.",
+      "en": "The mask says which network, not which program."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Chegaram pedidos no cais do Farol. Mande cada um para a **porta** certa.",
+     "en": "Requests arrived at the Lighthouse dock. Send each one to the right **port**."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Para qual porta?",
+     "en": "Which port?"
+    },
+    "categorias": [
+     {
+      "id": "80",
+      "texto": {
+       "pt": "80 (HTTP)",
+       "en": "80 (HTTP)"
+      }
+     },
+     {
+      "id": "443",
+      "texto": {
+       "pt": "443 (HTTPS)",
+       "en": "443 (HTTPS)"
+      }
+     },
+     {
+      "id": "53",
+      "texto": {
+       "pt": "53 (DNS)",
+       "en": "53 (DNS)"
+      }
+     },
+     {
+      "id": "22",
+      "texto": {
+       "pt": "22 (SSH)",
+       "en": "22 (SSH)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "abrir **https://**mural.farol.exemplo",
+       "en": "open **https://**mural.farol.exemplo"
+      },
+      "certa": "443",
+      "fb": {
+       "pt": "https = HTTP com cadeado, porta 443.",
+       "en": "https = HTTP with a padlock, port 443."
+      }
+     },
+     {
+      "texto": {
+       "pt": "perguntar ao DNS do Farol o IP de um nome",
+       "en": "ask the Lighthouse DNS for a name's IP"
+      },
+      "certa": "53",
+      "fb": {
+       "pt": "DNS atende na 53.",
+       "en": "DNS listens on 53."
+      }
+     },
+     {
+      "texto": {
+       "pt": "a Gale entrando no terminal do Farol para consertar algo",
+       "en": "Gale logging into the Lighthouse terminal to fix something"
+      },
+      "certa": "22",
+      "fb": {
+       "pt": "Acesso remoto seguro ao terminal: SSH, porta 22.",
+       "en": "Secure remote terminal access: SSH, port 22."
+      }
+     },
+     {
+      "texto": {
+       "pt": "abrir **http://** (sem s) uma página antiga",
+       "en": "open an old page over **http://** (no s)"
+      },
+      "certa": "80",
+      "fb": {
+       "pt": "HTTP sem cadeado: 80.",
+       "en": "HTTP without a padlock: 80."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O começo do endereço (http ou https) já diz a porta.",
+     "en": "The start of the address (http or https) already tells the port."
+    },
+    {
+     "pt": "Terminal remoto é SSH; tradução de nomes é DNS.",
+     "en": "Remote terminal is SSH; name translation is DNS."
+    },
+    {
+     "pt": "Exemplo resolvido: https → 443; DNS → 53; terminal → 22; http → 80.",
+     "en": "Worked example: https → 443; DNS → 53; terminal → 22; http → 80."
+    }
+   ],
+   "regra": {
+    "pt": "Portas conhecidas: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH. O IP acha o aparelho; a porta, o programa.",
+    "en": "Well-known ports: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH. IP finds the device; the port, the program."
+   }
+  },
+  {
+   "pergunta": [
+    {
+     "pt": "Antes de mandar o pedido do mural, o TCP abre a conversa. Coloque o **aperto de mão** na ordem.",
+     "en": "Before sending the board request, TCP opens the conversation. Put the **handshake** in order."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantas mensagens vão e voltam **antes** do primeiro dado?",
+     "en": "How many messages go back and forth **before** the first data?"
+    },
+    "opcoes": [
+     {
+      "pt": "nenhuma",
+      "en": "none"
+     },
+     {
+      "pt": "uma",
+      "en": "one"
+     },
+     {
+      "pt": "três",
+      "en": "three"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "SYN, SYN-ACK e ACK. Por isso o TCP custa uma ida e volta extra antes de começar.",
+     "en": "SYN, SYN-ACK and ACK. That's why TCP costs an extra round trip before starting."
+    }
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "Abrir a conexão",
+     "en": "Open the connection"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "**SYN**: o cliente pede para abrir a conversa",
+       "en": "**SYN**: the client asks to open the conversation"
+      },
+      "fb": {
+       "pt": "Quem quer falar começa.",
+       "en": "Whoever wants to talk starts."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**SYN-ACK**: o servidor aceita e pede confirmação",
+       "en": "**SYN-ACK**: the server accepts and asks for confirmation"
+      },
+      "fb": {
+       "pt": "O servidor responde ao pedido.",
+       "en": "The server answers the request."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**ACK**: o cliente confirma; a conexão está aberta",
+       "en": "**ACK**: the client confirms; the connection is open"
+      },
+      "fb": {
+       "pt": "A confirmação fecha o aperto de mão.",
+       "en": "The confirmation closes the handshake."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os **dados** começam a passar",
+       "en": "The **data** starts to flow"
+      },
+      "fb": {
+       "pt": "Só depois das três mensagens.",
+       "en": "Only after the three messages."
+      }
+     }
+    ],
+    "inicial": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "base": {
+     "pt": "Por último",
+     "en": "Last"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Quem quer conversar é quem começa.",
+     "en": "Whoever wants to talk starts."
+    },
+    {
+     "pt": "Cada lado precisa confirmar que ouviu o outro.",
+     "en": "Each side must confirm it heard the other."
+    },
+    {
+     "pt": "Exemplo resolvido: SYN → SYN-ACK → ACK → dados.",
+     "en": "Worked example: SYN → SYN-ACK → ACK → data."
+    }
+   ],
+   "regra": {
+    "pt": "TCP abre a conexão com SYN, SYN-ACK, ACK antes de qualquer dado.",
+    "en": "TCP opens the connection with SYN, SYN-ACK, ACK before any data."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "Três abas da Vila estão abertas no mural ao mesmo tempo. Quantos **sockets diferentes** do lado do cliente o Farol enxerga?",
+     "en": "Three Village tabs are open on the board at the same time. How many **different client-side sockets** does the Lighthouse see?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "sockets",
+     "en": "sockets"
+    },
+    "pergunta": {
+     "pt": "Sockets de cliente diferentes",
+     "en": "Different client sockets"
+    },
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "O IP é o mesmo, mas cada aba usa uma porta de cliente diferente.",
+       "en": "The IP is the same, but each tab uses a different client port."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O IP da Vila é um só. O que muda entre as abas?",
+     "en": "The Village IP is just one. What changes between tabs?"
+    },
+    {
+     "pt": "Cada conversa precisa ser distinguível para a resposta voltar à aba certa.",
+     "en": "Each conversation must be distinguishable for the reply to return to the right tab."
+    },
+    {
+     "pt": "Exemplo resolvido: 10.0.3.27:51000, :51001 e :51002 → **3** sockets.",
+     "en": "Worked example: 10.0.3.27:51000, :51001 and :51002 → **3** sockets."
+    }
+   ],
+   "regra": {
+    "pt": "Cada conversa tem seu próprio par de sockets; a porta do cliente separa as abas.",
+    "en": "Each conversation has its own socket pair; the client port separates the tabs."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Numa empresa, o firewall só deixa entrar algumas portas. Para cada serviço, qual porta precisa ficar aberta?",
+    "en": "At a company, the firewall only lets some ports in. For each service, which port must be open?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "O firewall da empresa",
+    "en": "The company firewall"
+   },
+   "categorias": [
+    {
+     "id": "80",
+     "texto": {
+      "pt": "80 (HTTP)",
+      "en": "80 (HTTP)"
+     }
+    },
+    {
+     "id": "443",
+     "texto": {
+      "pt": "443 (HTTPS)",
+      "en": "443 (HTTPS)"
+     }
+    },
+    {
+     "id": "53",
+     "texto": {
+      "pt": "53 (DNS)",
+      "en": "53 (DNS)"
+     }
+    },
+    {
+     "id": "22",
+     "texto": {
+      "pt": "22 (SSH)",
+      "en": "22 (SSH)"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "a loja on-line, com cadeado no navegador",
+      "en": "the online shop, with a padlock in the browser"
+     },
+     "certa": "443",
+     "fb": {
+      "pt": "Cadeado = HTTPS = 443.",
+      "en": "Padlock = HTTPS = 443."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o servidor de nomes interno",
+      "en": "the internal name server"
+     },
+     "certa": "53",
+     "fb": {
+      "pt": "Nomes = DNS = 53.",
+      "en": "Names = DNS = 53."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a equipe de TI administrando os servidores à distância",
+      "en": "the IT team administering servers remotely"
+     },
+     "certa": "22",
+     "fb": {
+      "pt": "Terminal remoto = SSH = 22.",
+      "en": "Remote terminal = SSH = 22."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o redirecionamento que manda quem digita http:// para https://",
+      "en": "the redirect that sends whoever types http:// to https://"
+     },
+     "certa": "80",
+     "fb": {
+      "pt": "Quem digita http chega pela 80, e lá recebe o redirecionamento.",
+      "en": "Whoever types http arrives on 80, and gets redirected there."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Leia o que cada serviço faz.",
+    "en": "Read what each service does."
+   },
+   {
+    "pt": "Mesmo um site só HTTPS costuma deixar a 80 aberta para redirecionar.",
+    "en": "Even an HTTPS-only site usually keeps 80 open to redirect."
+   },
+   {
+    "pt": "Exemplo resolvido: loja → 443; nomes → 53; TI → 22; redirecionamento → 80.",
+    "en": "Worked example: shop → 443; names → 53; IT → 22; redirect → 80."
+   }
+  ],
+  "regra": {
+   "pt": "Firewall trabalha com portas: abrir uma porta é deixar um programa ser alcançado.",
+   "en": "A firewall works with ports: opening a port lets a program be reached."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "Qual é a porta padrão do HTTPS?",
+    "en": "What is the default HTTPS port?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 443,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 80,
+      "fb": {
+       "pt": "80 é o HTTP sem cadeado.",
+       "en": "80 is HTTP without a padlock."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "IP leva ao aparelho; a porta leva ao programa (80 HTTP, 443 HTTPS, 53 DNS, 22 SSH). IP + porta = socket. O TCP abre a conexão com SYN, SYN-ACK, ACK antes de mandar dados.",
+  "en": "IP leads to the device; the port leads to the program (80 HTTP, 443 HTTPS, 53 DNS, 22 SSH). IP + port = socket. TCP opens the connection with SYN, SYN-ACK, ACK before sending data."
+ }
+}

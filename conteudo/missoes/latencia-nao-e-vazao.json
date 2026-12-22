@@ -1,0 +1,450 @@
+{
+ "id": "latencia-nao-e-vazao",
+ "mundo": "08",
+ "quem": "beacon",
+ "titulo": {
+  "pt": "Latência não é vazão",
+  "en": "Latency isn't throughput"
+ },
+ "seo": {
+  "slug": "latencia-vs-largura-de-banda",
+  "titulo": {
+   "pt": "Latência x vazão (largura de banda): aula grátis com contas de tempo de entrega",
+   "en": "Latency vs throughput (bandwidth): free lesson with delivery-time calculations"
+  },
+  "descricao": {
+   "pt": "Entenda a diferença entre latência e vazão, calcule o tempo de entrega de um arquivo (latência + tamanho ÷ vazão) e saiba quando cada uma pesa mais.",
+   "en": "Understand the difference between latency and throughput, calculate a file's delivery time (latency + size ÷ throughput) and know when each matters more."
+  }
+ },
+ "abertura": {
+  "pt": "O Porto tem duas opções de enlace até o continente: um rádio de micro-ondas, rápido de chegar mas estreito, e um cabo submarino largo, mas que dá a volta pelo arquipélago inteiro. O Beacon precisa saber qual usar para cada coisa.",
+  "en": "The Harbour has two link options to the mainland: a microwave radio, quick to arrive but narrow, and a wide submarine cable that goes round the whole archipelago. Beacon needs to know which to use for what."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Latência** é quanto demora para o primeiro pedaço chegar (o comprimento da estrada). **Vazão** é quanto passa por segundo (a largura da estrada). Uma não depende da outra.",
+    "en": "**Latency** is how long the first bit takes to arrive (the length of the road). **Throughput** is how much passes per second (the width of the road). One doesn't depend on the other."
+   },
+   {
+    "pt": "Tempo para entregar um arquivo ≈ **latência + tamanho ÷ vazão**. Para coisas pequenas (um clique, um comando), a latência manda. Para coisas grandes (um backup), a vazão manda. Atenção às unidades: 1 byte = 8 bits.",
+    "en": "Time to deliver a file ≈ **latency + size ÷ throughput**. For small things (a click, a command), latency rules. For big things (a backup), throughput rules. Mind the units: 1 byte = 8 bits."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Latência",
+     "en": "Latency"
+    },
+    "def": {
+     "pt": "Tempo para uma mensagem ir de um ponto a outro, em ms.",
+     "en": "Time for a message to go from one point to another, in ms."
+    },
+    "dia": {
+     "pt": "Jogar on-line com 20 ms parece instantâneo; com 300 ms, não.",
+     "en": "Playing online at 20 ms feels instant; at 300 ms, it doesn't."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Vazão (largura de banda)",
+     "en": "Throughput (bandwidth)"
+    },
+    "def": {
+     "pt": "Quantos dados passam por segundo, em Mb/s (megabits por segundo).",
+     "en": "How much data passes per second, in Mb/s (megabits per second)."
+    },
+    "dia": {
+     "pt": "Plano de internet de 100 Mb/s.",
+     "en": "A 100 Mb/s internet plan."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bit e byte",
+     "en": "Bit and byte"
+    },
+    "def": {
+     "pt": "Arquivos são medidos em bytes (MB); conexões, em bits (Mb/s). 1 byte = 8 bits.",
+     "en": "Files are measured in bytes (MB); connections, in bits (Mb/s). 1 byte = 8 bits."
+    },
+    "dia": {
+     "pt": "100 MB a 100 Mb/s levam 8 s, não 1 s.",
+     "en": "100 MB at 100 Mb/s take 8 s, not 1 s."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Mandar um arquivo de **10 MB** pelo rádio (latência 5 ms, vazão 20 Mb/s).",
+    "en": "Sending a **10 MB** file over the radio (latency 5 ms, throughput 20 Mb/s)."
+   },
+   "passos": [
+    {
+     "pt": "10 MB = 80 Mb (vezes 8).",
+     "en": "10 MB = 80 Mb (times 8)."
+    },
+    {
+     "pt": "80 Mb ÷ 20 Mb/s = 4 s. Mais 5 ms de latência: ~4,005 s.",
+     "en": "80 Mb ÷ 20 Mb/s = 4 s. Plus 5 ms latency: ~4.005 s."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Enlace",
+      "en": "Link"
+     },
+     {
+      "pt": "Latência",
+      "en": "Latency"
+     },
+     {
+      "pt": "Vazão",
+      "en": "Throughput"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "rádio",
+       "en": "radio"
+      },
+      "5 ms",
+      "20 Mb/s"
+     ],
+     [
+      {
+       "pt": "cabo submarino",
+       "en": "submarine cable"
+      },
+      "120 ms",
+      "1000 Mb/s"
+     ]
+    ],
+    "legenda": {
+     "pt": "As duas opções do Porto",
+     "en": "The Harbour's two options"
+    }
+   },
+   "conclusao": {
+    "pt": "Para esse arquivo, a vazão pesa muito mais que a latência.",
+    "en": "For this file, throughput weighs far more than latency."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Num jogo on-line, cada comando é minúsculo. O que importa mais?",
+    "en": "In an online game, each command is tiny. What matters more?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Latência baixa",
+      "en": "Low latency"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o comando é pequeno; o que pesa é quanto demora para chegar.",
+      "en": "Right: the command is small; what matters is how long it takes to arrive."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vazão alta",
+      "en": "High throughput"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vazão ajuda com coisas grandes. Um comando cabe em qualquer estrada.",
+      "en": "Throughput helps with big things. A command fits on any road."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "O Porto precisa mandar o **backup de 500 MB** para o continente. Pelo **cabo** (latência 120 ms, vazão 1000 Mb/s), quanto tempo leva, em segundos?",
+     "en": "The Harbour must send the **500 MB backup** to the mainland. Over the **cable** (latency 120 ms, throughput 1000 Mb/s), how long does it take, in seconds?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para o backup, o enlace melhor é…",
+     "en": "For the backup, the better link is…"
+    },
+    "opcoes": [
+     {
+      "pt": "o rádio, que chega primeiro",
+      "en": "the radio, which arrives first"
+     },
+     {
+      "pt": "o cabo, que passa mais por segundo",
+      "en": "the cable, which carries more per second"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "500 MB pelo rádio levariam 200 s. Pelo cabo, 4 s. Os 115 ms a mais de latência não fazem diferença aqui.",
+     "en": "500 MB over the radio would take 200 s. Over the cable, 4 s. The extra 115 ms of latency make no difference here."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4.12,
+    "tol": 0.02,
+    "casas": 2,
+    "unidade": "s",
+    "pergunta": {
+     "pt": "Tempo de entrega pelo cabo",
+     "en": "Delivery time over the cable"
+    },
+    "erros": [
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "Faltou passar MB para Mb: 500 MB = 4000 Mb.",
+       "en": "You didn't convert MB to Mb: 500 MB = 4000 Mb."
+      }
+     },
+     {
+      "valor": 0.62,
+      "fb": {
+       "pt": "Converta 500 MB para bits (× 8) antes de dividir.",
+       "en": "Convert 500 MB to bits (× 8) before dividing."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "Quase: some também a latência, 0,12 s.",
+       "en": "Almost: add the latency too, 0.12 s."
+      }
+     },
+     {
+      "valor": 124,
+      "fb": {
+       "pt": "A latência é 120 ms = 0,12 s, não 120 s.",
+       "en": "The latency is 120 ms = 0.12 s, not 120 s."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Tempo = latência + tamanho ÷ vazão. Comece convertendo 500 MB para Mb.",
+     "en": "Time = latency + size ÷ throughput. Start by converting 500 MB to Mb."
+    },
+    {
+     "pt": "500 × 8 = 4000 Mb; 4000 ÷ 1000 = 4 s.",
+     "en": "500 × 8 = 4000 Mb; 4000 ÷ 1000 = 4 s."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,12 s + 4 s = **4,12 s**.",
+     "en": "Worked example: 0.12 s + 4 s = **4.12 s**."
+    }
+   ],
+   "regra": {
+    "pt": "Tempo de entrega ≈ latência + tamanho ÷ vazão, com o tamanho em bits (MB × 8).",
+    "en": "Delivery time ≈ latency + size ÷ throughput, with size in bits (MB × 8)."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Agora o contrário: a Gale manda **comandos de 1 KB** para o continente, um de cada vez, esperando a resposta. Qual enlace deixa o painel mais ágil?",
+     "en": "Now the opposite: Gale sends **1 KB commands** to the mainland, one at a time, waiting for the reply. Which link makes the panel snappier?"
+    }
+   ],
+   "dados": {
+    "colunas": [
+     {
+      "pt": "Enlace",
+      "en": "Link"
+     },
+     {
+      "pt": "Latência",
+      "en": "Latency"
+     },
+     {
+      "pt": "Vazão",
+      "en": "Throughput"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "rádio",
+       "en": "radio"
+      },
+      "5 ms",
+      "20 Mb/s"
+     ],
+     [
+      {
+       "pt": "cabo submarino",
+       "en": "submarine cable"
+      },
+      "120 ms",
+      "1000 Mb/s"
+     ]
+    ],
+    "legenda": {
+     "pt": "As duas opções do Porto",
+     "en": "The Harbour's two options"
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O rádio: o comando é pequeno, a latência domina",
+       "en": "The radio: the command is small, latency dominates"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 1 KB passa em menos de 1 ms em qualquer um; a diferença está nos 5 ms contra 120 ms de cada ida.",
+       "en": "Right: 1 KB passes in under 1 ms on either; the difference is 5 ms vs 120 ms each way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O cabo: é mais rápido",
+       "en": "The cable: it's faster"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "“Mais rápido” em vazão. Para algo minúsculo, o que conta é quanto demora para chegar.",
+       "en": "“Faster” in throughput. For something tiny, what counts is how long it takes to arrive."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tanto faz",
+       "en": "Doesn't matter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada comando espera 120 ms no cabo contra 5 ms no rádio: 24 vezes mais.",
+       "en": "Each command waits 120 ms on the cable vs 5 ms on the radio: 24 times more."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quanto tempo 1 KB leva para passar em cada enlace?",
+     "en": "How long does 1 KB take to pass on each link?"
+    },
+    {
+     "pt": "Se a passagem é quase zero, o que sobra no tempo?",
+     "en": "If passing takes almost zero, what's left of the time?"
+    },
+    {
+     "pt": "Exemplo resolvido: 1 KB ≈ 0,008 Mb → 0,4 ms no rádio, 0,008 ms no cabo. Somando a latência: 5,4 ms contra 120 ms. Rádio.",
+     "en": "Worked example: 1 KB ≈ 0.008 Mb → 0.4 ms on the radio, 0.008 ms on the cable. Adding latency: 5.4 ms vs 120 ms. Radio."
+    }
+   ],
+   "regra": {
+    "pt": "Coisas pequenas e interativas: escolha pela latência. Coisas grandes: pela vazão.",
+    "en": "Small, interactive things: choose by latency. Big things: by throughput."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Em casa, uma pessoa tem internet de **50 Mb/s** com latência de 30 ms e quer baixar um jogo de **2 GB** (2000 MB). Em quantos **minutos**, aproximadamente?",
+    "en": "At home, someone has **50 Mb/s** internet with 30 ms latency and wants to download a **2 GB** game (2000 MB). Roughly how many **minutes**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 5.33,
+   "tol": 0.1,
+   "casas": 1,
+   "unidade": "min",
+   "pergunta": {
+    "pt": "Tempo para baixar o jogo (minutos)",
+    "en": "Time to download the game (minutes)"
+   },
+   "erros": [
+    {
+     "valor": 0.67,
+     "fb": {
+      "pt": "Faltou converter MB em Mb (× 8).",
+      "en": "You didn't convert MB to Mb (× 8)."
+     }
+    },
+    {
+     "valor": 320,
+     "fb": {
+      "pt": "320 são segundos. Divida por 60.",
+      "en": "320 is seconds. Divide by 60."
+     }
+    },
+    {
+     "valor": 40,
+     "fb": {
+      "pt": "2000 ÷ 50 = 40 esquece que o arquivo está em bytes: × 8.",
+      "en": "2000 ÷ 50 = 40 forgets the file is in bytes: × 8."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "2000 MB × 8 = 16 000 Mb.",
+    "en": "2000 MB × 8 = 16,000 Mb."
+   },
+   {
+    "pt": "16 000 ÷ 50 = 320 s. A latência (0,03 s) quase não muda nada.",
+    "en": "16,000 ÷ 50 = 320 s. Latency (0.03 s) barely changes anything."
+   },
+   {
+    "pt": "Exemplo resolvido: 320 s ÷ 60 ≈ **5,3 minutos**.",
+    "en": "Worked example: 320 s ÷ 60 ≈ **5.3 minutes**."
+   }
+  ],
+  "regra": {
+   "pt": "Download grande: a conta é tamanho em bits ÷ vazão; a latência some.",
+   "en": "Big download: the sum is size in bits ÷ throughput; latency vanishes."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "beacon",
+   "pergunta": {
+    "pt": "Quantos segundos leva um arquivo de 100 MB a 100 Mb/s (ignorando a latência)?",
+    "en": "How many seconds does a 100 MB file take at 100 Mb/s (ignoring latency)?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 8,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "MB é byte, Mb/s é bit: × 8.",
+       "en": "MB is bytes, Mb/s is bits: × 8."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Latência = quanto demora para chegar (comprimento da estrada); vazão = quanto passa por segundo (largura). Tempo ≈ latência + tamanho ÷ vazão, com MB × 8 = Mb. Pequeno e interativo: latência manda. Grande: vazão manda.",
+  "en": "Latency = how long it takes to arrive (road length); throughput = how much passes per second (width). Time ≈ latency + size ÷ throughput, with MB × 8 = Mb. Small and interactive: latency rules. Big: throughput rules."
+ }
+}

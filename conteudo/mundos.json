@@ -80,6 +80,54 @@
     "o-caminho-mais-barato",
     "o-enlace-que-caiu"
    ]
+  },
+  {
+   "numero": "06",
+   "nome": "Transport",
+   "tema": {
+    "pt": "TCP e UDP",
+    "en": "TCP and UDP"
+   },
+   "resumo": {
+    "pt": "Portas e sockets, o aperto de mão do TCP e quando trocar garantia por tempo.",
+    "en": "Ports and sockets, the TCP handshake and when to trade certainty for time."
+   },
+   "missoes": [
+    "portas-do-porto",
+    "tcp-ou-udp"
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Web",
+   "tema": {
+    "pt": "HTTP e HTTPS",
+    "en": "HTTP and HTTPS"
+   },
+   "resumo": {
+    "pt": "Seguir uma requisição do Enter à resposta, ler códigos de status e saber o que o cadeado protege.",
+    "en": "Follow a request from Enter to response, read status codes and know what the padlock protects."
+   },
+   "missoes": [
+    "uma-requisicao-de-ida-e-volta",
+    "o-cadeado"
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Traffic",
+   "tema": {
+    "pt": "Latência, vazão e congestionamento",
+    "en": "Latency, throughput and congestion"
+   },
+   "resumo": {
+    "pt": "Separar latência de vazão, calcular tempo de entrega e dimensionar capacidade contra filas.",
+    "en": "Separate latency from throughput, calculate delivery time and size capacity against queues."
+   },
+   "missoes": [
+    "latencia-nao-e-vazao",
+    "o-porto-congestionado"
+   ]
   }
  ],
  "atos": [
@@ -147,30 +195,6 @@
   }
  ],
  "futuros": [
-  {
-   "numero": "06",
-   "nome": "Transport",
-   "tema": {
-    "pt": "TCP e UDP",
-    "en": "TCP and UDP"
-   }
-  },
-  {
-   "numero": "07",
-   "nome": "Web",
-   "tema": {
-    "pt": "HTTP e HTTPS",
-    "en": "HTTP and HTTPS"
-   }
-  },
-  {
-   "numero": "08",
-   "nome": "Traffic",
-   "tema": {
-    "pt": "Latência, vazão e congestionamento",
-    "en": "Latency, throughput and congestion"
-   }
-  },
   {
    "numero": "09",
    "nome": "Balance",

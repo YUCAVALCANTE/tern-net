@@ -1,0 +1,528 @@
+{
+ "id": "o-cadeado",
+ "mundo": "07",
+ "quem": "gale",
+ "titulo": {
+  "pt": "O cadeado",
+  "en": "The padlock"
+ },
+ "seo": {
+  "slug": "https-tls-certificado",
+  "titulo": {
+   "pt": "HTTPS, TLS e certificado: o que o cadeado protege (aula grátis)",
+   "en": "HTTPS, TLS and certificates: what the padlock protects (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o que o HTTPS esconde e o que continua visível, para que serve o certificado e por que o cadeado não prova que um site é confiável.",
+   "en": "Understand what HTTPS hides and what stays visible, what the certificate is for and why the padlock doesn't prove a site is trustworthy."
+  }
+ },
+ "abertura": {
+  "pt": "No Porto tem um Wi-Fi aberto, e qualquer barco ancorado consegue ouvir o rádio. A Gale quer saber exatamente o que um curioso enxerga quando alguém abre o mural com cadeado, e o que fica escondido.",
+  "en": "The Harbour has an open Wi-Fi, and any anchored boat can listen to the radio. Gale wants to know exactly what a snoop sees when someone opens the board with a padlock, and what stays hidden."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**HTTPS** é HTTP dentro de um túnel **TLS**: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai **cifrado**. Quem está no meio vê que existe conversa, entre quais IPs e com qual nome de site, mas não o que é dito.",
+    "en": "**HTTPS** is HTTP inside a **TLS** tunnel: the content (pages, passwords, forms, the /mural path) travels **encrypted**. Someone in the middle sees that a conversation exists, between which IPs and with which site name, but not what is said."
+   },
+   {
+    "pt": "O **certificado** prova que o servidor é mesmo dono daquele nome, assinado por uma autoridade em quem o navegador confia. Ele evita que outro se passe pelo site. Mas o cadeado não diz que o site é honesto: um golpista também pode ter cadeado.",
+    "en": "The **certificate** proves the server really owns that name, signed by an authority the browser trusts. It stops someone else pretending to be the site. But the padlock doesn't say the site is honest: a scammer can have a padlock too."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "TLS",
+     "en": "TLS"
+    },
+    "def": {
+     "pt": "Protocolo que cifra a conversa e confere a identidade do servidor.",
+     "en": "Protocol that encrypts the conversation and checks the server's identity."
+    },
+    "dia": {
+     "pt": "O “S” do HTTPS.",
+     "en": "The “S” in HTTPS."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Certificado",
+     "en": "Certificate"
+    },
+    "def": {
+     "pt": "Documento digital que liga um nome (mural.farol.exemplo) a uma chave, assinado por uma autoridade certificadora.",
+     "en": "Digital document linking a name (mural.farol.exemplo) to a key, signed by a certificate authority."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Cifrar",
+     "en": "Encrypt"
+    },
+    "def": {
+     "pt": "Embaralhar a mensagem de um jeito que só quem tem a chave consegue ler.",
+     "en": "Scramble the message so only whoever has the key can read it."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Alguém no Wi-Fi do Porto abre **https://mural.farol.exemplo/mural** e digita a senha.",
+    "en": "Someone on the Harbour Wi-Fi opens **https://mural.farol.exemplo/mural** and types the password."
+   },
+   "passos": [
+    {
+     "pt": "O curioso vê: o IP de quem pediu, o IP do Farol, o nome mural.farol.exemplo e o volume de dados.",
+     "en": "The snoop sees: the requester's IP, the Lighthouse IP, the name mural.farol.exemplo and the amount of data."
+    },
+    {
+     "pt": "Não vê: o caminho /mural, a senha nem o conteúdo da página.",
+     "en": "Doesn't see: the /mural path, the password or the page content."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Informação",
+      "en": "Information"
+     },
+     {
+      "pt": "Visível no Wi-Fi?",
+      "en": "Visible on the Wi-Fi?"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "IPs dos dois lados",
+       "en": "IPs on both sides"
+      },
+      {
+       "pt": "sim",
+       "en": "yes"
+      }
+     ],
+     [
+      {
+       "pt": "nome do site",
+       "en": "site name"
+      },
+      {
+       "pt": "sim",
+       "en": "yes"
+      }
+     ],
+     [
+      {
+       "pt": "caminho /mural",
+       "en": "path /mural"
+      },
+      {
+       "pt": "não",
+       "en": "no"
+      }
+     ],
+     [
+      {
+       "pt": "senha e conteúdo",
+       "en": "password and content"
+      },
+      {
+       "pt": "não",
+       "en": "no"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "O que o HTTPS esconde",
+     "en": "What HTTPS hides"
+    }
+   },
+   "conclusao": {
+    "pt": "HTTPS protege o conteúdo, não a existência da conversa.",
+    "en": "HTTPS protects the content, not the existence of the conversation."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um site tem cadeado. Isso garante que ele é confiável?",
+    "en": "A site has a padlock. Does that guarantee it's trustworthy?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, cadeado é selo de confiança",
+      "en": "Yes, a padlock is a seal of trust"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Golpistas também conseguem certificado para os próprios domínios.",
+      "en": "Scammers can get certificates for their own domains too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: garante que a conversa é cifrada e com o dono daquele nome",
+      "en": "No: it guarantees the conversation is encrypted and with that name's owner"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: confira também se o nome é o certo.",
+      "en": "Right: also check the name is the right one."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "No Wi-Fi aberto do Porto, alguém abre o mural **com HTTPS** e faz login. Para cada informação: o curioso **vê** ou o HTTPS **esconde**?",
+     "en": "On the Harbour's open Wi-Fi, someone opens the board **with HTTPS** and logs in. For each piece of information: does the snoop **see** it or does HTTPS **hide** it?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com HTTPS, o nome do site (mural.farol.exemplo) fica…",
+     "en": "With HTTPS, the site name (mural.farol.exemplo) is…"
+    },
+    "opcoes": [
+     {
+      "pt": "escondido",
+      "en": "hidden"
+     },
+     {
+      "pt": "visível",
+      "en": "visible"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O nome aparece na consulta DNS e no começo do TLS. O que o HTTPS esconde é o que vem depois.",
+     "en": "The name shows up in the DNS query and at the start of TLS. What HTTPS hides is what comes after."
+    }
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "O que o curioso enxerga",
+     "en": "What the snoop sees"
+    },
+    "categorias": [
+     {
+      "id": "ve",
+      "texto": {
+       "pt": "Quem está no Wi-Fi consegue ver",
+       "en": "Someone on the Wi-Fi can see it"
+      }
+     },
+     {
+      "id": "esconde",
+      "texto": {
+       "pt": "O HTTPS esconde",
+       "en": "HTTPS hides it"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "a **senha** digitada",
+       "en": "the typed **password**"
+      },
+      "certa": "esconde",
+      "fb": {
+       "pt": "Vai dentro do túnel cifrado.",
+       "en": "It travels inside the encrypted tunnel."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o **IP do Farol**",
+       "en": "the **Lighthouse IP**"
+      },
+      "certa": "ve",
+      "fb": {
+       "pt": "O IP precisa estar visível para o pacote ser roteado.",
+       "en": "The IP must be visible for the packet to be routed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o **nome** mural.farol.exemplo",
+       "en": "the **name** mural.farol.exemplo"
+      },
+      "certa": "ve",
+      "fb": {
+       "pt": "Aparece no DNS e no início do TLS.",
+       "en": "It shows up in DNS and at the start of TLS."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o **caminho** /mural/avisos-de-hoje",
+       "en": "the **path** /mural/avisos-de-hoje"
+      },
+      "certa": "esconde",
+      "fb": {
+       "pt": "O caminho faz parte do pedido HTTP, que vai cifrado.",
+       "en": "The path is part of the HTTP request, which is encrypted."
+      }
+     },
+     {
+      "texto": {
+       "pt": "o **texto** dos avisos",
+       "en": "the notices' **text**"
+      },
+      "certa": "esconde",
+      "fb": {
+       "pt": "Conteúdo da página: cifrado.",
+       "en": "Page content: encrypted."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O que os roteadores precisam ler para entregar o pacote fica visível.",
+     "en": "Whatever routers need to read to deliver the packet stays visible."
+    },
+    {
+     "pt": "Tudo que é do HTTP (caminho, senha, página) vai no túnel.",
+     "en": "Everything belonging to HTTP (path, password, page) goes in the tunnel."
+    },
+    {
+     "pt": "Exemplo resolvido: IP e nome → visíveis; senha, caminho e texto → escondidos.",
+     "en": "Worked example: IP and name → visible; password, path and text → hidden."
+    }
+   ],
+   "regra": {
+    "pt": "HTTPS esconde o conteúdo e o caminho; IPs e nome do site continuam visíveis.",
+    "en": "HTTPS hides the content and path; IPs and the site name stay visible."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "O navegador da Vila mostrou um aviso: “o certificado é de **mapas.farol.exemplo**, mas você pediu **mural.farol.exemplo**”. O que fazer?",
+     "en": "The Village browser showed a warning: “the certificate is for **mapas.farol.exemplo**, but you asked for **mural.farol.exemplo**”. What should you do?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não continuar: o servidor não provou ser quem diz",
+       "en": "Don't continue: the server didn't prove it is who it says"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: pode ser configuração errada ou alguém no meio. De qualquer jeito, não mande senha.",
+       "en": "Right: it could be a misconfiguration or someone in the middle. Either way, don't send a password."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Continuar, porque ainda é cifrado",
+       "en": "Continue, because it's still encrypted"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cifrado com quem? Sem identidade conferida, você pode estar falando com um impostor.",
+       "en": "Encrypted with whom? Without a checked identity, you may be talking to an impostor."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar para http:// para sumir o aviso",
+       "en": "Switch to http:// to make the warning go away"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí some o aviso e some a proteção junto.",
+       "en": "Then the warning goes away and so does the protection."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para que serve o certificado?",
+     "en": "What is the certificate for?"
+    },
+    {
+     "pt": "O nome no certificado bate com o nome pedido?",
+     "en": "Does the name on the certificate match the one requested?"
+    },
+    {
+     "pt": "Exemplo resolvido: nome diferente → identidade não provada → não continue.",
+     "en": "Worked example: different name → identity not proven → don't continue."
+    }
+   ],
+   "regra": {
+    "pt": "Certificado com nome errado, vencido ou desconhecido: pare. Cifrar com um impostor não protege nada.",
+    "en": "A certificate with the wrong name, expired or unknown: stop. Encrypting with an impostor protects nothing."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "gale",
+  "pergunta": [
+   {
+    "pt": "Num café, alguém usa o Wi-Fi público para ver o e-mail com HTTPS. O que o dono do Wi-Fi consegue ver?",
+    "en": "At a café, someone uses the public Wi-Fi to check email over HTTPS. What can the Wi-Fi owner see?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "O Wi-Fi do café",
+    "en": "The café Wi-Fi"
+   },
+   "categorias": [
+    {
+     "id": "ve",
+     "texto": {
+      "pt": "Quem está no Wi-Fi consegue ver",
+      "en": "Someone on the Wi-Fi can see it"
+     }
+    },
+    {
+     "id": "esconde",
+     "texto": {
+      "pt": "O HTTPS esconde",
+      "en": "HTTPS hides it"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "que a pessoa acessou o site de e-mail",
+      "en": "that the person accessed the email site"
+     },
+     "certa": "ve",
+     "fb": {
+      "pt": "O nome do site fica visível.",
+      "en": "The site name stays visible."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o assunto das mensagens",
+      "en": "the subject of the messages"
+     },
+     "certa": "esconde",
+     "fb": {
+      "pt": "Conteúdo: cifrado.",
+      "en": "Content: encrypted."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a hora e quanto foi baixado",
+      "en": "the time and how much was downloaded"
+     },
+     "certa": "ve",
+     "fb": {
+      "pt": "Volume e horário não são escondidos.",
+      "en": "Volume and timing aren't hidden."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a senha do e-mail",
+      "en": "the email password"
+     },
+     "certa": "esconde",
+     "fb": {
+      "pt": "Vai no túnel.",
+      "en": "It goes in the tunnel."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "O que é necessário para entregar os pacotes?",
+    "en": "What is needed to deliver the packets?"
+   },
+   {
+    "pt": "Metadados (quem, quando, quanto) ficam visíveis.",
+    "en": "Metadata (who, when, how much) stays visible."
+   },
+   {
+    "pt": "Exemplo resolvido: site, hora e volume → visíveis; assunto e senha → escondidos.",
+    "en": "Worked example: site, time and volume → visible; subject and password → hidden."
+   }
+  ],
+  "regra": {
+   "pt": "HTTPS esconde o conteúdo, não os metadados: quem, com quem, quando e quanto.",
+   "en": "HTTPS hides the content, not the metadata: who, with whom, when and how much."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "gale",
+   "pergunta": {
+    "pt": "O que o certificado prova?",
+    "en": "What does the certificate prove?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que o servidor é dono do nome",
+       "en": "That the server owns the name"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que o site é honesto",
+       "en": "That the site is honest"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Golpistas também têm certificado.",
+       "en": "Scammers have certificates too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que a internet está rápida",
+       "en": "That the internet is fast"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada a ver com velocidade.",
+       "en": "Nothing to do with speed."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, nome do site, hora e volume continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.",
+  "en": "HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, site name, time and volume stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop."
+ }
+}
