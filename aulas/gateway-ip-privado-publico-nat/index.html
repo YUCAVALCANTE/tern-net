@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Gateway, IP privado e IP público: aula grátis de redes com exercícios · Tern.net</title>
+<meta name="description" content="Saiba quando um pacote vai direto e quando passa pelo gateway, a diferença entre IP privado e público, o que é NAT e o endereço 127.0.0.1.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/gateway-ip-privado-publico-nat/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gateway, IP privado e IP público: aula grátis de redes com exercícios">
+<meta property="og:description" content="Saiba quando um pacote vai direto e quando passa pelo gateway, a diferença entre IP privado e público, o que é NAT e o endereço 127.0.0.1.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/gateway-ip-privado-publico-nat/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Gateway, IP privado e IP público: aula grátis de redes com exercícios",
+  "description": "Saiba quando um pacote vai direto e quando passa pelo gateway, a diferença entre IP privado e público, o que é NAT e o endereço 127.0.0.1.",
+  "url": "https://yucavalcante.com/tern-net/aulas/gateway-ip-privado-publico-nat/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Gateway padrão",
+   "IP privado e público",
+   "NAT",
+   "Loopback (127.0.0.1)"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Gateway, IP privado e IP público",
+    "item": "https://yucavalcante.com/tern-net/aulas/gateway-ip-privado-publico-nat/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/duas-redes-uma-mascara">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Address</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Endereços IP e sub-redes</p>
+    <h1>Gateway, IP privado e IP público: aula grátis de redes com exercícios</h1>
+    <p class="lead">Saiba quando um pacote vai direto e quando passa pelo gateway, a diferença entre IP privado e público, o que é NAT e o endereço 127.0.0.1.</p>
+    <p><a class="cta" href="../../#/licao/duas-redes-uma-mascara">Praticar esta aula jogando: “Duas redes, um portão”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Antes de mandar, o aparelho compara os bits de rede do destino com os seus. <strong>Mesma rede</strong>: entrega direto. <strong>Outra rede</strong>: manda para o <strong>gateway padrão</strong>, o roteador da sua rede, que sabe o caminho adiante.</p>
+      <p>Algumas faixas são <strong>privadas</strong> (10.x, 172.16–31.x, 192.168.x): servem dentro de casa e da empresa e se repetem em milhões de lugares. Para sair para a internet, o roteador troca o endereço privado pelo seu <strong>público</strong>: isso é o <strong>NAT</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Gateway padrão</dt><dd><p>O roteador para onde o aparelho manda tudo o que não é da sua rede.</p><p class="ex"><span>No dia a dia:</span> O roteador de casa, quase sempre 192.168.0.1.</p><p class="ex"><span>No arquipélago:</span> O porto da ilha, de onde saem os barcos.</p></dd></div>
+        <div class="termo"><dt>IP privado e público</dt><dd><p>Privado: só vale dentro de uma rede local e se repete por aí. Público: único na internet.</p><p class="ex"><span>No dia a dia:</span> Seu celular tem 192.168.x em casa; o roteador tem um IP público.</p></dd></div>
+        <div class="termo"><dt>NAT</dt><dd><p>O roteador reescreve o endereço de origem privado para o seu endereço público na saída, e desfaz a troca na volta.</p><p class="ex"><span>No dia a dia:</span> A casa inteira navega com um só IP público.</p></dd></div>
+        <div class="termo"><dt>Loopback (127.0.0.1)</dt><dd><p>Endereço que aponta para o próprio aparelho; nunca sai pela rede.</p><p class="ex"><span>No dia a dia:</span> “localhost” quando você testa um site no seu computador.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Vila (10.0.3.27/24) manda duas cartas: uma para 10.0.3.90 e outra para 10.0.5.4.</p>
+      <ol>
+        <li>10.0.3.90: mesmos três primeiros números → entrega direta, na própria ilha.</li>
+        <li>10.0.5.4: rede diferente → vai para o gateway 10.0.3.1, que leva adiante.</li>
+      </ol>
+      <p class="conclusao">O aparelho não precisa conhecer o mundo: só a própria rede e o gateway.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Mesma rede: entrega direta. Outra rede: gateway padrão. Faixas privadas (10.x, 172.16–31.x, 192.168.x) se repetem e não andam na internet; o NAT troca o IP privado pelo público do roteador. 127.0.0.1 é o próprio aparelho.</p>
+      <ul>
+        <li>Destino na mesma rede: entrega direta. Fora dela: entrega ao gateway padrão.</li>
+        <li>Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. O resto é público.</li>
+        <li>NAT: na saída, o roteador troca o IP privado pelo público e guarda a troca para entregar a resposta certa.</li>
+        <li>“Parecido” não é “mesma rede”: compare os bits de rede inteiros.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/duas-redes-uma-mascara">Jogar “Duas redes, um portão”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Gateway, private and public IP: free networking lesson with exercises</summary>
+      <div>
+        <p>Learn when a packet goes directly and when it goes through the gateway, the difference between private and public IP, what NAT is and the 127.0.0.1 address.</p>
+        <p>Before sending, the device compares the destination&#x27;s network bits with its own. <strong>Same network</strong>: delivers directly. <strong>Another network</strong>: sends to the <strong>default gateway</strong>, its network&#x27;s router, which knows the way onwards.</p>
+        <p>Some ranges are <strong>private</strong> (10.x, 172.16–31.x, 192.168.x): they work inside homes and companies and repeat in millions of places. To go out to the internet, the router swaps the private address for its <strong>public</strong> one: that&#x27;s <strong>NAT</strong>.</p>
+        <p class="regra">Same network: direct delivery. Another network: default gateway. Private ranges (10.x, 172.16–31.x, 192.168.x) repeat and don&#x27;t travel the internet; NAT swaps the private IP for the router&#x27;s public one. 127.0.0.1 is the device itself.</p>
+        <p><a href="../../#/licao/duas-redes-uma-mascara">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li aria-current="page"><span>Mundo 03 · Gateway, IP privado e IP público</span></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

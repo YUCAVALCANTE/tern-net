@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Roteamento e menor caminho: aula grátis com custos de enlace e tabela de rotas · Tern.net</title>
+<meta name="description" content="Entenda como roteadores escolhem o caminho de menor custo (não o de menos saltos), o que é uma tabela de roteamento e o próximo salto.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/roteamento-menor-caminho-custo/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Roteamento e menor caminho: aula grátis com custos de enlace e tabela de rotas">
+<meta property="og:description" content="Entenda como roteadores escolhem o caminho de menor custo (não o de menos saltos), o que é uma tabela de roteamento e o próximo salto.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/roteamento-menor-caminho-custo/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Roteamento e menor caminho: aula grátis com custos de enlace e tabela de rotas",
+  "description": "Entenda como roteadores escolhem o caminho de menor custo (não o de menos saltos), o que é uma tabela de roteamento e o próximo salto.",
+  "url": "https://yucavalcante.com/tern-net/aulas/roteamento-menor-caminho-custo/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Roteador",
+   "Custo (métrica)",
+   "Tabela de roteamento",
+   "Próximo salto"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Roteamento e menor caminho",
+    "item": "https://yucavalcante.com/tern-net/aulas/roteamento-menor-caminho-custo/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-caminho-mais-barato">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Routes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Roteamento</p>
+    <h1>Roteamento e menor caminho: aula grátis com custos de enlace e tabela de rotas</h1>
+    <p class="lead">Entenda como roteadores escolhem o caminho de menor custo (não o de menos saltos), o que é uma tabela de roteamento e o próximo salto.</p>
+    <p><a class="cta" href="../../#/licao/o-caminho-mais-barato">Praticar esta aula jogando: “O caminho mais barato”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Roteamento</strong> é escolher por onde o pacote vai. Cada enlace tem um <strong>custo</strong> (quanto mais lento ou caro, maior). O melhor caminho é o de <strong>menor custo somado</strong>, que nem sempre é o de menos saltos.</p>
+      <p>Nenhum roteador guarda o caminho inteiro. Ele guarda uma <strong>tabela de roteamento</strong>: para cada rede de destino, o <strong>próximo salto</strong>. O pacote anda de salto em salto, cada roteador decidindo só o próximo passo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Roteador</dt><dd><p>Nó que liga redes diferentes e decide para onde mandar cada pacote.</p><p class="ex"><span>No dia a dia:</span> O roteador de casa liga a sua rede à do provedor.</p><p class="ex"><span>No arquipélago:</span> O Recife e a Baía.</p></dd></div>
+        <div class="termo"><dt>Custo (métrica)</dt><dd><p>Número que diz quão ruim é usar um enlace. O caminho bom minimiza a soma.</p></dd></div>
+        <div class="termo"><dt>Tabela de roteamento</dt><dd><p>Lista em cada roteador: destino → próximo salto (e custo).</p></dd></div>
+        <div class="termo"><dt>Próximo salto</dt><dd><p>O vizinho para quem o roteador entrega o pacote rumo ao destino.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Vila → Farol: pelo Recife (custo 2 + 9 = 11) ou pelo Porto e pela Baía (3 + 2 + 3 = 8)?</p>
+      <ol>
+        <li>Pelo Recife são 2 saltos, mas o enlace Recife–Farol é rádio velho: custo 9.</li>
+        <li>Pelo Porto e pela Baía são 3 saltos, todos de fibra: soma 8. Ganha.</li>
+      </ol>
+      <p class="conclusao">Menos saltos não quer dizer mais rápido: o que conta é o custo somado.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Roteamento escolhe o caminho de menor custo somado, que pode ter mais saltos. Cada roteador guarda só o próximo salto para cada destino (tabela de roteamento) e o pacote anda de salto em salto.</p>
+      <ul>
+        <li>O melhor caminho é o de menor custo somado, não o de menos saltos.</li>
+        <li>A tabela de roteamento guarda só o próximo salto do melhor caminho; cada roteador decide um passo.</li>
+        <li>Menor caminho vale para qualquer custo: distância, latência, dinheiro. Some e compare.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-caminho-mais-barato">Jogar “O caminho mais barato”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Routing and shortest path: free lesson with link costs and routing tables</summary>
+      <div>
+        <p>Understand how routers choose the lowest-cost path (not the fewest hops), what a routing table is and the next hop.</p>
+        <p><strong>Routing</strong> is choosing where the packet goes. Each link has a <strong>cost</strong> (the slower or pricier, the higher). The best path has the <strong>lowest total cost</strong>, which isn&#x27;t always the one with fewest hops.</p>
+        <p>No router stores the whole path. It keeps a <strong>routing table</strong>: for each destination network, the <strong>next hop</strong>. The packet moves hop by hop, each router deciding only the next step.</p>
+        <p class="regra">Routing picks the lowest total-cost path, which may have more hops. Each router stores only the next hop for each destination (routing table) and the packet moves hop by hop.</p>
+        <p><a href="../../#/licao/o-caminho-mais-barato">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li aria-current="page"><span>Mundo 05 · Roteamento e menor caminho</span></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

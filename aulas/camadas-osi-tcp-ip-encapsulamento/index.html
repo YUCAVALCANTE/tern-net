@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Camadas de rede, OSI, TCP/IP e encapsulamento: aula grátis com exercícios · Tern.net</title>
+<meta name="description" content="Entenda o encapsulamento como envelopes dentro de envelopes, o que cada camada do TCP/IP põe na mensagem e por que o modelo OSI não é idêntico ao TCP/IP.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/camadas-osi-tcp-ip-encapsulamento/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Camadas de rede, OSI, TCP/IP e encapsulamento: aula grátis com exercícios">
+<meta property="og:description" content="Entenda o encapsulamento como envelopes dentro de envelopes, o que cada camada do TCP/IP põe na mensagem e por que o modelo OSI não é idêntico ao TCP/IP.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/camadas-osi-tcp-ip-encapsulamento/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Camadas de rede, OSI, TCP/IP e encapsulamento: aula grátis com exercícios",
+  "description": "Entenda o encapsulamento como envelopes dentro de envelopes, o que cada camada do TCP/IP põe na mensagem e por que o modelo OSI não é idêntico ao TCP/IP.",
+  "url": "https://yucavalcante.com/tern-net/aulas/camadas-osi-tcp-ip-encapsulamento/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Camada",
+   "Encapsulamento",
+   "Modelo TCP/IP",
+   "Modelo OSI"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Camadas de rede, OSI, TCP/IP e encapsulamento",
+    "item": "https://yucavalcante.com/tern-net/aulas/camadas-osi-tcp-ip-encapsulamento/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-carta-em-camadas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">Layers</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Modelos OSI e TCP/IP</p>
+    <h1>Camadas de rede, OSI, TCP/IP e encapsulamento: aula grátis com exercícios</h1>
+    <p class="lead">Entenda o encapsulamento como envelopes dentro de envelopes, o que cada camada do TCP/IP põe na mensagem e por que o modelo OSI não é idêntico ao TCP/IP.</p>
+    <p><a class="cta" href="../../#/licao/a-carta-em-camadas">Praticar esta aula jogando: “A carta em camadas”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Mandar uma mensagem pela rede é dividido em <strong>camadas</strong>: cada uma resolve um problema e confia nas de baixo. A aplicação diz <strong>o quê</strong>; o transporte diz <strong>para qual programa</strong>; a internet diz <strong>para qual endereço</strong>; o acesso à rede leva <strong>até o próximo nó</strong>.</p>
+      <p>Na saída, cada camada põe o seu <strong>cabeçalho</strong> em volta do que recebeu de cima: é o <strong>encapsulamento</strong>, como envelope dentro de envelope. Na chegada, a ordem se inverte e cada camada abre o seu.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Camada</dt><dd><p>Uma parte do trabalho de comunicar, com uma responsabilidade só, que usa a camada de baixo e serve a de cima.</p><p class="ex"><span>No dia a dia:</span> Nos correios: quem escreve a carta, quem põe o endereço, quem dirige o caminhão.</p><p class="ex"><span>No arquipélago:</span> A Vila escreve o pedido; o Beacon põe o endereço; a Gale cuida do enlace.</p></dd></div>
+        <div class="termo"><dt>Encapsulamento</dt><dd><p>Cada camada embrulha os dados da camada de cima com o seu <strong>cabeçalho</strong> (informações de controle).</p><p class="ex"><span>No dia a dia:</span> Pôr a carta num envelope e o envelope numa caixa.</p><p class="ex"><span>No arquipélago:</span> O pedido “GET /mural” vai dentro de quatro envelopes.</p></dd></div>
+        <div class="termo"><dt>Modelo TCP/IP</dt><dd><p>O modelo usado na internet, com 4 camadas: aplicação, transporte, internet e acesso à rede.</p><p class="ex"><span>No dia a dia:</span> É o que o seu celular usa de verdade.</p><p class="ex"><span>No arquipélago:</span> As quatro camadas do pacote da Tern.</p></dd></div>
+        <div class="termo"><dt>Modelo OSI</dt><dd><p>Um modelo de referência com 7 camadas, usado para ensinar e para conversar sobre redes. Não é idêntico ao TCP/IP: algumas camadas dele se juntam numa só no TCP/IP.</p><p class="ex"><span>No dia a dia:</span> “Problema de camada 1” quer dizer cabo, sinal, energia.</p><p class="ex"><span>No arquipélago:</span> O Beacon usa o OSI no mapa para apontar onde está o defeito.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Vila pede o mural ao Farol. Veja os envelopes sendo postos, de dentro para fora.</p>
+      <ol>
+        <li>Aplicação: o navegador escreve <strong>GET /mural</strong>.</li>
+        <li>Transporte: o TCP põe <strong>porta 80</strong> de destino (o programa do mural no Farol).</li>
+        <li>Internet: o IP põe <strong>10.0.2.7</strong>, o endereço do Farol.</li>
+        <li>Acesso à rede: o Wi-Fi põe o endereço do <strong>próximo salto</strong> e manda pelo ar.</li>
+      </ol>
+      <p class="conclusao">No primeiro roteador do caminho, o envelope de fora (o quadro) é aberto e trocado por um novo. O pacote IP de dentro segue igual até o Farol.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Cada camada põe o seu cabeçalho em volta do que veio de cima (encapsulamento): dados → segmento (portas) → pacote (IP) → quadro (próximo salto). Roteador abre até o IP. Na chegada, a ordem se inverte. OSI tem 7 camadas, TCP/IP tem 4: não são idênticos.</p>
+      <ul>
+        <li>Na saída, cada camada embrulha a de cima: dados → segmento → pacote → quadro.</li>
+        <li>Roteador abre até o pacote IP: o endereço de destino decide a rota; o conteúdo segue fechado.</li>
+        <li>OSI (7) e TCP/IP (4) não são idênticos: aplicação, apresentação e sessão viram aplicação; enlace e física viram acesso à rede.</li>
+        <li>Na chegada, desencapsula de baixo para cima: quadro → pacote → segmento → dados.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-carta-em-camadas">Jogar “A carta em camadas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Network layers, OSI, TCP/IP and encapsulation: free lesson with exercises</summary>
+      <div>
+        <p>Understand encapsulation as envelopes inside envelopes, what each TCP/IP layer adds to the message and why the OSI model isn&#x27;t identical to TCP/IP.</p>
+        <p>Sending a message over a network is split into <strong>layers</strong>: each one solves one problem and trusts the ones below. The application says <strong>what</strong>; transport says <strong>to which program</strong>; the internet layer says <strong>to which address</strong>; network access carries it <strong>to the next node</strong>.</p>
+        <p>On the way out, each layer puts its <strong>header</strong> around what it got from above: that&#x27;s <strong>encapsulation</strong>, like an envelope inside an envelope. On arrival, the order reverses and each layer opens its own.</p>
+        <p class="regra">Each layer puts its header around what came from above (encapsulation): data → segment (ports) → packet (IP) → frame (next hop). A router opens up to IP. On arrival, the order reverses. OSI has 7 layers, TCP/IP has 4: they aren&#x27;t identical.</p>
+        <p><a href="../../#/licao/a-carta-em-camadas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li aria-current="page"><span>Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</span></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>HTTPS, TLS e certificado: o que o cadeado protege (aula grátis) · Tern.net</title>
+<meta name="description" content="Entenda o que o HTTPS esconde e o que continua visível, para que serve o certificado e por que o cadeado não prova que um site é confiável.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/https-tls-certificado/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTTPS, TLS e certificado: o que o cadeado protege (aula grátis)">
+<meta property="og:description" content="Entenda o que o HTTPS esconde e o que continua visível, para que serve o certificado e por que o cadeado não prova que um site é confiável.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/https-tls-certificado/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "HTTPS, TLS e certificado: o que o cadeado protege (aula grátis)",
+  "description": "Entenda o que o HTTPS esconde e o que continua visível, para que serve o certificado e por que o cadeado não prova que um site é confiável.",
+  "url": "https://yucavalcante.com/tern-net/aulas/https-tls-certificado/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "TLS",
+   "Certificado",
+   "Cifrar"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "HTTPS, TLS e certificado",
+    "item": "https://yucavalcante.com/tern-net/aulas/https-tls-certificado/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-cadeado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Web</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · HTTP e HTTPS</p>
+    <h1>HTTPS, TLS e certificado: o que o cadeado protege (aula grátis)</h1>
+    <p class="lead">Entenda o que o HTTPS esconde e o que continua visível, para que serve o certificado e por que o cadeado não prova que um site é confiável.</p>
+    <p><a class="cta" href="../../#/licao/o-cadeado">Praticar esta aula jogando: “O cadeado”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>HTTPS</strong> é HTTP dentro de um túnel <strong>TLS</strong>: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai <strong>cifrado</strong>. Quem está no meio vê que existe conversa, entre quais IPs e com qual nome de site, mas não o que é dito.</p>
+      <p>O <strong>certificado</strong> prova que o servidor é mesmo dono daquele nome, assinado por uma autoridade em quem o navegador confia. Ele evita que outro se passe pelo site. Mas o cadeado não diz que o site é honesto: um golpista também pode ter cadeado.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>TLS</dt><dd><p>Protocolo que cifra a conversa e confere a identidade do servidor.</p><p class="ex"><span>No dia a dia:</span> O “S” do HTTPS.</p></dd></div>
+        <div class="termo"><dt>Certificado</dt><dd><p>Documento digital que liga um nome (mural.farol.exemplo) a uma chave, assinado por uma autoridade certificadora.</p></dd></div>
+        <div class="termo"><dt>Cifrar</dt><dd><p>Embaralhar a mensagem de um jeito que só quem tem a chave consegue ler.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Alguém no Wi-Fi do Porto abre <strong>https://mural.farol.exemplo/mural</strong> e digita a senha.</p>
+      <ol>
+        <li>O curioso vê: o IP de quem pediu, o IP do Farol, o nome mural.farol.exemplo e o volume de dados.</li>
+        <li>Não vê: o caminho /mural, a senha nem o conteúdo da página.</li>
+      </ol>
+      <p class="conclusao">HTTPS protege o conteúdo, não a existência da conversa.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, nome do site, hora e volume continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.</p>
+      <ul>
+        <li>HTTPS esconde o conteúdo e o caminho; IPs e nome do site continuam visíveis.</li>
+        <li>Certificado com nome errado, vencido ou desconhecido: pare. Cifrar com um impostor não protege nada.</li>
+        <li>HTTPS esconde o conteúdo, não os metadados: quem, com quem, quando e quanto.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-cadeado">Jogar “O cadeado”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: HTTPS, TLS and certificates: what the padlock protects (free lesson)</summary>
+      <div>
+        <p>Understand what HTTPS hides and what stays visible, what the certificate is for and why the padlock doesn&#x27;t prove a site is trustworthy.</p>
+        <p><strong>HTTPS</strong> is HTTP inside a <strong>TLS</strong> tunnel: the content (pages, passwords, forms, the /mural path) travels <strong>encrypted</strong>. Someone in the middle sees that a conversation exists, between which IPs and with which site name, but not what is said.</p>
+        <p>The <strong>certificate</strong> proves the server really owns that name, signed by an authority the browser trusts. It stops someone else pretending to be the site. But the padlock doesn&#x27;t say the site is honest: a scammer can have a padlock too.</p>
+        <p class="regra">HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, site name, time and volume stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop.</p>
+        <p><a href="../../#/licao/o-cadeado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li aria-current="page"><span>Mundo 07 · HTTPS, TLS e certificado</span></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como funciona uma requisição HTTP: DNS, TCP, TLS, GET e códigos de status · Tern.net</title>
+<meta name="description" content="Siga tudo o que acontece entre digitar um endereço e ver a página: DNS, TCP, TLS, o pedido HTTP, os códigos 200, 301, 404 e 500 e o custo em idas e voltas.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/como-funciona-http-requisicao/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como funciona uma requisição HTTP: DNS, TCP, TLS, GET e códigos de status">
+<meta property="og:description" content="Siga tudo o que acontece entre digitar um endereço e ver a página: DNS, TCP, TLS, o pedido HTTP, os códigos 200, 301, 404 e 500 e o custo em idas e voltas.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/como-funciona-http-requisicao/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como funciona uma requisição HTTP: DNS, TCP, TLS, GET e códigos de status",
+  "description": "Siga tudo o que acontece entre digitar um endereço e ver a página: DNS, TCP, TLS, o pedido HTTP, os códigos 200, 301, 404 e 500 e o custo em idas e voltas.",
+  "url": "https://yucavalcante.com/tern-net/aulas/como-funciona-http-requisicao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Requisição e resposta",
+   "Código de status",
+   "RTT"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como funciona uma requisição HTTP",
+    "item": "https://yucavalcante.com/tern-net/aulas/como-funciona-http-requisicao/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/uma-requisicao-de-ida-e-volta">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Web</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · HTTP e HTTPS</p>
+    <h1>Como funciona uma requisição HTTP: DNS, TCP, TLS, GET e códigos de status</h1>
+    <p class="lead">Siga tudo o que acontece entre digitar um endereço e ver a página: DNS, TCP, TLS, o pedido HTTP, os códigos 200, 301, 404 e 500 e o custo em idas e voltas.</p>
+    <p><a class="cta" href="../../#/licao/uma-requisicao-de-ida-e-volta">Praticar esta aula jogando: “Uma requisição de ida e volta”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>HTTP</strong> é a conversa da web: o cliente manda um <strong>pedido</strong> (método, como GET, e caminho, como /mural) e o servidor devolve uma <strong>resposta</strong> com um <strong>código de status</strong> e o conteúdo.</p>
+      <p>Antes do primeiro GET, a página já pagou várias <strong>idas e voltas</strong> (RTT): DNS, aperto de mão TCP, combinação do TLS. Por isso a distância até o servidor pesa tanto no tempo de abrir um site.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Requisição e resposta</dt><dd><p>O pedido do cliente (GET /mural) e o que o servidor devolve (código + conteúdo).</p></dd></div>
+        <div class="termo"><dt>Código de status</dt><dd><p>Número de três dígitos na resposta: 2xx sucesso, 3xx redirecionamento, 4xx erro do cliente, 5xx erro do servidor.</p><p class="ex"><span>No dia a dia:</span> 404: página não encontrada.</p></dd></div>
+        <div class="termo"><dt>RTT</dt><dd><p>Tempo de ida e volta de uma mensagem entre cliente e servidor.</p><p class="ex"><span>No dia a dia:</span> Do Brasil a um servidor na Europa, uns 200 ms.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Vila abre <strong>https://mural.farol.exemplo/mural</strong>, com RTT de 50 ms até o Farol.</p>
+      <ol>
+        <li>DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms sem nenhum dado da página.</li>
+        <li>GET e resposta (1 RTT): o mural chega em ~200 ms.</li>
+      </ol>
+      <p class="conclusao">Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Abrir uma página: DNS → TCP → TLS → pedido HTTP → resposta, cada um custando uma ida e volta (RTT). Códigos: 2xx certo, 3xx mudou, 4xx pedido errado, 5xx servidor com defeito.</p>
+      <ul>
+        <li>Abrir uma página: DNS → TCP → TLS → pedido HTTP → resposta.</li>
+        <li>Tempo para começar ≈ número de idas e voltas × RTT. Distância pesa mais que tamanho em páginas pequenas.</li>
+        <li>2xx certo, 3xx mudou de lugar, 4xx pedido errado, 5xx servidor com defeito.</li>
+        <li>O primeiro dígito do código já diz onde procurar o problema.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/uma-requisicao-de-ida-e-volta">Jogar “Uma requisição de ida e volta”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How an HTTP request works: DNS, TCP, TLS, GET and status codes</summary>
+      <div>
+        <p>Follow everything between typing an address and seeing the page: DNS, TCP, TLS, the HTTP request, codes 200, 301, 404 and 500 and the cost in round trips.</p>
+        <p><strong>HTTP</strong> is the web&#x27;s conversation: the client sends a <strong>request</strong> (a method, like GET, and a path, like /mural) and the server returns a <strong>response</strong> with a <strong>status code</strong> and the content.</p>
+        <p>Before the first GET, the page has already paid several <strong>round trips</strong> (RTT): DNS, TCP handshake, TLS setup. That&#x27;s why distance to the server weighs so much on how long a site takes to open.</p>
+        <p class="regra">Opening a page: DNS → TCP → TLS → HTTP request → response, each costing a round trip (RTT). Codes: 2xx success, 3xx moved, 4xx bad request, 5xx faulty server.</p>
+        <p><a href="../../#/licao/uma-requisicao-de-ida-e-volta">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li aria-current="page"><span>Mundo 07 · Como funciona uma requisição HTTP</span></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

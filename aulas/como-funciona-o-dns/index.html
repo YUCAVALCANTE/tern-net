@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como funciona o DNS: aula grátis com resolução passo a passo, cache e registros · Tern.net</title>
+<meta name="description" content="Veja o caminho de uma consulta DNS (cache, resolvedor, raiz, TLD e servidor autoritativo), para que serve o TTL e os registros A, AAAA, CNAME e MX.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/como-funciona-o-dns/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como funciona o DNS: aula grátis com resolução passo a passo, cache e registros">
+<meta property="og:description" content="Veja o caminho de uma consulta DNS (cache, resolvedor, raiz, TLD e servidor autoritativo), para que serve o TTL e os registros A, AAAA, CNAME e MX.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/como-funciona-o-dns/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como funciona o DNS: aula grátis com resolução passo a passo, cache e registros",
+  "description": "Veja o caminho de uma consulta DNS (cache, resolvedor, raiz, TLD e servidor autoritativo), para que serve o TTL e os registros A, AAAA, CNAME e MX.",
+  "url": "https://yucavalcante.com/tern-net/aulas/como-funciona-o-dns/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "DNS",
+   "Resolvedor",
+   "Servidor autoritativo",
+   "TTL"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como funciona o DNS",
+    "item": "https://yucavalcante.com/tern-net/aulas/como-funciona-o-dns/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-nome-e-o-numero">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Names</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · DNS</p>
+    <h1>Como funciona o DNS: aula grátis com resolução passo a passo, cache e registros</h1>
+    <p class="lead">Veja o caminho de uma consulta DNS (cache, resolvedor, raiz, TLD e servidor autoritativo), para que serve o TTL e os registros A, AAAA, CNAME e MX.</p>
+    <p><a class="cta" href="../../#/licao/o-nome-e-o-numero">Praticar esta aula jogando: “O nome e o número”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Pacotes andam com <strong>números</strong> (IPs); pessoas usam <strong>nomes</strong> (farol.exemplo). O <strong>DNS</strong> é a lista telefônica distribuída da internet: ninguém tem a lista toda, cada servidor sabe um pedaço e aponta para o próximo.</p>
+      <p>A pergunta desce do mais geral ao mais específico: <strong>raiz</strong> → final do nome (<strong>TLD</strong>, como .br ou .com) → servidor <strong>autoritativo</strong> do domínio. A resposta fica guardada em <strong>cache</strong> por um tempo (o <strong>TTL</strong>), para a próxima vez ser instantânea.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>DNS</dt><dd><p>Sistema que traduz nomes (site.com) em endereços IP, perguntando a uma hierarquia de servidores.</p><p class="ex"><span>No dia a dia:</span> Digitar um site no navegador dispara uma consulta DNS.</p></dd></div>
+        <div class="termo"><dt>Resolvedor</dt><dd><p>O servidor DNS que o seu aparelho usa (do provedor ou público). Ele vai atrás da resposta por você.</p></dd></div>
+        <div class="termo"><dt>Servidor autoritativo</dt><dd><p>O que tem a resposta oficial para um domínio, configurada por quem é dono dele.</p></dd></div>
+        <div class="termo"><dt>TTL</dt><dd><p>Tempo, em segundos, que uma resposta pode ficar no cache antes de ser perguntada de novo.</p><p class="ex"><span>No dia a dia:</span> TTL 3600 = uma hora.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Vila pede <strong>mural.farol.exemplo</strong> pela primeira vez. Ninguém tem a resposta guardada.</p>
+      <ol>
+        <li>Raiz: “não sei, mas o .exemplo fica com o servidor X”.</li>
+        <li>TLD .exemplo: “farol.exemplo fica com o servidor Y”.</li>
+        <li>Autoritativo Y: “mural.farol.exemplo é 10.0.2.7, guarde por 3600 s”.</li>
+      </ol>
+      <p class="conclusao">Na segunda vez, dentro da hora, nada disso acontece: o resolvedor responde do cache.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">DNS traduz nome em IP perguntando do geral ao específico: cache → resolvedor → raiz → TLD → autoritativo. A resposta fica no cache pelo TTL. Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail).</p>
+      <ul>
+        <li>Consulta DNS: cache local → resolvedor → raiz → TLD → autoritativo, do geral ao específico.</li>
+        <li>Cache com TTL: a resposta é reaproveitada até vencer; TTL longo poupa consultas e atrasa mudanças.</li>
+        <li>A = IPv4, AAAA = IPv6, CNAME = apelido de outro nome, MX = servidor de e-mail.</li>
+        <li>O tipo do registro diz o que vem do lado direito: endereço (A/AAAA), outro nome (CNAME) ou e-mail (MX).</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-nome-e-o-numero">Jogar “O nome e o número”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How DNS works: free lesson with step-by-step resolution, cache and records</summary>
+      <div>
+        <p>See the path of a DNS query (cache, resolver, root, TLD and authoritative server), what TTL is for and the A, AAAA, CNAME and MX records.</p>
+        <p>Packets travel with <strong>numbers</strong> (IPs); people use <strong>names</strong> (farol.exemplo). <strong>DNS</strong> is the internet&#x27;s distributed phone book: nobody has the whole list, each server knows a piece and points to the next.</p>
+        <p>The question goes from the most general to the most specific: <strong>root</strong> → the name&#x27;s ending (<strong>TLD</strong>, like .br or .com) → the domain&#x27;s <strong>authoritative</strong> server. The answer is kept in <strong>cache</strong> for a while (the <strong>TTL</strong>), so next time is instant.</p>
+        <p class="regra">DNS translates names into IPs, asking from general to specific: cache → resolver → root → TLD → authoritative. The answer stays cached for the TTL. Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (email).</p>
+        <p><a href="../../#/licao/o-nome-e-o-numero">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li aria-current="page"><span>Mundo 04 · Como funciona o DNS</span></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

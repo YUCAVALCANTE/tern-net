@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Balanceamento de carga: aula grátis com pesos, capacidade e folga · Tern.net</title>
+<meta name="description" content="Aprenda a dividir pedidos entre servidores de capacidades diferentes com pesos, por que dividir igual derruba o menor e como deixar folga.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/balanceamento-de-carga/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Balanceamento de carga: aula grátis com pesos, capacidade e folga">
+<meta property="og:description" content="Aprenda a dividir pedidos entre servidores de capacidades diferentes com pesos, por que dividir igual derruba o menor e como deixar folga.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/balanceamento-de-carga/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Balanceamento de carga: aula grátis com pesos, capacidade e folga",
+  "description": "Aprenda a dividir pedidos entre servidores de capacidades diferentes com pesos, por que dividir igual derruba o menor e como deixar folga.",
+  "url": "https://yucavalcante.com/tern-net/aulas/balanceamento-de-carga/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Balanceador de carga",
+   "Rodízio (round robin)",
+   "Peso"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Balanceamento de carga",
+    "item": "https://yucavalcante.com/tern-net/aulas/balanceamento-de-carga/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/dividir-a-carga">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Balance</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Distribuição de carga e redundância</p>
+    <h1>Balanceamento de carga: aula grátis com pesos, capacidade e folga</h1>
+    <p class="lead">Aprenda a dividir pedidos entre servidores de capacidades diferentes com pesos, por que dividir igual derruba o menor e como deixar folga.</p>
+    <p><a class="cta" href="../../#/licao/dividir-a-carga">Praticar esta aula jogando: “Dividir a carga”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>balanceador de carga</strong> recebe todos os pedidos e reparte entre vários servidores. Quem está do lado de fora vê um endereço só; atrás dele, vários servidores dividem o trabalho.</p>
+      <p>Repartir <strong>igual</strong> (rodízio, um para cada) só funciona com servidores iguais. Com capacidades diferentes, use <strong>pesos</strong> proporcionais à capacidade. E deixe <strong>folga</strong>: servidor a 100% vira fila (Mundo 08).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Balanceador de carga</dt><dd><p>Componente que recebe os pedidos e escolhe para qual servidor cada um vai.</p><p class="ex"><span>No dia a dia:</span> Sites grandes têm dezenas de servidores atrás de um balanceador.</p></dd></div>
+        <div class="termo"><dt>Rodízio (round robin)</dt><dd><p>Um pedido para cada servidor, em ordem, sem olhar o tamanho de ninguém.</p></dd></div>
+        <div class="termo"><dt>Peso</dt><dd><p>Número que diz quanto cada servidor recebe em relação aos outros. Peso 3 recebe o triplo de peso 1.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Chegam <strong>540</strong> pedidos por segundo. Capacidades: Farol 300, Porto 200, Vila 100. Pesos iguais (1, 1, 1).</p>
+      <ol>
+        <li>Cada um recebe 540 ÷ 3 = 180. A Vila (100) transborda, enquanto o Farol tem sobra.</li>
+        <li>Mexa nos pesos e veja as barras.</li>
+      </ol>
+      <p class="conclusao">Somadas, as capacidades (600) dão conta dos 540. O problema não é falta de servidor: é a divisão.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Balanceador reparte os pedidos entre servidores atrás de um endereço só. Rodízio igual só serve para servidores iguais; com capacidades diferentes, pesos proporcionais. Carga = total × peso ÷ soma dos pesos. Deixe folga.</p>
+      <ul>
+        <li>Servidores diferentes: pesos proporcionais à capacidade.</li>
+        <li>Carga de um servidor = total × peso ÷ soma dos pesos.</li>
+        <li>Planeje com folga: pesos pela capacidade e um teto de uso abaixo de 100%.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/dividir-a-carga">Jogar “Dividir a carga”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Load balancing: free lesson with weights, capacity and headroom</summary>
+      <div>
+        <p>Learn to split requests across servers of different capacities with weights, why splitting equally brings down the smallest and how to leave headroom.</p>
+        <p>A <strong>load balancer</strong> receives all requests and spreads them across several servers. From outside you see a single address; behind it, several servers share the work.</p>
+        <p>Splitting <strong>equally</strong> (round robin, one each) only works with identical servers. With different capacities, use <strong>weights</strong> proportional to capacity. And leave <strong>headroom</strong>: a server at 100% becomes a queue (World 08).</p>
+        <p class="regra">A load balancer spreads requests across servers behind a single address. Equal round robin only suits identical servers; with different capacities, proportional weights. Load = total × weight ÷ sum of weights. Leave headroom.</p>
+        <p><a href="../../#/licao/dividir-a-carga">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li aria-current="page"><span>Mundo 09 · Balanceamento de carga</span></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Latência x vazão (largura de banda): aula grátis com contas de tempo de entrega · Tern.net</title>
+<meta name="description" content="Entenda a diferença entre latência e vazão, calcule o tempo de entrega de um arquivo (latência + tamanho ÷ vazão) e saiba quando cada uma pesa mais.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/latencia-vs-largura-de-banda/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Latência x vazão (largura de banda): aula grátis com contas de tempo de entrega">
+<meta property="og:description" content="Entenda a diferença entre latência e vazão, calcule o tempo de entrega de um arquivo (latência + tamanho ÷ vazão) e saiba quando cada uma pesa mais.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/latencia-vs-largura-de-banda/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Latência x vazão (largura de banda): aula grátis com contas de tempo de entrega",
+  "description": "Entenda a diferença entre latência e vazão, calcule o tempo de entrega de um arquivo (latência + tamanho ÷ vazão) e saiba quando cada uma pesa mais.",
+  "url": "https://yucavalcante.com/tern-net/aulas/latencia-vs-largura-de-banda/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Latência",
+   "Vazão (largura de banda)",
+   "Bit e byte"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Latência x vazão (largura de banda)",
+    "item": "https://yucavalcante.com/tern-net/aulas/latencia-vs-largura-de-banda/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/latencia-nao-e-vazao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Traffic</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Latência, vazão e congestionamento</p>
+    <h1>Latência x vazão (largura de banda): aula grátis com contas de tempo de entrega</h1>
+    <p class="lead">Entenda a diferença entre latência e vazão, calcule o tempo de entrega de um arquivo (latência + tamanho ÷ vazão) e saiba quando cada uma pesa mais.</p>
+    <p><a class="cta" href="../../#/licao/latencia-nao-e-vazao">Praticar esta aula jogando: “Latência não é vazão”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Latência</strong> é quanto demora para o primeiro pedaço chegar (o comprimento da estrada). <strong>Vazão</strong> é quanto passa por segundo (a largura da estrada). Uma não depende da outra.</p>
+      <p>Tempo para entregar um arquivo ≈ <strong>latência + tamanho ÷ vazão</strong>. Para coisas pequenas (um clique, um comando), a latência manda. Para coisas grandes (um backup), a vazão manda. Atenção às unidades: 1 byte = 8 bits.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Latência</dt><dd><p>Tempo para uma mensagem ir de um ponto a outro, em ms.</p><p class="ex"><span>No dia a dia:</span> Jogar on-line com 20 ms parece instantâneo; com 300 ms, não.</p></dd></div>
+        <div class="termo"><dt>Vazão (largura de banda)</dt><dd><p>Quantos dados passam por segundo, em Mb/s (megabits por segundo).</p><p class="ex"><span>No dia a dia:</span> Plano de internet de 100 Mb/s.</p></dd></div>
+        <div class="termo"><dt>Bit e byte</dt><dd><p>Arquivos são medidos em bytes (MB); conexões, em bits (Mb/s). 1 byte = 8 bits.</p><p class="ex"><span>No dia a dia:</span> 100 MB a 100 Mb/s levam 8 s, não 1 s.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Mandar um arquivo de <strong>10 MB</strong> pelo rádio (latência 5 ms, vazão 20 Mb/s).</p>
+      <ol>
+        <li>10 MB = 80 Mb (vezes 8).</li>
+        <li>80 Mb ÷ 20 Mb/s = 4 s. Mais 5 ms de latência: ~4,005 s.</li>
+      </ol>
+      <p class="conclusao">Para esse arquivo, a vazão pesa muito mais que a latência.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Latência = quanto demora para chegar (comprimento da estrada); vazão = quanto passa por segundo (largura). Tempo ≈ latência + tamanho ÷ vazão, com MB × 8 = Mb. Pequeno e interativo: latência manda. Grande: vazão manda.</p>
+      <ul>
+        <li>Tempo de entrega ≈ latência + tamanho ÷ vazão, com o tamanho em bits (MB × 8).</li>
+        <li>Coisas pequenas e interativas: escolha pela latência. Coisas grandes: pela vazão.</li>
+        <li>Download grande: a conta é tamanho em bits ÷ vazão; a latência some.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/latencia-nao-e-vazao">Jogar “Latência não é vazão”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Latency vs throughput (bandwidth): free lesson with delivery-time calculations</summary>
+      <div>
+        <p>Understand the difference between latency and throughput, calculate a file&#x27;s delivery time (latency + size ÷ throughput) and know when each matters more.</p>
+        <p><strong>Latency</strong> is how long the first bit takes to arrive (the length of the road). <strong>Throughput</strong> is how much passes per second (the width of the road). One doesn&#x27;t depend on the other.</p>
+        <p>Time to deliver a file ≈ <strong>latency + size ÷ throughput</strong>. For small things (a click, a command), latency rules. For big things (a backup), throughput rules. Mind the units: 1 byte = 8 bits.</p>
+        <p class="regra">Latency = how long it takes to arrive (road length); throughput = how much passes per second (width). Time ≈ latency + size ÷ throughput, with MB × 8 = Mb. Small and interactive: latency rules. Big: throughput rules.</p>
+        <p><a href="../../#/licao/latencia-nao-e-vazao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li aria-current="page"><span>Mundo 08 · Latência x vazão (largura de banda)</span></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

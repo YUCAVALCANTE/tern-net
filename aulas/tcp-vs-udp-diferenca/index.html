@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>TCP vs UDP: aula grátis com simulação de perda de pacotes · Tern.net</title>
+<meta name="description" content="Veja na prática a diferença entre TCP e UDP mandando pacotes por um enlace com perda: confiabilidade, reenvio, atraso e quando usar cada um.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/tcp-vs-udp-diferenca/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TCP vs UDP: aula grátis com simulação de perda de pacotes">
+<meta property="og:description" content="Veja na prática a diferença entre TCP e UDP mandando pacotes por um enlace com perda: confiabilidade, reenvio, atraso e quando usar cada um.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/tcp-vs-udp-diferenca/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "TCP vs UDP: aula grátis com simulação de perda de pacotes",
+  "description": "Veja na prática a diferença entre TCP e UDP mandando pacotes por um enlace com perda: confiabilidade, reenvio, atraso e quando usar cada um.",
+  "url": "https://yucavalcante.com/tern-net/aulas/tcp-vs-udp-diferenca/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "TCP",
+   "UDP",
+   "Perda de pacotes"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "TCP vs UDP",
+    "item": "https://yucavalcante.com/tern-net/aulas/tcp-vs-udp-diferenca/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/tcp-ou-udp">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Transport</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · TCP e UDP</p>
+    <h1>TCP vs UDP: aula grátis com simulação de perda de pacotes</h1>
+    <p class="lead">Veja na prática a diferença entre TCP e UDP mandando pacotes por um enlace com perda: confiabilidade, reenvio, atraso e quando usar cada um.</p>
+    <p><a class="cta" href="../../#/licao/tcp-ou-udp">Praticar esta aula jogando: “TCP ou UDP?”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>TCP</strong> numera os pacotes, espera o <strong>recibo (ACK)</strong> e <strong>reenvia</strong> o que se perdeu: tudo chega, na ordem, mas cada perda custa tempo. <strong>UDP</strong> só manda: é rápido e leve, mas o que se perde, se perdeu.</p>
+      <p>A escolha depende do que dói mais: <strong>faltar um pedaço</strong> (um arquivo, uma página, um pagamento → TCP) ou <strong>chegar atrasado</strong> (uma chamada de voz, um jogo, uma transmissão ao vivo → UDP).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>TCP</dt><dd><p>Transporte confiável: conexão, números de sequência, recibos e reenvio.</p><p class="ex"><span>No dia a dia:</span> Baixar um arquivo, abrir uma página.</p></dd></div>
+        <div class="termo"><dt>UDP</dt><dd><p>Transporte simples: manda e não confere. Sem conexão e sem reenvio.</p><p class="ex"><span>No dia a dia:</span> Chamada de vídeo, jogo on-line, DNS.</p></dd></div>
+        <div class="termo"><dt>Perda de pacotes</dt><dd><p>Fração de pacotes que não chega, por ruído, fila cheia ou enlace ruim.</p><p class="ex"><span>No dia a dia:</span> Wi-Fi fraco perdendo 5% dos pacotes.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dez pacotes por um enlace que perde 20%. Aperte <strong>Enviar</strong> e compare as duas raias.</p>
+      <ol>
+        <li>UDP: os que caem ficam vazios. Termina rápido.</li>
+        <li>TCP: todos chegam; os reenviados aparecem com ×2, ×3. Termina mais tarde.</li>
+      </ol>
+      <p class="conclusao">Nenhum dos dois é melhor: um troca tempo por garantia, o outro garantia por tempo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">TCP: conexão, recibos e reenvio; tudo chega em ordem, mas perda vira atraso. UDP: manda e segue; rápido, mas perde. Arquivos, páginas e pagamentos → TCP; voz, vídeo ao vivo e jogos → UDP.</p>
+      <ul>
+        <li>TCP troca tempo por garantia (reenvia); UDP troca garantia por tempo (não reenvia).</li>
+        <li>No UDP, perdas esperadas = pacotes × taxa de perda; a aplicação convive com elas.</li>
+        <li>Precisa chegar inteiro: TCP. Precisa chegar na hora: UDP.</li>
+        <li>A mesma regra vale fora do arquipélago: arquivos em TCP, tempo real em UDP.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/tcp-ou-udp">Jogar “TCP ou UDP?”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: TCP vs UDP: free lesson with packet loss simulation</summary>
+      <div>
+        <p>See the difference between TCP and UDP in practice by sending packets over a lossy link: reliability, resending, delay and when to use each.</p>
+        <p><strong>TCP</strong> numbers packets, waits for the <strong>receipt (ACK)</strong> and <strong>resends</strong> what was lost: everything arrives, in order, but each loss costs time. <strong>UDP</strong> just sends: it&#x27;s fast and light, but whatever is lost stays lost.</p>
+        <p>The choice depends on what hurts more: <strong>a missing piece</strong> (a file, a page, a payment → TCP) or <strong>arriving late</strong> (a voice call, a game, a live stream → UDP).</p>
+        <p class="regra">TCP: connection, receipts and resending; everything arrives in order, but loss becomes delay. UDP: sends and moves on; fast, but lossy. Files, pages and payments → TCP; voice, live video and games → UDP.</p>
+        <p><a href="../../#/licao/tcp-ou-udp">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li aria-current="page"><span>Mundo 06 · TCP vs UDP</span></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

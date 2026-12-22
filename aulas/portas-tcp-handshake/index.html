@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Portas, sockets e o aperto de mão do TCP: aula grátis de redes · Tern.net</title>
+<meta name="description" content="Entenda o que é uma porta (80, 443, 53, 22), como o IP e a porta formam um socket e as três mensagens do aperto de mão do TCP.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/portas-tcp-handshake/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Portas, sockets e o aperto de mão do TCP: aula grátis de redes">
+<meta property="og:description" content="Entenda o que é uma porta (80, 443, 53, 22), como o IP e a porta formam um socket e as três mensagens do aperto de mão do TCP.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/portas-tcp-handshake/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Portas, sockets e o aperto de mão do TCP: aula grátis de redes",
+  "description": "Entenda o que é uma porta (80, 443, 53, 22), como o IP e a porta formam um socket e as três mensagens do aperto de mão do TCP.",
+  "url": "https://yucavalcante.com/tern-net/aulas/portas-tcp-handshake/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Porta",
+   "Socket",
+   "Aperto de mão (handshake)"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Portas, sockets e o aperto de mão do TCP",
+    "item": "https://yucavalcante.com/tern-net/aulas/portas-tcp-handshake/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/portas-do-porto">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Transport</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · TCP e UDP</p>
+    <h1>Portas, sockets e o aperto de mão do TCP: aula grátis de redes</h1>
+    <p class="lead">Entenda o que é uma porta (80, 443, 53, 22), como o IP e a porta formam um socket e as três mensagens do aperto de mão do TCP.</p>
+    <p><a class="cta" href="../../#/licao/portas-do-porto">Praticar esta aula jogando: “As portas do porto”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O IP leva o pacote até o aparelho. A <strong>porta</strong> (um número de 0 a 65535) diz <strong>qual programa</strong> dentro dele recebe. IP + porta = <strong>socket</strong>, o endereço completo de uma conversa.</p>
+      <p>O <strong>TCP</strong> é o transporte cuidadoso: antes de mandar dados, abre a conversa com um <strong>aperto de mão</strong> em três mensagens (SYN, SYN-ACK, ACK), numera tudo e confere o recebimento.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Porta</dt><dd><p>Número que identifica um programa num aparelho. Servidores usam portas conhecidas: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH.</p><p class="ex"><span>No dia a dia:</span> Um site HTTPS atende na porta 443.</p><p class="ex"><span>No arquipélago:</span> Cada portão do cais do Farol.</p></dd></div>
+        <div class="termo"><dt>Socket</dt><dd><p>A combinação IP + porta, dos dois lados. Identifica uma conversa única.</p><p class="ex"><span>No dia a dia:</span> 10.0.2.7:443</p></dd></div>
+        <div class="termo"><dt>Aperto de mão (handshake)</dt><dd><p>As três mensagens que abrem uma conexão TCP: SYN, SYN-ACK, ACK.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Vila abre o mural: destino <strong>10.0.2.7:443</strong>. O celular escolhe para si uma porta qualquer, 51000.</p>
+      <ol>
+        <li>IP 10.0.2.7 leva ao Farol; porta 443 leva ao programa do mural (HTTPS).</li>
+        <li>A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual aba do navegador pediu.</li>
+      </ol>
+      <p class="conclusao">Duas abas abertas no mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">IP leva ao aparelho; a porta leva ao programa (80 HTTP, 443 HTTPS, 53 DNS, 22 SSH). IP + porta = socket. O TCP abre a conexão com SYN, SYN-ACK, ACK antes de mandar dados.</p>
+      <ul>
+        <li>Portas conhecidas: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH. O IP acha o aparelho; a porta, o programa.</li>
+        <li>TCP abre a conexão com SYN, SYN-ACK, ACK antes de qualquer dado.</li>
+        <li>Cada conversa tem seu próprio par de sockets; a porta do cliente separa as abas.</li>
+        <li>Firewall trabalha com portas: abrir uma porta é deixar um programa ser alcançado.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/portas-do-porto">Jogar “As portas do porto”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Ports, sockets and the TCP handshake: free networking lesson</summary>
+      <div>
+        <p>Understand what a port is (80, 443, 53, 22), how IP and port form a socket and the three messages of the TCP handshake.</p>
+        <p>IP takes the packet to the device. The <strong>port</strong> (a number from 0 to 65535) says <strong>which program</strong> inside it receives it. IP + port = <strong>socket</strong>, the full address of a conversation.</p>
+        <p><strong>TCP</strong> is the careful transport: before sending data, it opens the conversation with a three-message <strong>handshake</strong> (SYN, SYN-ACK, ACK), numbers everything and checks receipt.</p>
+        <p class="regra">IP leads to the device; the port leads to the program (80 HTTP, 443 HTTPS, 53 DNS, 22 SSH). IP + port = socket. TCP opens the connection with SYN, SYN-ACK, ACK before sending data.</p>
+        <p><a href="../../#/licao/portas-do-porto">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li aria-current="page"><span>Mundo 06 · Portas, sockets e o aperto de mão do TCP</span></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

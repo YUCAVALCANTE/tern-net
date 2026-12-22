@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Redundância de servidores e N+1: aula grátis com balanceador e falhas · Tern.net</title>
+<meta name="description" content="Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/redundancia-servidores-n-mais-1/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Redundância de servidores e N+1: aula grátis com balanceador e falhas">
+<meta property="og:description" content="Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/redundancia-servidores-n-mais-1/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Redundância de servidores e N+1: aula grátis com balanceador e falhas",
+  "description": "Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.",
+  "url": "https://yucavalcante.com/tern-net/aulas/redundancia-servidores-n-mais-1/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Checagem de saúde",
+   "N+1",
+   "Failover"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Redundância de servidores e N+1",
+    "item": "https://yucavalcante.com/tern-net/aulas/redundancia-servidores-n-mais-1/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/quando-um-servidor-cai">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Balance</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Distribuição de carga e redundância</p>
+    <h1>Redundância de servidores e N+1: aula grátis com balanceador e falhas</h1>
+    <p class="lead">Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.</p>
+    <p><a class="cta" href="../../#/licao/quando-um-servidor-cai">Praticar esta aula jogando: “Quando um servidor cai”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O balanceador faz <strong>checagens de saúde</strong>: de tempos em tempos pergunta a cada servidor “você está bem?”. Quem não responde sai da roda até voltar. Sem isso, ele segue mandando pedidos para um servidor morto.</p>
+      <p>Redundância de verdade é <strong>N+1</strong>: se você precisa de N servidores para a carga, tenha N+1, para que a queda de qualquer um não sobrecarregue os outros. É o mesmo raciocínio do enlace redundante do Mundo 01, agora para servidores.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Checagem de saúde</dt><dd><p>Pedido periódico do balanceador para saber se cada servidor está vivo.</p></dd></div>
+        <div class="termo"><dt>N+1</dt><dd><p>Ter um servidor (ou enlace) a mais do que o necessário, para aguentar a falha de um.</p><p class="ex"><span>No dia a dia:</span> Hospitais com gerador reserva.</p></dd></div>
+        <div class="termo"><dt>Failover</dt><dd><p>Passar o trabalho de quem falhou para quem está bem, automaticamente.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O Porto caiu. Chegam <strong>400</strong> pedidos/s para o Farol (300) e a Vila (100), com os pesos antigos.</p>
+      <ol>
+        <li>Sem o Porto, a capacidade total cai para 400: zero folga.</li>
+        <li>Qualquer pico a mais e alguém transborda.</li>
+      </ol>
+      <p class="conclusao">A divisão aguenta hoje, no limite. A pergunta do Beacon é: quantos servidores para aguentar uma queda com folga?</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Checagem de saúde tira da roda o servidor que não responde; failover passa o trabalho para os outros. N+1: N servidores pela carga (arredondando para cima) e mais um reserva. Depois de uma falha, redistribua pela capacidade de quem sobrou.</p>
+      <ul>
+        <li>Servidor fora do ar sai da conta: redistribua pelos que sobraram, ainda na proporção da capacidade.</li>
+        <li>N+1: calcule N pela carga (arredondando para cima) e some um reserva.</li>
+        <li>Redundância só funciona se alguém percebe a falha rápido: checagem de saúde + failover automático.</li>
+        <li>Depois de uma falha, a divisão certa é pela capacidade de quem sobrou.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/quando-um-servidor-cai">Jogar “Quando um servidor cai”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Server redundancy and N+1: free lesson with a load balancer and failures</summary>
+      <div>
+        <p>See what happens when a server fails behind the load balancer, what health checks are for and how to size with N+1 to survive a failure.</p>
+        <p>The balancer runs <strong>health checks</strong>: every so often it asks each server “are you OK?”. Whoever doesn&#x27;t answer leaves the rotation until it comes back. Without that, it keeps sending requests to a dead server.</p>
+        <p>Real redundancy is <strong>N+1</strong>: if you need N servers for the load, have N+1, so losing any one doesn&#x27;t overload the rest. It&#x27;s the same reasoning as the redundant link in World 01, now for servers.</p>
+        <p class="regra">Health checks remove a server that doesn&#x27;t answer from the rotation; failover moves the work to the others. N+1: N servers for the load (rounding up) plus one spare. After a failure, redistribute by the capacity of whoever is left.</p>
+        <p><a href="../../#/licao/quando-um-servidor-cai">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li aria-current="page"><span>Mundo 09 · Redundância de servidores e N+1</span></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

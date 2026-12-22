@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Endereço IP, máscara e sub-rede: aula grátis de redes com bits na tela · Tern.net</title>
+<meta name="description" content="Entenda o endereço IPv4 em decimal e em bits, a parte da rede e a do host, o prefixo /24 e como escolher o tamanho de uma sub-rede.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/endereco-ip-mascara-sub-rede/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Endereço IP, máscara e sub-rede: aula grátis de redes com bits na tela">
+<meta property="og:description" content="Entenda o endereço IPv4 em decimal e em bits, a parte da rede e a do host, o prefixo /24 e como escolher o tamanho de uma sub-rede.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/endereco-ip-mascara-sub-rede/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Endereço IP, máscara e sub-rede: aula grátis de redes com bits na tela",
+  "description": "Entenda o endereço IPv4 em decimal e em bits, a parte da rede e a do host, o prefixo /24 e como escolher o tamanho de uma sub-rede.",
+  "url": "https://yucavalcante.com/tern-net/aulas/endereco-ip-mascara-sub-rede/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Endereço IP",
+   "Prefixo e máscara",
+   "Endereço de rede e broadcast"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Endereço IP, máscara e sub-rede",
+    "item": "https://yucavalcante.com/tern-net/aulas/endereco-ip-mascara-sub-rede/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/enderecos-do-arquipelago">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Address</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Endereços IP e sub-redes</p>
+    <h1>Endereço IP, máscara e sub-rede: aula grátis de redes com bits na tela</h1>
+    <p class="lead">Entenda o endereço IPv4 em decimal e em bits, a parte da rede e a do host, o prefixo /24 e como escolher o tamanho de uma sub-rede.</p>
+    <p><a class="cta" href="../../#/licao/enderecos-do-arquipelago">Praticar esta aula jogando: “Endereços do arquipélago”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>endereço IPv4</strong> são 4 números de 0 a 255 (cada um é um byte, 8 bits): 32 bits ao todo. Uma parte do endereço diz <strong>qual rede</strong>, o resto diz <strong>qual aparelho</strong> (host) dentro dela.</p>
+      <p>Quem diz onde fica o corte é o <strong>prefixo</strong>: /24 quer dizer “os primeiros 24 bits são a rede”. A mesma informação escrita como número é a <strong>máscara</strong> (255.255.255.0). Dois aparelhos com os mesmos bits de rede estão na <strong>mesma sub-rede</strong> e se falam direto.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Endereço IP</dt><dd><p>Número que identifica um aparelho numa rede IP. No IPv4 são 32 bits, escritos como 4 números separados por ponto.</p><p class="ex"><span>No dia a dia:</span> 192.168.0.10, o endereço do notebook em casa.</p><p class="ex"><span>No arquipélago:</span> 10.0.3.27, a casa 27 da rede da Vila.</p></dd></div>
+        <div class="termo"><dt>Prefixo e máscara</dt><dd><p>Dizem quantos bits do começo são a rede. /24 = máscara 255.255.255.0 = 24 uns e 8 zeros.</p><p class="ex"><span>No dia a dia:</span> A rede de casa costuma ser 192.168.0.0/24.</p><p class="ex"><span>No arquipélago:</span> A Vila é 10.0.3.0/24.</p></dd></div>
+        <div class="termo"><dt>Endereço de rede e broadcast</dt><dd><p>O primeiro endereço do bloco (host todo em 0) nomeia a rede; o último (host todo em 1) fala com todos. Nenhum dos dois vai para um aparelho.</p><p class="ex"><span>No dia a dia:</span> Em 192.168.0.0/24: .0 é a rede, .255 é o broadcast.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O endereço da carta, <strong>10.0.3.27/24</strong>, em bits. As 24 casas amarelas são a rede; as 8 verdes, o host.</p>
+      <ol>
+        <li>Rede: 10.0.3 (os 3 primeiros números, 24 bits).</li>
+        <li>Host: 27, a casa dentro da rede.</li>
+        <li>Sobram 8 bits de host: 256 combinações, menos rede e broadcast = 254 aparelhos.</li>
+      </ol>
+      <p class="conclusao">Ler endereço é como ler “Rua 3, casa 27”: o prefixo diz onde termina a rua.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">IPv4 = 32 bits em 4 números. O prefixo (/24) diz quantos bits são a rede; a máscara é o mesmo corte escrito em número. Mesma rede = mesmos bits de rede. Aparelhos = 2^(bits de host) − 2. Mais aparelhos → prefixo menor.</p>
+      <ul>
+        <li>Mesma rede = mesmos bits de rede. Com /24, os três primeiros números precisam ser iguais.</li>
+        <li>Aparelhos numa sub-rede = 2^(bits de host) − 2.</li>
+        <li>Para n aparelhos, ache o menor h com 2^h − 2 ≥ n; o prefixo é 32 − h.</li>
+        <li>Quando o prefixo não é múltiplo de 8, divida o último número em blocos de 2^(bits de host) e veja em qual bloco cada um cai.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/enderecos-do-arquipelago">Jogar “Endereços do arquipélago”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: IP address, mask and subnet: free networking lesson with bits on screen</summary>
+      <div>
+        <p>Understand the IPv4 address in decimal and in bits, the network and host parts, the /24 prefix and how to choose the size of a subnet.</p>
+        <p>An <strong>IPv4 address</strong> is 4 numbers from 0 to 255 (each one is a byte, 8 bits): 32 bits in all. Part of the address says <strong>which network</strong>, the rest says <strong>which device</strong> (host) inside it.</p>
+        <p>The <strong>prefix</strong> says where the cut is: /24 means “the first 24 bits are the network”. The same thing written as a number is the <strong>mask</strong> (255.255.255.0). Two devices with the same network bits are on the <strong>same subnet</strong> and talk directly.</p>
+        <p class="regra">IPv4 = 32 bits in 4 numbers. The prefix (/24) says how many bits are the network; the mask is the same cut written as a number. Same network = same network bits. Devices = 2^(host bits) − 2. More devices → smaller prefix.</p>
+        <p><a href="../../#/licao/enderecos-do-arquipelago">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li><a href="../nos-enlaces-cliente-servidor/">Mundo 01 · Nós, enlaces e cliente-servidor</a></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li aria-current="page"><span>Mundo 03 · Endereço IP, máscara e sub-rede</span></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

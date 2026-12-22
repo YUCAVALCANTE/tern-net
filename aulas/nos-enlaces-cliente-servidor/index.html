@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Nós, enlaces e cliente-servidor: aula grátis de redes com exercícios · Tern.net</title>
+<meta name="description" content="Entenda o que são nós e enlaces, a diferença entre cliente e servidor e as topologias estrela, anel e malha, ligando ilhas numa rede simulada.">
+<link rel="canonical" href="https://yucavalcante.com/tern-net/aulas/nos-enlaces-cliente-servidor/">
+<meta name="theme-color" content="#234C66">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nós, enlaces e cliente-servidor: aula grátis de redes com exercícios">
+<meta property="og:description" content="Entenda o que são nós e enlaces, a diferença entre cliente e servidor e as topologias estrela, anel e malha, ligando ilhas numa rede simulada.">
+<meta property="og:url" content="https://yucavalcante.com/tern-net/aulas/nos-enlaces-cliente-servidor/">
+<meta property="og:image" content="https://yucavalcante.com/tern-net/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Nós, enlaces e cliente-servidor: aula grátis de redes com exercícios",
+  "description": "Entenda o que são nós e enlaces, a diferença entre cliente e servidor e as topologias estrela, anel e malha, ligando ilhas numa rede simulada.",
+  "url": "https://yucavalcante.com/tern-net/aulas/nos-enlaces-cliente-servidor/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Nó",
+   "Enlace",
+   "Cliente e servidor",
+   "Topologia"
+  ],
+  "image": "https://yucavalcante.com/tern-net/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de redes de computadores grátis · Tern.net",
+   "url": "https://yucavalcante.com/tern-net/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tern.net",
+    "item": "https://yucavalcante.com/tern-net/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Nós, enlaces e cliente-servidor",
+    "item": "https://yucavalcante.com/tern-net/aulas/nos-enlaces-cliente-servidor/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Tern<em>.net</em></span></a>
+    <a class="b-jogar" href="../../#/licao/duas-ilhas-um-servico">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <div class="cabeca-aula">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Tern.net</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Nodes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Topologia e cliente-servidor</p>
+    <h1>Nós, enlaces e cliente-servidor: aula grátis de redes com exercícios</h1>
+    <p class="lead">Entenda o que são nós e enlaces, a diferença entre cliente e servidor e as topologias estrela, anel e malha, ligando ilhas numa rede simulada.</p>
+    <p><a class="cta" href="../../#/licao/duas-ilhas-um-servico">Praticar esta aula jogando: “Duas ilhas, um serviço”</a></p>
+    </div>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma rede é feita de <strong>nós</strong> (quem manda e recebe mensagens: computadores, celulares, roteadores) ligados por <strong>enlaces</strong> (o cabo, o Wi-Fi, a fibra).</p>
+      <p>Quase tudo na internet é uma conversa de <strong>cliente e servidor</strong>: o cliente pede (“me mostra o mural”), o servidor atende (manda o mural). Entre os dois, podem existir nós que só <strong>repassam</strong> a mensagem. O desenho de quem liga com quem é a <strong>topologia</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Nó</dt><dd><p>Qualquer aparelho que manda, recebe ou repassa mensagens na rede.</p><p class="ex"><span>No dia a dia:</span> Seu celular, o notebook, o roteador de casa.</p><p class="ex"><span>No arquipélago:</span> Cada ilha do arquipélago.</p></dd></div>
+        <div class="termo"><dt>Enlace</dt><dd><p>A ligação direta entre dois nós: cabo, fibra, rádio ou Wi-Fi.</p><p class="ex"><span>No dia a dia:</span> O cabo entre o computador e o roteador.</p><p class="ex"><span>No arquipélago:</span> A rota marcada entre duas ilhas.</p></dd></div>
+        <div class="termo"><dt>Cliente e servidor</dt><dd><p>O <strong>cliente</strong> pede um serviço; o <strong>servidor</strong> fica esperando pedidos e responde. É um papel na conversa, não um tipo de máquina.</p><p class="ex"><span>No dia a dia:</span> O navegador (cliente) pede a página ao site (servidor).</p><p class="ex"><span>No arquipélago:</span> A Vila pede o mural; o Farol responde.</p></dd></div>
+        <div class="termo"><dt>Topologia</dt><dd><p>O desenho das ligações. <strong>Estrela</strong>: todos ligados a um centro. <strong>Anel</strong>: cada um ligado a dois vizinhos, fechando uma volta. <strong>Malha</strong>: muitos caminhos, cada nó ligado a vários.</p><p class="ex"><span>No dia a dia:</span> O Wi-Fi de casa é uma estrela em volta do roteador.</p><p class="ex"><span>No arquipélago:</span> O mapa do arquipélago é uma malha.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Três ilhas em estrela: o <strong>Farol</strong> no centro, com o mural, e a <strong>Vila</strong> e o <strong>Porto</strong> ligados a ele. Veja a mensagem saindo da Vila.</p>
+      <ol>
+        <li>A Vila <strong>pede</strong> o mural: ela é a cliente.</li>
+        <li>O Farol guarda o mural e <strong>responde</strong>: ele é o servidor.</li>
+        <li>Dois enlaces bastam para as três ilhas se alcançarem.</li>
+      </ol>
+      <p class="conclusao">Se a Vila também fosse guardar um mural e o Porto pedisse a ela, a Vila seria servidora nessa conversa. Cliente e servidor são papéis, não etiquetas fixas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no diário de bordo</h2>
+      <p class="regra">Rede = nós ligados por enlaces. Cliente pede, servidor responde, nó de passagem repassa (papéis, não máquinas). n ilhas precisam de pelo menos n − 1 enlaces; estrela usa n − 1, malha completa n × (n − 1) ÷ 2.</p>
+      <ul>
+        <li>Cliente pede, servidor responde, nó de passagem repassa. O papel é da conversa, não da máquina.</li>
+        <li>Para ligar n ilhas, bastam n − 1 enlaces; menos que isso, alguém fica de fora.</li>
+        <li>Estrela: n − 1 enlaces, um centro. Malha completa: n × (n − 1) ÷ 2 enlaces, muitos caminhos.</li>
+        <li>Servidor não é só “computadorzão”: qualquer aparelho que atende pedidos faz esse papel.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/duas-ilhas-um-servico">Jogar “Duas ilhas, um serviço”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Nodes, links and client-server: free networking lesson with exercises</summary>
+      <div>
+        <p>Understand nodes and links, the difference between client and server and the star, ring and mesh topologies, by connecting islands in a simulated network.</p>
+        <p>A network is made of <strong>nodes</strong> (whatever sends and receives messages: computers, phones, routers) joined by <strong>links</strong> (the cable, the Wi-Fi, the fibre).</p>
+        <p>Almost everything on the internet is a <strong>client-server</strong> conversation: the client asks (“show me the board”), the server answers (sends the board). Between them, there may be nodes that only <strong>forward</strong> the message. The drawing of who connects to whom is the <strong>topology</strong>.</p>
+        <p class="regra">Network = nodes joined by links. The client asks, the server answers, a relay forwards (roles, not machines). n islands need at least n − 1 links; a star uses n − 1, a full mesh n × (n − 1) ÷ 2.</p>
+        <p><a href="../../#/licao/duas-ilhas-um-servico">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Tern.net</h2>
+      <ol>
+        <li aria-current="page"><span>Mundo 01 · Nós, enlaces e cliente-servidor</span></li>
+        <li><a href="../ponto-unico-de-falha-redundancia/">Mundo 01 · Ponto único de falha e redundância em redes</a></li>
+        <li><a href="../camadas-osi-tcp-ip-encapsulamento/">Mundo 02 · Camadas de rede, OSI, TCP/IP e encapsulamento</a></li>
+        <li><a href="../camadas-de-rede-diagnostico/">Mundo 02 · Em que camada está o problema? Aula grátis de redes com diagnóstico simulado</a></li>
+        <li><a href="../endereco-ip-mascara-sub-rede/">Mundo 03 · Endereço IP, máscara e sub-rede</a></li>
+        <li><a href="../gateway-ip-privado-publico-nat/">Mundo 03 · Gateway, IP privado e IP público</a></li>
+        <li><a href="../como-funciona-o-dns/">Mundo 04 · Como funciona o DNS</a></li>
+        <li><a href="../diagnosticar-dns-ping-nslookup/">Mundo 04 · Como saber se o problema é DNS ou rede</a></li>
+        <li><a href="../roteamento-menor-caminho-custo/">Mundo 05 · Roteamento e menor caminho</a></li>
+        <li><a href="../roteamento-dinamico-convergencia/">Mundo 05 · Roteamento dinâmico e convergência</a></li>
+        <li><a href="../portas-tcp-handshake/">Mundo 06 · Portas, sockets e o aperto de mão do TCP</a></li>
+        <li><a href="../tcp-vs-udp-diferenca/">Mundo 06 · TCP vs UDP</a></li>
+        <li><a href="../como-funciona-http-requisicao/">Mundo 07 · Como funciona uma requisição HTTP</a></li>
+        <li><a href="../https-tls-certificado/">Mundo 07 · HTTPS, TLS e certificado</a></li>
+        <li><a href="../latencia-vs-largura-de-banda/">Mundo 08 · Latência x vazão (largura de banda)</a></li>
+        <li><a href="../congestionamento-fila-rede/">Mundo 08 · Congestionamento e filas em redes</a></li>
+        <li><a href="../balanceamento-de-carga/">Mundo 09 · Balanceamento de carga</a></li>
+        <li><a href="../redundancia-servidores-n-mais-1/">Mundo 09 · Redundância de servidores e N+1</a></li>
+        <li><a href="../diagnostico-de-rede-redundancia/">Mundo 10 · Diagnóstico de rede e redundância</a></li>
+        <li><a href="../projetar-uma-rede/">Mundo 10 · Como projetar uma rede</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (10 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Tern.net faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. As redes, endereços e tempos do arquipélago são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
