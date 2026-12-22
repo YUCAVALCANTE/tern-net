@@ -4,6 +4,7 @@ import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
 import { ternAnimada } from './mascote.js';
 import { abrirFoco } from './foco.js';
+import { vinhetaAto } from './arquipelago.js';
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
@@ -96,6 +97,12 @@ function cabecalhoFoco(C, id) {
   };
 }
 
+// Uma janela para o mar do ato, com a Tern voando e levando a mensagem: a lição começa num lugar, não numa folha em branco
+function cenaLicao(C, mundo) {
+  const k = Math.max(0, (C.atos || []).findIndex(a => a.mundos.includes(mundo.numero)));
+  return h('div', { class: `licao-cena licao-cena-${k}`, 'aria-hidden': 'true' }, vinhetaAto(k), ternAnimada({ tamanho: 'medio', chegar: true }).el, h('span', { class: 'pacote-voo' }));
+}
+
 export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const { trilha, contador, mundo, def } = cabecalhoFoco(C, id);
   const L0 = def.licao;
@@ -103,7 +110,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const termos = L0.termos || [];
   const passos = [{ tipo: 'ideia' }, ...termos.map((tm, k) => ({ tipo: 'termo', tm, k })), { tipo: 'exemplo' }, { tipo: 'confira' }];
   const total = totalJornadaMissao(def);
-  const f = abrirFoco(raiz, { trilha, contador });
+  const f = abrirFoco(raiz, { trilha, contador, ato: (C.atos || []).findIndex(a => a.mundos.includes(mundo.numero)) });
   const sair = () => { E.marcarLicao(id); aoComecar(); };
   ev('licao_inicio', { licao: id, detalhe: 'licao' });
 
@@ -116,7 +123,8 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
     if (p.tipo === 'ideia') {
       conteudo = [h('p', { class: 'kicker-foco' }, `${t('mundo', { n: mundo.numero })} · ${t('licaoTitulo')}`),
         h('h1', { tabindex: '-1' }, tx(def.titulo)),
-        fala(def.quem, ...[].concat(L0.ideia).map(x => rico(x)))];
+        fala(def.quem, ...[].concat(L0.ideia).map(x => rico(x))),
+        cenaLicao(C, mundo)];
     } else if (p.tipo === 'termo') {
       conteudo = [h('p', { class: 'kicker-foco' }, L(`Palavra nova · ${p.k + 1}/${termos.length}`, `New word · ${p.k + 1}/${termos.length}`)),
         h('h1', { tabindex: '-1' }, tx(p.tm.termo)),
@@ -163,7 +171,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
   ev('licao_inicio', { licao: id, detalhe: retomou ? 'retomou' : '' });
 
   const { trilha, contador, mundo } = cabecalhoFoco(C, id);
-  const f = abrirFoco(raiz, { trilha, contador });
+  const f = abrirFoco(raiz, { trilha, contador, ato: (C.atos || []).findIndex(a => a.mundos.includes(mundo.numero)) });
   const base = passosLicao(def), totalGeral = totalJornadaMissao(def);
   const caderno = h('details', { class: 'caderno caderno-foco' },
     h('summary', {}, t('caderno')), h('p', { class: 'painel-ajuda' }, t('cadernoTx')),

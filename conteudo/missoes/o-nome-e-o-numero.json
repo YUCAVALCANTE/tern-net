@@ -1,0 +1,672 @@
+{
+ "id": "o-nome-e-o-numero",
+ "mundo": "04",
+ "quem": "tern",
+ "titulo": {
+  "pt": "O nome e o número",
+  "en": "The name and the number"
+ },
+ "seo": {
+  "slug": "como-funciona-o-dns",
+  "titulo": {
+   "pt": "Como funciona o DNS: aula grátis com resolução passo a passo, cache e registros",
+   "en": "How DNS works: free lesson with step-by-step resolution, cache and records"
+  },
+  "descricao": {
+   "pt": "Veja o caminho de uma consulta DNS (cache, resolvedor, raiz, TLD e servidor autoritativo), para que serve o TTL e os registros A, AAAA, CNAME e MX.",
+   "en": "See the path of a DNS query (cache, resolver, root, TLD and authoritative server), what TTL is for and the A, AAAA, CNAME and MX records."
+  }
+ },
+ "abertura": {
+  "pt": "Ninguém no arquipélago decora 10.0.2.7. Todo mundo pede “o mural do Farol”. Alguém precisa traduzir nome em número, rápido e sem errar. No continente, esse alguém é o DNS, e a Tern vai acompanhar uma pergunta do começo ao fim.",
+  "en": "Nobody in the archipelago memorises 10.0.2.7. Everyone asks for “the Lighthouse board”. Someone has to translate names into numbers, quickly and without mistakes. On the mainland, that someone is DNS, and Tern will follow a question from start to finish."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Pacotes andam com **números** (IPs); pessoas usam **nomes** (farol.exemplo). O **DNS** é a lista telefônica distribuída da internet: ninguém tem a lista toda, cada servidor sabe um pedaço e aponta para o próximo.",
+    "en": "Packets travel with **numbers** (IPs); people use **names** (farol.exemplo). **DNS** is the internet's distributed phone book: nobody has the whole list, each server knows a piece and points to the next."
+   },
+   {
+    "pt": "A pergunta desce do mais geral ao mais específico: **raiz** → final do nome (**TLD**, como .br ou .com) → servidor **autoritativo** do domínio. A resposta fica guardada em **cache** por um tempo (o **TTL**), para a próxima vez ser instantânea.",
+    "en": "The question goes from the most general to the most specific: **root** → the name's ending (**TLD**, like .br or .com) → the domain's **authoritative** server. The answer is kept in **cache** for a while (the **TTL**), so next time is instant."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "DNS",
+     "en": "DNS"
+    },
+    "def": {
+     "pt": "Sistema que traduz nomes (site.com) em endereços IP, perguntando a uma hierarquia de servidores.",
+     "en": "System that translates names (site.com) into IP addresses, by asking a hierarchy of servers."
+    },
+    "dia": {
+     "pt": "Digitar um site no navegador dispara uma consulta DNS.",
+     "en": "Typing a site in the browser fires a DNS query."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Resolvedor",
+     "en": "Resolver"
+    },
+    "def": {
+     "pt": "O servidor DNS que o seu aparelho usa (do provedor ou público). Ele vai atrás da resposta por você.",
+     "en": "The DNS server your device uses (the provider's or a public one). It chases the answer for you."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Servidor autoritativo",
+     "en": "Authoritative server"
+    },
+    "def": {
+     "pt": "O que tem a resposta oficial para um domínio, configurada por quem é dono dele.",
+     "en": "The one holding the official answer for a domain, set up by whoever owns it."
+    }
+   },
+   {
+    "termo": {
+     "pt": "TTL",
+     "en": "TTL"
+    },
+    "def": {
+     "pt": "Tempo, em segundos, que uma resposta pode ficar no cache antes de ser perguntada de novo.",
+     "en": "Time, in seconds, an answer may stay in cache before being asked again."
+    },
+    "dia": {
+     "pt": "TTL 3600 = uma hora.",
+     "en": "TTL 3600 = one hour."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A Vila pede **mural.farol.exemplo** pela primeira vez. Ninguém tem a resposta guardada.",
+    "en": "The Village asks for **mural.farol.exemplo** for the first time. Nobody has the answer stored."
+   },
+   "passos": [
+    {
+     "pt": "Raiz: “não sei, mas o .exemplo fica com o servidor X”.",
+     "en": "Root: “I don't know, but .exemplo is handled by server X”."
+    },
+    {
+     "pt": "TLD .exemplo: “farol.exemplo fica com o servidor Y”.",
+     "en": "TLD .exemplo: “farol.exemplo is handled by server Y”."
+    },
+    {
+     "pt": "Autoritativo Y: “mural.farol.exemplo é 10.0.2.7, guarde por 3600 s”.",
+     "en": "Authoritative Y: “mural.farol.exemplo is 10.0.2.7, keep it for 3600 s”."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Pergunta a",
+      "en": "Asks"
+     },
+     {
+      "pt": "Resposta",
+      "en": "Answer"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "raiz",
+       "en": "root"
+      },
+      {
+       "pt": "procure o servidor do .exemplo",
+       "en": "ask the .exemplo server"
+      }
+     ],
+     [
+      {
+       "pt": "TLD .exemplo",
+       "en": "TLD .exemplo"
+      },
+      {
+       "pt": "procure o servidor de farol.exemplo",
+       "en": "ask farol.exemplo's server"
+      }
+     ],
+     [
+      {
+       "pt": "autoritativo",
+       "en": "authoritative"
+      },
+      "10.0.2.7 (TTL 3600)"
+     ]
+    ],
+    "legenda": {
+     "pt": "A primeira consulta, sem cache",
+     "en": "The first query, without cache"
+    }
+   },
+   "conclusao": {
+    "pt": "Na segunda vez, dentro da hora, nada disso acontece: o resolvedor responde do cache.",
+    "en": "The second time, within the hour, none of this happens: the resolver answers from cache."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quem tem a resposta oficial para o IP de loja.exemplo?",
+    "en": "Who holds the official answer for loja.exemplo's IP?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A raiz",
+      "en": "The root"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A raiz só sabe quem cuida de cada final (.com, .br…).",
+      "en": "The root only knows who handles each ending (.com, .br…)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O servidor autoritativo de loja.exemplo",
+      "en": "loja.exemplo's authoritative server"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o dono do domínio configura a resposta ali.",
+      "en": "Right: the domain owner sets the answer there."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O navegador",
+      "en": "The browser"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O navegador pergunta; ele não é a fonte oficial.",
+      "en": "The browser asks; it's not the official source."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "pergunta": [
+    {
+     "pt": "Primeira vez que alguém pede **farol.exemplo**, sem nada no cache. Coloque a consulta na ordem em que acontece.",
+     "en": "First time anyone asks for **farol.exemplo**, with nothing cached. Put the query in the order it happens."
+    }
+   ],
+   "bancada": {
+    "tipo": "ordenar",
+    "titulo": {
+     "pt": "O caminho da pergunta",
+     "en": "The question's path"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "O navegador olha o **cache** do próprio aparelho",
+       "en": "The browser checks the device's own **cache**"
+      },
+      "fb": {
+       "pt": "Antes de perguntar a alguém, olha o que já sabe.",
+       "en": "Before asking anyone, it checks what it already knows."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pergunta ao **resolvedor** (o DNS do provedor)",
+       "en": "It asks the **resolver** (the provider's DNS)"
+      },
+      "fb": {
+       "pt": "O resolvedor faz o trabalho de ir atrás da resposta.",
+       "en": "The resolver does the work of chasing the answer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O resolvedor pergunta à **raiz**: quem cuida de .exemplo?",
+       "en": "The resolver asks the **root**: who handles .exemplo?"
+      },
+      "fb": {
+       "pt": "A raiz não sabe o endereço, só quem cuida de cada final.",
+       "en": "The root doesn't know the address, only who handles each ending."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pergunta ao **servidor do .exemplo** (TLD): quem cuida de farol.exemplo?",
+       "en": "It asks the **.exemplo server** (TLD): who handles farol.exemplo?"
+      },
+      "fb": {
+       "pt": "O TLD aponta para o servidor do domínio.",
+       "en": "The TLD points to the domain's server."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pergunta ao **servidor autoritativo** de farol.exemplo e recebe o IP",
+       "en": "It asks farol.exemplo's **authoritative server** and gets the IP"
+      },
+      "fb": {
+       "pt": "Só o autoritativo tem a resposta final.",
+       "en": "Only the authoritative server has the final answer."
+      }
+     }
+    ],
+    "inicial": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "topo": {
+     "pt": "Primeiro",
+     "en": "First"
+    },
+    "base": {
+     "pt": "Por último",
+     "en": "Last"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O aparelho olha o que já sabe antes de perguntar a alguém.",
+     "en": "The device checks what it already knows before asking anyone."
+    },
+    {
+     "pt": "Depois do resolvedor, a pergunta vai do mais geral (raiz) ao mais específico.",
+     "en": "After the resolver, the question goes from the most general (root) to the most specific."
+    },
+    {
+     "pt": "Exemplo resolvido: cache → resolvedor → raiz → TLD → autoritativo.",
+     "en": "Worked example: cache → resolver → root → TLD → authoritative."
+    }
+   ],
+   "regra": {
+    "pt": "Consulta DNS: cache local → resolvedor → raiz → TLD → autoritativo, do geral ao específico.",
+    "en": "DNS query: local cache → resolver → root → TLD → authoritative, from general to specific."
+   }
+  },
+  {
+   "quem": "beacon",
+   "pergunta": [
+    {
+     "pt": "O resolvedor da Vila recebeu **farol.exemplo** com **TTL de 3600 segundos**. A Vila inteira pede o mural a cada minuto, das 8h às 11h. Quantas vezes o resolvedor precisa ir até o servidor autoritativo nessas 3 horas?",
+     "en": "The Village resolver received **farol.exemplo** with a **TTL of 3600 seconds**. The whole Village asks for the board every minute, from 8 to 11. How many times does the resolver need to go to the authoritative server in those 3 hours?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 180 pedidos em 3 horas, as idas ao autoritativo são…",
+     "en": "With 180 requests in 3 hours, the trips to the authoritative server are…"
+    },
+    "opcoes": [
+     {
+      "pt": "180, uma por pedido",
+      "en": "180, one per request"
+     },
+     {
+      "pt": "poucas, uma por TTL vencido",
+      "en": "few, one per expired TTL"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Enquanto o TTL vale, a resposta sai do cache. Só quando vence o resolvedor pergunta de novo.",
+     "en": "While the TTL is valid, the answer comes from cache. Only when it expires does the resolver ask again."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "idas",
+     "en": "trips"
+    },
+    "pergunta": {
+     "pt": "Quantas idas ao autoritativo das 8h às 11h?",
+     "en": "How many trips to the authoritative server from 8 to 11?"
+    },
+    "erros": [
+     {
+      "valor": 180,
+      "fb": {
+       "pt": "Essa seria a conta sem cache. Com TTL de uma hora, só pergunta quando vence.",
+       "en": "That would be without cache. With a one-hour TTL, it only asks when it expires."
+      }
+     },
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Depois de 3600 s a resposta vence: precisa perguntar de novo a cada hora.",
+       "en": "After 3600 s the answer expires: it must ask again every hour."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "3600 segundos são quanto tempo?",
+     "en": "How long is 3600 seconds?"
+    },
+    {
+     "pt": "Quantas horas cabem entre 8h e 11h?",
+     "en": "How many hours fit between 8 and 11?"
+    },
+    {
+     "pt": "Exemplo resolvido: TTL = 1 hora; às 8h, 9h e 10h a resposta vence e é renovada → **3** idas.",
+     "en": "Worked example: TTL = 1 hour; at 8, 9 and 10 the answer expires and is renewed → **3** trips."
+    }
+   ],
+   "concluir": {
+    "pt": "TTL longo = menos consultas, mas uma mudança de IP demora mais para chegar a todos. TTL curto = o contrário.",
+    "en": "Long TTL = fewer queries, but an IP change takes longer to reach everyone. Short TTL = the opposite."
+   },
+   "regra": {
+    "pt": "Cache com TTL: a resposta é reaproveitada até vencer; TTL longo poupa consultas e atrasa mudanças.",
+    "en": "Cache with TTL: the answer is reused until it expires; a long TTL saves queries and delays changes."
+   }
+  },
+  {
+   "quem": "gale",
+   "pergunta": [
+    {
+     "pt": "Estou organizando a zona DNS do Farol. Que **tipo de registro** é cada linha?",
+     "en": "I'm organising the Lighthouse's DNS zone. What **record type** is each line?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "A zona farol.exemplo",
+     "en": "The farol.exemplo zone"
+    },
+    "categorias": [
+     {
+      "id": "A",
+      "texto": {
+       "pt": "A (nome → IPv4)",
+       "en": "A (name → IPv4)"
+      }
+     },
+     {
+      "id": "AAAA",
+      "texto": {
+       "pt": "AAAA (nome → IPv6)",
+       "en": "AAAA (name → IPv6)"
+      }
+     },
+     {
+      "id": "CNAME",
+      "texto": {
+       "pt": "CNAME (apelido de outro nome)",
+       "en": "CNAME (alias of another name)"
+      }
+     },
+     {
+      "id": "MX",
+      "texto": {
+       "pt": "MX (quem recebe o e-mail)",
+       "en": "MX (who receives email)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "mural.farol.exemplo → **10.0.2.7**",
+       "en": "mural.farol.exemplo → **10.0.2.7**"
+      },
+      "certa": "A",
+      "fb": {
+       "pt": "Nome para endereço IPv4 (4 números): A.",
+       "en": "Name to an IPv4 address (4 numbers): A."
+      }
+     },
+     {
+      "texto": {
+       "pt": "mural.farol.exemplo → **2001:db8::7**",
+       "en": "mural.farol.exemplo → **2001:db8::7**"
+      },
+      "certa": "AAAA",
+      "fb": {
+       "pt": "Endereço com dois-pontos e hexadecimal é IPv6: AAAA.",
+       "en": "An address with colons and hex is IPv6: AAAA."
+      }
+     },
+     {
+      "texto": {
+       "pt": "www.farol.exemplo → **mural.farol.exemplo**",
+       "en": "www.farol.exemplo → **mural.farol.exemplo**"
+      },
+      "certa": "CNAME",
+      "fb": {
+       "pt": "Aponta para outro nome, não para um número: CNAME.",
+       "en": "Points to another name, not a number: CNAME."
+      }
+     },
+     {
+      "texto": {
+       "pt": "farol.exemplo: e-mails vão para **correio.farol.exemplo**",
+       "en": "farol.exemplo: email goes to **correio.farol.exemplo**"
+      },
+      "certa": "MX",
+      "fb": {
+       "pt": "Quem recebe o e-mail do domínio: MX.",
+       "en": "Who receives the domain's email: MX."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "A resposta é um número ou outro nome?",
+     "en": "Is the answer a number or another name?"
+    },
+    {
+     "pt": "IPv4 tem 4 números com ponto; IPv6 tem hexadecimal com dois-pontos.",
+     "en": "IPv4 has 4 numbers with dots; IPv6 has hex with colons."
+    },
+    {
+     "pt": "Exemplo resolvido: 10.0.2.7 → A; 2001:db8::7 → AAAA; nome → nome → CNAME; e-mail → MX.",
+     "en": "Worked example: 10.0.2.7 → A; 2001:db8::7 → AAAA; name → name → CNAME; email → MX."
+    }
+   ],
+   "regra": {
+    "pt": "A = IPv4, AAAA = IPv6, CNAME = apelido de outro nome, MX = servidor de e-mail.",
+    "en": "A = IPv4, AAAA = IPv6, CNAME = alias of another name, MX = mail server."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "beacon",
+  "pergunta": [
+   {
+    "pt": "Uma escola montou o site novo. Classifique os registros que a equipe de TI criou.",
+    "en": "A school set up its new site. Classify the records the IT team created."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "A zona escola.exemplo",
+    "en": "The escola.exemplo zone"
+   },
+   "categorias": [
+    {
+     "id": "A",
+     "texto": {
+      "pt": "A (nome → IPv4)",
+      "en": "A (name → IPv4)"
+     }
+    },
+    {
+     "id": "AAAA",
+     "texto": {
+      "pt": "AAAA (nome → IPv6)",
+      "en": "AAAA (name → IPv6)"
+     }
+    },
+    {
+     "id": "CNAME",
+     "texto": {
+      "pt": "CNAME (apelido de outro nome)",
+      "en": "CNAME (alias of another name)"
+     }
+    },
+    {
+     "id": "MX",
+     "texto": {
+      "pt": "MX (quem recebe o e-mail)",
+      "en": "MX (who receives email)"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "escola.exemplo → **198.51.100.20**",
+      "en": "escola.exemplo → **198.51.100.20**"
+     },
+     "certa": "A",
+     "fb": {
+      "pt": "IPv4: A.",
+      "en": "IPv4: A."
+     }
+    },
+    {
+     "texto": {
+      "pt": "www.escola.exemplo → **escola.exemplo**",
+      "en": "www.escola.exemplo → **escola.exemplo**"
+     },
+     "certa": "CNAME",
+     "fb": {
+      "pt": "Apelido de outro nome: CNAME.",
+      "en": "Alias of another name: CNAME."
+     }
+    },
+    {
+     "texto": {
+      "pt": "os e-mails de @escola.exemplo vão para **mail.provedor.exemplo**",
+      "en": "@escola.exemplo email goes to **mail.provedor.exemplo**"
+     },
+     "certa": "MX",
+     "fb": {
+      "pt": "Diz quem recebe o e-mail: MX.",
+      "en": "Says who receives email: MX."
+     }
+    },
+    {
+     "texto": {
+      "pt": "escola.exemplo → **2001:db8:5::20**",
+      "en": "escola.exemplo → **2001:db8:5::20**"
+     },
+     "certa": "AAAA",
+     "fb": {
+      "pt": "IPv6: AAAA.",
+      "en": "IPv6: AAAA."
+     }
+    },
+    {
+     "texto": {
+      "pt": "notas.escola.exemplo → **198.51.100.31**",
+      "en": "notas.escola.exemplo → **198.51.100.31**"
+     },
+     "certa": "A",
+     "fb": {
+      "pt": "Subdomínio com IPv4: também A.",
+      "en": "Subdomain with IPv4: also A."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Olhe só o lado direito: número, nome ou e-mail?",
+    "en": "Look only at the right side: number, name or email?"
+   },
+   {
+    "pt": "Subdomínio também pode ter registro A próprio.",
+    "en": "A subdomain can have its own A record too."
+   },
+   {
+    "pt": "Exemplo resolvido: .20 e .31 → A; 2001:… → AAAA; www → CNAME; e-mail → MX.",
+    "en": "Worked example: .20 and .31 → A; 2001:… → AAAA; www → CNAME; email → MX."
+   }
+  ],
+  "regra": {
+   "pt": "O tipo do registro diz o que vem do lado direito: endereço (A/AAAA), outro nome (CNAME) ou e-mail (MX).",
+   "en": "The record type says what's on the right side: an address (A/AAAA), another name (CNAME) or email (MX)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tern",
+   "pergunta": {
+    "pt": "Por que a segunda visita a um site costuma resolver o nome mais rápido?",
+    "en": "Why does the second visit to a site usually resolve the name faster?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque a resposta ficou no cache até o TTL vencer",
+       "en": "Because the answer stayed in cache until the TTL expired"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o site ficou mais leve",
+       "en": "Because the site got lighter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tamanho do site não muda a consulta DNS.",
+       "en": "The site's size doesn't change the DNS query."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a raiz decorou o seu IP",
+       "en": "Because the root memorised your IP"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A raiz nem sabe o IP do site, só quem cuida do final.",
+       "en": "The root doesn't even know the site's IP, only who handles the ending."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "DNS traduz nome em IP perguntando do geral ao específico: cache → resolvedor → raiz → TLD → autoritativo. A resposta fica no cache pelo TTL. Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail).",
+  "en": "DNS translates names into IPs, asking from general to specific: cache → resolver → root → TLD → authoritative. The answer stays cached for the TTL. Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (email)."
+ }
+}
