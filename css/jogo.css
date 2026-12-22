@@ -906,3 +906,167 @@ body { background-color: var(--marfim); background-image: linear-gradient(rgba(1
 @media (max-width: 640px) { .mundos { padding: 14px 12px 4px; grid-template-columns: 1fr; } .ato-tit, .ato-lugar { padding: 0 14px; } }
 @media (forced-colors: active) { .ilha .face, .pacote, .b-ilha .face, .b-pacote, .no-icone { forced-color-adjust: none; } }
 html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after { animation: none !important; transition: none !important; }
+
+/* ---------- Ato II: sub-rede (bits de rede e de host) e rotas ---------- */
+.bancada-subrede .sr-bits { background: var(--mar, #234C66); color: var(--espuma, #F2F4EF); border-radius: 14px; padding: 16px 18px; margin: 0 0 14px; overflow-x: auto; }
+.sr-dec { font: 600 1.5rem var(--mono); margin: 0 0 8px; letter-spacing: .02em; }
+.sr-dec i { font-style: normal; opacity: .6; }
+.sr-dec b { color: #F2D58C; }
+.sr-bin { font: 500 1rem var(--mono); margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.sr-oct { display: inline-flex; white-space: nowrap; }
+.sr-oct span { display: inline-block; width: 1.05em; text-align: center; padding: 3px 0; border-radius: 3px; transition: background .25s, color .25s; }
+.sr-oct span.rede { background: rgba(229, 187, 87, .26); color: #F7E3AE; }
+.sr-oct span.host { background: rgba(108, 168, 167, .22); color: #CFE6E5; }
+.sr-leg { margin: 0; font: 500 .8rem var(--mono); }
+.sr-leg .leg { padding: 2px 8px; border-radius: 999px; }
+.sr-leg .leg.rede { background: rgba(229, 187, 87, .26); color: #F7E3AE; }
+.sr-leg .leg.host { background: rgba(108, 168, 167, .22); color: #CFE6E5; }
+.sr-controle { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 0 0 12px; }
+.sr-controle label { font-weight: 700; }
+.sr-controle input[type=range] { width: 100%; min-height: 40px; accent-color: #C9962F; }
+.sr-pref { font: 600 1.1rem var(--mono); min-width: 3ch; }
+.sr-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 18px; margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(169, 203, 230, .3); }
+.sr-info div, .sr-info.stats div { padding: 0; background: none; border: 0; box-shadow: none; }
+.sr-info dt { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ceu-txt); }
+.sr-info dd { margin: 2px 0 0; font: 600 1rem var(--mono); color: var(--espuma); }
+.sr-hosts { border: 0; padding: 0; background: none; }
+.sr-hosts legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.sr-hosts .cl-opcoes { flex-wrap: wrap; }
+.sr-host.certo { outline: 2px solid #3E7F5E; border-radius: 8px; }
+.sr-host.errado { outline: 2px solid #B2533F; border-radius: 8px; }
+.mono { font-family: var(--mono); }
+.bancada-rotas .rota-trilha { font: 500 .95rem var(--mono); margin: 10px 0; color: var(--grafite); }
+.bancada-rotas .b-rota.forte { stroke-opacity: .85; stroke-width: 5; }
+.b-enlace.fora .b-linha { stroke: #E07A6A; stroke-dasharray: 4 6; stroke-width: 2; }
+.chip-voltar { background: transparent; border-style: dashed; }
+@media (max-width: 560px) { .sr-controle { grid-template-columns: 1fr auto; } .sr-controle label { grid-column: 1 / -1; } .sr-dec { font-size: 1.2rem; } }
+
+/* =====================================================================
+   Carta náutica: nada de cartões quadrados soltos no papel quadriculado.
+   O fundo é uma carta de navegação (curvas de profundidade e meridianos); os mundos ficam no mar escuro,
+   como no mapa da ementa; as missões são boias numa rota; as insígnias, medalhas sem moldura.
+   ===================================================================== */
+body {
+  background-color: #EDF2F0;
+  background-image:
+    repeating-radial-gradient(ellipse 620px 380px at 8% 115%, transparent 0 34px, rgba(35, 76, 102, .07) 34px 35px),
+    repeating-radial-gradient(ellipse 520px 340px at 102% 40%, transparent 0 30px, rgba(35, 76, 102, .06) 30px 31px),
+    linear-gradient(rgba(35, 76, 102, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(35, 76, 102, .05) 1px, transparent 1px);
+  background-size: auto, auto, 140px 140px, 140px 140px;
+}
+body::before { background: radial-gradient(1100px 700px at 50% 0%, rgba(255, 255, 255, .55), rgba(237, 242, 240, 0) 70%); }
+h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible, h1[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+/* o mar continua do topo até o fim dos mundos */
+.faixa-mar { position: relative; }
+.faixa-mar::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--oceano-2); }
+.envelope.faixa-mar { padding-top: 2px; padding-bottom: 2px; }
+.jornada-mapa.faixa-mar { margin-top: 0; padding-top: 30px; padding-bottom: 56px; }
+.jornada-mapa.faixa-mar::before { background:
+  radial-gradient(700px 420px at 85% 30%, rgba(103, 156, 196, .16), transparent 70%),
+  radial-gradient(600px 400px at 10% 75%, rgba(108, 168, 167, .12), transparent 70%),
+  linear-gradient(180deg, var(--oceano-2), var(--oceano) 45%, var(--mar)); }
+.jornada-mapa.faixa-mar::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: -13px; height: 14px;
+  background: radial-gradient(circle at 50% 0, var(--mar) 12px, transparent 12.5px) 0 0 / 28px 14px repeat-x; }
+.faixa-mar .revisao-cartao { background: rgba(242, 244, 239, .97); border: 1px solid rgba(242, 244, 239, .5); border-left: 0; border-radius: 18px; box-shadow: 0 24px 50px rgba(0, 0, 0, .28); margin: 4px 0 0; position: relative; overflow: hidden; }
+.faixa-mar .revisao-cartao::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(180deg, var(--sol) 0 10px, transparent 10px 18px); opacity: .9; }
+.jornada-mapa.faixa-mar > h2 { color: var(--espuma); }
+.jornada-mapa.faixa-mar .mapa-lead { color: var(--ceu-txt); }
+
+.ato { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; margin: 26px 0 38px; }
+.ato-cab { border-radius: 20px; overflow: hidden; background: var(--mar); box-shadow: 0 18px 40px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(242, 244, 239, .06); }
+.mundos { padding: 22px 6px 0; gap: 26px 34px; }
+.mundo { background: none; border: 0; box-shadow: none; padding: 0; color: var(--espuma); position: relative; }
+.mundo + .mundo::before { content: ""; position: absolute; left: -18px; top: 8px; bottom: 8px; border-left: 1px dashed rgba(169, 203, 230, .22); }
+.mundo-cab h3 { color: var(--espuma); font-size: 1.25rem; }
+.mundo-tema, .mundo .em-breve { color: var(--ceu-txt); }
+.selo-mundo { width: 64px; height: 64px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); }
+.selo-mundo .raso { fill: rgba(108, 168, 167, .2); stroke: rgba(169, 203, 230, .45); }
+.selo-mundo .base { fill: #0E2231; }
+.selo-mundo .face { fill: var(--espuma); stroke: rgba(242, 244, 239, .9); }
+.mundo-futuro .selo-mundo .face { stroke: rgba(169, 203, 230, .6); }
+.mundo-futuro .selo-mundo .num { fill: var(--ceu-txt); }
+.mundo-futuro .selo-mundo { filter: none; }
+.selo-mundo.completo .face { fill: var(--oceano); }
+
+/* as missões são boias numa rota pontilhada */
+.trilha-missoes { position: relative; gap: 4px; margin-top: 10px; }
+.trilha-missoes::before { content: ""; position: absolute; left: 30px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(229, 187, 87, .45); }
+.missao-link { background: transparent; border: 1.5px solid transparent; color: var(--espuma); border-radius: 14px; padding: 9px 12px 9px 15px; transition: background .2s, border-color .2s; }
+.missao-link b { color: var(--espuma); }
+.missao-link .ml-status { color: var(--ceu-txt); }
+.missao-link:hover:not(.travada) { background: rgba(242, 244, 239, .07); border-color: rgba(229, 187, 87, .5); }
+.missao-link .no-icone { position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--oceano); }
+.missao-link.travada { opacity: 1; border-style: solid; }
+.missao-link.travada b, .missao-link.travada .ml-status { color: #9FB6C7; }
+.missao-link.travada .no-icone { background: #3A5A72; color: var(--espuma); }
+.missao-link.concluida { background: transparent; border-color: transparent; }
+.missao-link.concluida .ml-status { color: var(--sol-claro); }
+.missao-link.atual { background: rgba(229, 187, 87, .12); border-color: var(--sol); box-shadow: 0 0 0 4px rgba(229, 187, 87, .12); }
+.missao-link.atual .no-icone { animation: boia 2.4s ease-in-out infinite; }
+.missao-link.pulada .ml-status { color: var(--sol-claro); }
+@keyframes boia { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(8deg); } }
+
+/* insígnias: medalhas soltas na carta, sem moldura */
+.conq-lista { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; }
+.conq { background: none; border: 0; box-shadow: none; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px; gap: 4px; }
+.conq .selo-svg { width: 76px; height: 76px; margin-bottom: 4px; filter: drop-shadow(0 6px 10px rgba(20, 43, 58, .18)); }
+.conq:not(.ganha) .selo-svg { opacity: .55; filter: grayscale(.6); }
+.conq-prog { justify-content: center; }
+
+/* "como funciona" vira uma página do diário de bordo, sem caixa */
+.como-funciona.cartao { background: none; border: 0; box-shadow: none; border-top: 1.5px dashed rgba(35, 76, 102, .3); border-bottom: 1.5px dashed rgba(35, 76, 102, .3); border-radius: 0; padding: 14px 4px; }
+.projeto-cartao.cartao { border: 0; border-radius: 20px; background: linear-gradient(160deg, #FFFDF6, #F7EFD9); box-shadow: 0 18px 40px -24px rgba(20, 43, 58, .5); position: relative; overflow: hidden; }
+
+/* ---------- tela focada: o voo da Tern é a barra de progresso ---------- */
+.foco-barra { position: static; height: auto; background: none; }
+.foco-mar { position: sticky; top: 62px; z-index: 29; height: 64px; background: var(--mar); overflow: hidden; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .5); }
+.foco-mar .vinheta { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; }
+.foco-mar .vinheta > :not(.v-mar):not(.v-onda) { display: none; }
+.licao-cena { position: relative; margin: 26px 0 0; height: 170px; border-radius: 24px; overflow: hidden; background: var(--mar); box-shadow: 0 22px 44px -26px rgba(20, 43, 58, .6); }
+.licao-cena .vinheta { position: absolute; inset: 0; width: 100%; height: 100%; }
+.licao-cena .tern-viva { position: absolute; width: 130px; max-width: none; left: 50%; top: 18px; margin-left: -65px; animation: plana 3.2s ease-in-out infinite; }
+.licao-cena .pacote-voo { position: absolute; left: calc(50% + 46px); top: 92px; width: 14px; height: 14px; background: var(--sol); transform: rotate(45deg); box-shadow: 0 0 12px rgba(229, 187, 87, .7); animation: plana 3.2s ease-in-out infinite; }
+.foco-rota { position: absolute; left: max(40px, calc((100vw - 860px) / 2 + 40px)); right: max(40px, calc((100vw - 860px) / 2 + 40px)); top: 36px; height: 0; }
+.foco-rota .foco-barra { position: absolute; left: 0; right: 0; top: -2px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(242, 244, 239, .35) 0 6px, transparent 6px 12px); }
+.foco-rota .foco-barra-int { height: 100%; background: var(--sol); border-radius: 2px; box-shadow: 0 0 10px rgba(229, 187, 87, .6); }
+.foco-ilha { position: absolute; top: -9px; width: 18px; height: 18px; background: var(--espuma); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.foco-ilha.ini { left: -24px; }
+.foco-ilha.fim { right: -24px; background: var(--sol); }
+.foco-voo { position: absolute; top: -32px; left: 0; width: 0; transition: left .9s cubic-bezier(.4, .1, .2, 1); }
+.foco-voo .foco-ave { width: 52px; max-width: none; height: auto; transform: translateX(-26px); filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); }
+.foco-conteudo { padding-top: 30px; }
+.kicker-foco { background: var(--oceano); color: var(--espuma); }
+
+/* a fala é um balão com bico, a personagem maior ao lado */
+.fala { grid-template-columns: 84px 1fr; gap: 18px; }
+.fala .retrato, .fala .retrato-vivo { width: 84px; height: 84px; }
+.fala-balao { border: 0; border-radius: 22px; box-shadow: 0 1px 0 rgba(20, 43, 58, .06), 0 18px 40px -22px rgba(20, 43, 58, .5); padding: 18px 22px; }
+.fala-balao::before { content: ""; position: absolute; left: -11px; top: 26px; width: 22px; height: 22px; background: #fff; transform: rotate(45deg); border-radius: 3px; }
+.fala-quem { color: var(--ardosia-txt); }
+
+/* bancada, termo e previsão: folhas da carta, cantos largos, sem contorno duro */
+.bancada-area, .bancada-corpo, .termo, .caderno { border: 0; border-radius: 22px; box-shadow: 0 1px 0 rgba(20, 43, 58, .05), 0 22px 44px -26px rgba(20, 43, 58, .45); }
+.bancada-area { position: relative; overflow: hidden; padding-top: 30px; }
+.bancada-area::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--oceano) 0 14px, var(--ceu) 14px 18px, var(--oceano) 18px 32px, var(--sol) 32px 36px); opacity: .9; }
+.bancada-corpo { box-shadow: inset 0 0 0 1px var(--linha); }
+.termo { border-top: 0; position: relative; overflow: hidden; }
+.termo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--sol), var(--recife)); }
+.previsao { border-radius: 22px; border-width: 2px; }
+.conclusao { border-left: 0; border-radius: 16px; background: rgba(108, 168, 167, .16); position: relative; padding-left: 42px; }
+.conclusao::before { content: ""; position: absolute; left: 14px; top: 14px; width: 14px; height: 14px; background: var(--recife-txt); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.opcao { border-radius: 16px; border-color: rgba(20, 43, 58, .16); box-shadow: 0 8px 18px -16px rgba(20, 43, 58, .5); }
+.retorno { border-radius: 18px; border: 0; }
+.retorno-ok { box-shadow: inset 0 0 0 1.5px rgba(45, 103, 102, .35); }
+.retorno-nao { box-shadow: inset 0 0 0 1.5px rgba(155, 59, 46, .3); }
+.retorno-aviso { box-shadow: inset 0 0 0 1.5px rgba(201, 150, 47, .4); }
+.foco-rodape { background: rgba(255, 255, 255, .94); backdrop-filter: blur(6px); }
+@media (max-width: 560px) {
+  .fala { grid-template-columns: 56px 1fr; gap: 12px; }
+  .fala .retrato, .fala .retrato-vivo { width: 56px; height: 56px; }
+  .fala-balao::before { top: 18px; }
+  .foco-rota { left: 34px; right: 34px; }
+  .mundo + .mundo::before { display: none; }
+}
+html.sem-movimento .foco-voo { transition: none; }
+@media (forced-colors: active) { .foco-ilha, .foco-rota .foco-barra-int { forced-color-adjust: none; } }

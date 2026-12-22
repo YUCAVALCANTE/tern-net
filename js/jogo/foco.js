@@ -2,10 +2,15 @@
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
+import { ternAnimada } from './mascote.js';
+import { vinhetaAto } from './arquipelago.js';
 
-export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
+export function abrirFoco(raiz, { trilha, contador, fechar = '#/', ato = 0 }) {
   document.body.classList.add('em-foco');
+  // a barra de progresso é a rota da Tern: um mar do ato, uma linha pontilhada de ilha a ilha e ela voando por cima
   const barra = h('div', { class: 'foco-barra-int' });
+  const ave = ternAnimada({ tamanho: 'mini', classe: 'foco-ave' });
+  const voo = h('div', { class: 'foco-voo', 'aria-hidden': 'true' }, ave.el);
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
   const cont = h('p', { class: 'foco-contador' }, contador || '');
@@ -15,15 +20,23 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
       h('a', { class: 'voltar-cf foco-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('p', { class: 'foco-trilha' }, h('b', {}, 'Tern.net'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
       cont),
-    h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
+    h('div', { class: `foco-mar foco-mar-${Math.max(0, ato)}` }, vinhetaAto(Math.max(0, ato)),
+      h('div', { class: 'foco-rota' },
+        h('span', { class: 'foco-ilha ini', 'aria-hidden': 'true' }), h('span', { class: 'foco-ilha fim', 'aria-hidden': 'true' }),
+        h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
+        voo)),
     h('div', { class: 'foco-conteudo' }, corpo),
     h('footer', { class: 'foco-rodape' }, rodape)));
   const caixaBarra = barra.parentElement;
+  let ultimo = 0;
   return {
     corpo, rodape,
     progresso(frac) {
       const p = Math.max(0, Math.min(1, frac));
       barra.style.width = `${(p * 100).toFixed(1)}%`;
+      voo.style.left = `${(p * 100).toFixed(1)}%`;
+      if (p > ultimo) ave.reagir('feliz', 900);
+      ultimo = p;
       caixaBarra.setAttribute('aria-valuenow', String(Math.round(p * 100)));
     },
     contador(txt) { cont.textContent = txt; },
