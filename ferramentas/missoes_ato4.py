@@ -109,8 +109,8 @@ servidor_cai = {
     "seo": {"slug": "redundancia-servidores-n-mais-1", "titulo": P("Redundância de servidores e N+1: aula grátis com balanceador e falhas", "Server redundancy and N+1: free lesson with a load balancer and failures"),
             "descricao": P("Veja o que acontece quando um servidor cai atrás do balanceador, para que serve a checagem de saúde e como dimensionar com N+1 para aguentar uma falha.",
                            "See what happens when a server fails behind the load balancer, what health checks are for and how to size with N+1 to survive a failure.")},
-    "abertura": P("Às três da tarde, o servidor do Porto apagou. O balanceador continuou mandando pedidos para ele por um tempo, e metade da Vila viu erro. Depois tudo foi para o Farol e para a Vila, que quase não deram conta. O Beacon quer um plano para a próxima vez.",
-                  "At three in the afternoon, the Harbour server went dark. The balancer kept sending requests to it for a while, and half the Village saw errors. Then everything went to the Lighthouse and the Village, which barely coped. Beacon wants a plan for next time."),
+    "abertura": P("Às três da tarde, o servidor do Porto apagou. O balanceador continuou mandando pedidos para ele por um tempo, e parte da Vila viu erro. Depois tudo foi para o Farol e para a Vila, que quase não deram conta. O Beacon quer um plano para a próxima vez.",
+                  "At three in the afternoon, the Harbour server went dark. The balancer kept sending requests to it for a while, and part of the Village saw errors. Then everything went to the Lighthouse and the Village, which barely coped. Beacon wants a plan for next time."),
     "licao": {
         "ideia": [P("O balanceador faz **checagens de saúde**: de tempos em tempos pergunta a cada servidor “você está bem?”. Quem não responde sai da roda até voltar. Sem isso, ele segue mandando pedidos para um servidor morto.",
                     "The balancer runs **health checks**: every so often it asks each server “are you OK?”. Whoever doesn't answer leaves the rotation until it comes back. Without that, it keeps sending requests to a dead server."),
@@ -166,7 +166,7 @@ servidor_cai = {
             "regra": P("N+1: calcule N pela carga (arredondando para cima) e some um reserva.", "N+1: work out N from the load (rounding up) and add a spare."),
         },
         {
-            "pergunta": [P("Lembra do começo da tarde, quando o Porto caiu e metade da Vila viu erro por alguns minutos? O que faltou?", "Remember early afternoon, when the Harbour fell and half the Village saw errors for a few minutes? What was missing?")],
+            "pergunta": [P("Lembra do começo da tarde, quando o Porto caiu e parte da Vila viu erro por alguns minutos? O que faltou?", "Remember early afternoon, when the Harbour fell and part of the Village saw errors for a few minutes? What was missing?")],
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Uma checagem de saúde frequente, para tirar o Porto da roda logo", "A frequent health check, to remove the Harbour from rotation quickly", True, "Isso: o balanceador só soube da queda minutos depois e seguiu mandando pedidos para lá.", "Right: the balancer only learned of the failure minutes later and kept sending requests there."),
                 op("Mais memória no Porto, para ele aguentar os pedidos enquanto está fora", "More memory in the Harbour, so it can hold the requests while it's down", False, "O Porto caiu de vez; memória não mudaria para onde os pedidos iam.", "The Harbour went down entirely; memory wouldn't change where requests went."),
@@ -208,8 +208,8 @@ isolada = {
     "abertura": P("A Baía ficou a manhã inteira sem mural. A Tern voou até lá e encontrou todo mundo culpando todo mundo: o DNS, o Farol, o balanceador. Hoje é dia de juntar tudo o que você aprendeu: achar a falha, entender por que uma só peça isolou a ilha e garantir que não se repita.",
                   "The Bay was without the board all morning. Tern flew there and found everyone blaming everyone: DNS, the Lighthouse, the balancer. Today is the day to put together everything you've learned: find the fault, understand why a single part isolated the island and make sure it doesn't happen again."),
     "licao": {
-        "ideia": [P("Diagnóstico bom é **método**, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência.",
-                    "Good troubleshooting is **method**, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence."),
+        "ideia": [P("Diagnóstico bom é **método**, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência. Ping sem resposta é pista, não prova: confirme testando a porta (curl, nc).",
+                    "Good troubleshooting is **method**, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence. An unanswered ping is a clue, not proof: confirm by testing the port (curl, nc)."),
                   P("Consertar não basta: se uma peça só derrubou a ilha, ela era um **ponto único de falha**. A correção de verdade acrescenta **redundância**, de preferência a mais barata que resolve.",
                     "Fixing isn't enough: if a single part took the island down, it was a **single point of failure**. The real fix adds **redundancy**, preferably the cheapest that does the job.")],
         "termos": [

@@ -24,8 +24,8 @@
  "licao": {
   "ideia": [
    {
-    "pt": "Se você consegue falar com o servidor **pelo IP** mas não **pelo nome**, a rede está boa e o problema é a tradução: **DNS**. Se nem pelo IP responde, o problema é de rede (enlace, rota, endereço).",
-    "en": "If you can reach the server **by IP** but not **by name**, the network is fine and the problem is the translation: **DNS**. If it doesn't answer even by IP, the problem is the network (link, route, address)."
+    "pt": "Se você consegue falar com o servidor **pelo IP** mas não **pelo nome**, a rede está boa e o problema é a tradução: **DNS**. Se nem pelo IP responde, comece pela rede (enlace, rota, endereço).",
+    "en": "If you can reach the server **by IP** but not **by name**, the network is fine and the problem is the translation: **DNS**. If it doesn't answer even by IP, start with the network (link, route, address)."
    },
    {
     "pt": "O **nslookup** (ou dig) pergunta só ao DNS, sem mandar nada ao servidor: mostra que IP o nome está dando. Se ele mostra um IP velho, é **cache** com TTL ainda valendo.",
@@ -39,8 +39,8 @@
      "en": "ping"
     },
     "def": {
-     "pt": "Manda uma mensagem curta e espera o eco: prova que a rota até o destino funciona.",
-     "en": "Sends a short message and waits for the echo: proves the route to the destination works."
+     "pt": "Manda uma mensagem curta e espera o eco. Se volta, a rota até o destino funciona. Se não volta, é só uma pista: o ping pode estar bloqueado.",
+     "en": "Sends a short message and waits for the echo. If it comes back, the route to the destination works. If it doesn't, that's only a clue: ping may be blocked."
     },
     "dia": {
      "pt": "ping 8.8.8.8",
@@ -283,8 +283,8 @@
     }
    ],
    "regra": {
-    "pt": "IP responde e nome não: é DNS. Nem o IP responde: é rede.",
-    "en": "IP answers and name doesn't: it's DNS. Not even the IP answers: it's the network."
+    "pt": "IP responde e nome não: é DNS. Nem o IP responde: comece pela rede. Ping sem resposta é pista, não prova (o ping pode estar bloqueado ou o servidor, desligado): confirme testando a porta com curl ou nc.",
+    "en": "IP answers and name doesn't: it's DNS. Not even the IP answers: start with the network. An unanswered ping is a clue, not proof (ping may be blocked or the server switched off): confirm by testing the port with curl or nc."
    }
   },
   {

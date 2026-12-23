@@ -44,11 +44,11 @@ portas = {
         "exemplo": {
             "contexto": P("A Vila abre o mural: destino **10.0.2.7:443**. O celular escolhe para si uma porta qualquer, 51000.", "The Village opens the board: destination **10.0.2.7:443**. The phone picks itself any port, 51000."),
             "passos": [P("IP 10.0.2.7 leva ao Farol; porta 443 leva ao programa do mural (HTTPS).", "IP 10.0.2.7 leads to the Lighthouse; port 443 leads to the board program (HTTPS)."),
-                       P("A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual aba do navegador pediu.", "The reply goes back to 10.0.3.27:51000: the client's port says which browser tab asked.")],
+                       P("A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual conexão pediu.", "The reply goes back to 10.0.3.27:51000: the client's port says which connection asked.")],
             "bancada": {"tipo": "tabela", "colunas": [P("Lado", "Side"), P("IP", "IP"), P("Porta", "Port")],
                         "linhas": [[P("cliente (Vila)", "client (Village)"), "10.0.3.27", "51000"], [P("servidor (Farol)", "server (Lighthouse)"), "10.0.2.7", "443"]],
                         "legenda": P("Os dois sockets de uma conversa", "The two sockets of a conversation")},
-            "conclusao": P("Duas abas abertas no mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes.", "Two tabs open on the same site are two conversations: same server IP and port, different client ports."),
+            "conclusao": P("Dois programas do mesmo celular falando com o mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes. Já o navegador costuma levar várias abas do mesmo site por uma conexão só (HTTP/2 e HTTP/3).", "Two programs on the same phone talking to the same site are two conversations: same server IP and port, different client ports. A browser, though, usually carries several tabs of the same site over a single connection (HTTP/2 and HTTP/3)."),
         },
         "confira": {
             "pergunta": P("O IP levou o pacote até o servidor. O que decide qual programa recebe?", "IP took the packet to the server. What decides which program receives it?"),
@@ -87,14 +87,14 @@ portas = {
         },
         {
             "quem": "beacon",
-            "pergunta": [P("Três abas da Vila estão abertas no mural ao mesmo tempo. Quantos **sockets diferentes** do lado do cliente o Farol enxerga?", "Three Village tabs are open on the board at the same time. How many **different client-side sockets** does the Lighthouse see?")],
+            "pergunta": [P("Três programas do mesmo computador da Vila (o navegador, o aplicativo do mural e o robô de backup) falam com o mural ao mesmo tempo, cada um com uma conexão. Quantos **sockets diferentes** do lado do cliente o Farol enxerga?", "Three programs on the same Village computer (the browser, the board app and the backup bot) talk to the board at the same time, each with one connection. How many **different client-side sockets** does the Lighthouse see?")],
             "resposta": {"tipo": "numero", "valor": 3, "tol": 0, "casas": 0, "unidade": P("sockets", "sockets"),
                          "pergunta": P("Sockets de cliente diferentes", "Different client sockets"),
-                         "erros": [{"valor": 1, "fb": P("O IP é o mesmo, mas cada aba usa uma porta de cliente diferente.", "The IP is the same, but each tab uses a different client port.")}]},
-            "pistas": [P("O IP da Vila é um só. O que muda entre as abas?", "The Village IP is just one. What changes between tabs?"),
-                       P("Cada conversa precisa ser distinguível para a resposta voltar à aba certa.", "Each conversation must be distinguishable for the reply to return to the right tab."),
+                         "erros": [{"valor": 1, "fb": P("O IP é o mesmo, mas cada conexão usa uma porta de cliente diferente.", "The IP is the same, but each connection uses a different client port.")}]},
+            "pistas": [P("O IP da Vila é um só. O que muda entre as conexões?", "The Village IP is just one. What changes between the connections?"),
+                       P("Cada conversa precisa ser distinguível para a resposta voltar ao programa certo.", "Each conversation must be distinguishable for the reply to return to the right program."),
                        P("Exemplo resolvido: 10.0.3.27:51000, :51001 e :51002 → **3** sockets.", "Worked example: 10.0.3.27:51000, :51001 and :51002 → **3** sockets.")],
-            "regra": P("Cada conversa tem seu próprio par de sockets; a porta do cliente separa as abas.", "Each conversation has its own socket pair; the client port separates the tabs."),
+            "regra": P("Cada conversa tem seu próprio par de sockets; a porta do cliente separa as **conexões**.", "Each conversation has its own socket pair; the client port separates the **connections**."),
         },
     ],
     "transferencia": {
@@ -188,14 +188,14 @@ tcp_udp = {
             "bancada": {"tipo": "classificar", "titulo": P("Qual transporte?", "Which transport?"), "categorias": PROTOS, "itens": [
                 {"texto": P("baixar o mapa do Beacon (um arquivo)", "downloading Beacon's map (a file)"), "certa": "tcp", "fb": P("Arquivo com pedaço faltando é arquivo estragado: TCP.", "A file with a missing piece is a broken file: TCP.")},
                 {"texto": P("chamada de voz entre a Vila e o Porto", "voice call between the Village and the Harbour"), "certa": "udp", "fb": P("Tempo real: atraso dói mais que perda. UDP.", "Real time: delay hurts more than loss. UDP.")},
-                {"texto": P("abrir o mural no navegador", "opening the board in the browser"), "certa": "tcp", "fb": P("Página precisa chegar inteira: TCP.", "A page must arrive whole: TCP.")},
-                {"texto": P("a transmissão ao vivo da regata", "the live stream of the regatta"), "certa": "udp", "fb": P("Ao vivo: melhor pular um quadro do que congelar.", "Live: better to skip a frame than freeze.")},
+                {"texto": P("abrir o mural no navegador", "opening the board in the browser"), "certa": "tcp", "fb": P("Página precisa chegar inteira: TCP. No HTTP/3, a entrega garantida é feita pelo QUIC, em cima do UDP.", "A page must arrive whole: TCP. In HTTP/3, guaranteed delivery is done by QUIC, on top of UDP.")},
+                {"texto": P("o vídeo ao vivo do drone, para quem pilota a regata", "the drone's live video, for whoever is piloting it over the regatta"), "certa": "udp", "fb": P("Quem pilota precisa da imagem de agora: melhor pular um quadro do que congelar.", "The pilot needs the image from right now: better to skip a frame than freeze.")},
                 {"texto": P("transferir o pagamento do porto", "transferring the harbour's payment"), "certa": "tcp", "fb": P("Dinheiro não pode chegar pela metade: TCP.", "Money can't arrive halfway: TCP.")},
             ]},
             "resposta": {"tipo": "meta"},
             "pistas": [P("Pergunte: o que dói mais aqui, faltar ou atrasar?", "Ask: what hurts more here, missing or delayed?"),
-                       P("Tempo real (voz, vídeo ao vivo, jogo) costuma ser UDP.", "Real time (voice, live video, games) is usually UDP."),
-                       P("Exemplo resolvido: mapa, mural e pagamento → TCP; voz e ao vivo → UDP.", "Worked example: map, board and payment → TCP; voice and live → UDP.")],
+                       P("Tempo real (voz, videochamada, jogo) costuma ser UDP.", "Real time (voice, video calls, games) is usually UDP."),
+                       P("Exemplo resolvido: mapa, mural e pagamento → TCP; voz e drone → UDP.", "Worked example: map, board and payment → TCP; voice and drone → UDP.")],
             "regra": P("Precisa chegar inteiro: TCP. Precisa chegar na hora: UDP.", "Must arrive whole: TCP. Must arrive on time: UDP."),
         },
     ],
@@ -261,12 +261,12 @@ requisicao = {
         ],
         "exemplo": {
             "contexto": P("A Vila abre **https://mural.farol.exemplo/mural**, com RTT de 50 ms até o Farol.", "The Village opens **https://mural.farol.exemplo/mural**, with a 50 ms RTT to the Lighthouse."),
-            "passos": [P("DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms sem nenhum dado da página.", "DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms without any page data."),
+            "passos": [P("DNS (1 RTT), TCP (1 RTT), TLS 1.3 (1 RTT; no TLS 1.2 seriam 2): 150 ms sem nenhum dado da página.", "DNS (1 RTT), TCP (1 RTT), TLS 1.3 (1 RTT; TLS 1.2 would take 2): 150 ms without any page data."),
                        P("GET e resposta (1 RTT): o mural chega em ~200 ms.", "GET and response (1 RTT): the board arrives in ~200 ms.")],
             "bancada": {"tipo": "tabela", "colunas": [P("Passo", "Step"), P("Idas e voltas", "Round trips"), P("Acumulado", "Running total")],
                         "linhas": [["DNS", 1, "50 ms"], ["TCP", 1, "100 ms"], ["TLS", 1, "150 ms"], ["GET → 200 OK", 1, "200 ms"]],
                         "legenda": P("Abrir o mural com RTT de 50 ms", "Opening the board with a 50 ms RTT")},
-            "conclusao": P("Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT.", "With DNS cached and the connection reused, the next pages cost only 1 RTT."),
+            "conclusao": P("Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT. Aqui simplificamos: a ida ao DNS vai até o resolvedor, que costuma estar mais perto que o site.", "With DNS cached and the connection reused, the next pages cost only 1 RTT. We simplify here: the DNS trip goes to the resolver, which is usually closer than the site."),
         },
         "confira": {
             "pergunta": P("O site responde “404”. De quem é o erro?", "The site replies “404”. Whose error is it?"),
@@ -355,8 +355,8 @@ cadeado = {
     "abertura": P("No Porto tem um Wi-Fi aberto, e qualquer barco ancorado consegue ouvir o rádio. A Gale quer saber exatamente o que um curioso enxerga quando alguém abre o mural com cadeado, e o que fica escondido.",
                   "The Harbour has an open Wi-Fi, and any anchored boat can listen to the radio. Gale wants to know exactly what a snoop sees when someone opens the board with a padlock, and what stays hidden."),
     "licao": {
-        "ideia": [P("**HTTPS** é HTTP dentro de um túnel **TLS**: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai **cifrado**. Quem está no meio vê que existe conversa, entre quais IPs e com qual nome de site, mas não o que é dito.",
-                    "**HTTPS** is HTTP inside a **TLS** tunnel: the content (pages, passwords, forms, the /mural path) travels **encrypted**. Someone in the middle sees that a conversation exists, between which IPs and with which site name, but not what is said."),
+        "ideia": [P("**HTTPS** é HTTP dentro de um túnel **TLS**: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai **cifrado**. Quem está no meio vê que existe conversa, entre quais IPs e, em geral, com qual nome de site, mas não o que é dito.",
+                    "**HTTPS** is HTTP inside a **TLS** tunnel: the content (pages, passwords, forms, the /mural path) travels **encrypted**. Someone in the middle sees that a conversation exists, between which IPs and, in general, with which site name, but not what is said."),
                   P("O **certificado** prova que o servidor é mesmo dono daquele nome, assinado por uma autoridade em quem o navegador confia. Ele evita que outro se passe pelo site. Mas o cadeado não diz que o site é honesto: um golpista também pode ter cadeado.",
                     "The **certificate** proves the server really owns that name, signed by an authority the browser trusts. It stops someone else pretending to be the site. But the padlock doesn't say the site is honest: a scammer can have a padlock too.")],
         "termos": [
@@ -372,7 +372,7 @@ cadeado = {
             "passos": [P("O curioso vê: o IP de quem pediu, o IP do Farol, o nome mural.farol.exemplo e o volume de dados.", "The snoop sees: the requester's IP, the Lighthouse IP, the name mural.farol.exemplo and the amount of data."),
                        P("Não vê: o caminho /mural, a senha nem o conteúdo da página.", "Doesn't see: the /mural path, the password or the page content.")],
             "bancada": {"tipo": "tabela", "colunas": [P("Informação", "Information"), P("Visível no Wi-Fi?", "Visible on the Wi-Fi?")],
-                        "linhas": [[P("IPs dos dois lados", "IPs on both sides"), P("sim", "yes")], [P("nome do site", "site name"), P("sim", "yes")], [P("caminho /mural", "path /mural"), P("não", "no")], [P("senha e conteúdo", "password and content"), P("não", "no")]],
+                        "linhas": [[P("IPs dos dois lados", "IPs on both sides"), P("sim", "yes")], [P("nome do site", "site name"), P("em geral, sim", "usually, yes")], [P("caminho /mural", "path /mural"), P("não", "no")], [P("senha e conteúdo", "password and content"), P("não", "no")]],
                         "legenda": P("O que o HTTPS esconde", "What HTTPS hides")},
             "conclusao": P("HTTPS protege o conteúdo, não a existência da conversa.", "HTTPS protects the content, not the existence of the conversation."),
         },
@@ -385,13 +385,13 @@ cadeado = {
     "etapas": [
         {
             "pergunta": [P("No Wi-Fi aberto do Porto, alguém abre o mural **com HTTPS** e faz login. Para cada informação: o curioso **vê** ou o HTTPS **esconde**?", "On the Harbour's open Wi-Fi, someone opens the board **with HTTPS** and logs in. For each piece of information: does the snoop **see** it or does HTTPS **hide** it?")],
-            "previsao": {"pergunta": P("Com HTTPS, o nome do site (mural.farol.exemplo) fica…", "With HTTPS, the site name (mural.farol.exemplo) is…"),
+            "previsao": {"pergunta": P("Com HTTPS, o nome do site (mural.farol.exemplo) em geral fica…", "With HTTPS, the site name (mural.farol.exemplo) is usually…"),
                          "opcoes": [P("escondido", "hidden"), P("visível", "visible")], "certa": 1,
-                         "explica": P("O nome aparece na consulta DNS e no começo do TLS. O que o HTTPS esconde é o que vem depois.", "The name shows up in the DNS query and at the start of TLS. What HTTPS hides is what comes after.")},
+                         "explica": P("Em geral, o nome aparece na consulta DNS e no começo do TLS. Só some quando o DNS também é cifrado e o site usa ECH, que cifra o nome no TLS. O que o HTTPS sempre esconde é o que vem depois.", "In general, the name shows up in the DNS query and at the start of TLS. It only disappears when DNS is encrypted too and the site uses ECH, which encrypts the name in TLS. What HTTPS always hides is what comes after.")},
             "bancada": {"tipo": "classificar", "titulo": P("O que o curioso enxerga", "What the snoop sees"), "categorias": VISIVEL, "itens": [
                 {"texto": P("a **senha** digitada", "the typed **password**"), "certa": "esconde", "fb": P("Vai dentro do túnel cifrado.", "It travels inside the encrypted tunnel.")},
                 {"texto": P("o **IP do Farol**", "the **Lighthouse IP**"), "certa": "ve", "fb": P("O IP precisa estar visível para o pacote ser roteado.", "The IP must be visible for the packet to be routed.")},
-                {"texto": P("o **nome** mural.farol.exemplo", "the **name** mural.farol.exemplo"), "certa": "ve", "fb": P("Aparece no DNS e no início do TLS.", "It shows up in DNS and at the start of TLS.")},
+                {"texto": P("o **nome** mural.farol.exemplo", "the **name** mural.farol.exemplo"), "certa": "ve", "fb": P("Em geral aparece no DNS e no início do TLS.", "It usually shows up in DNS and at the start of TLS.")},
                 {"texto": P("o **caminho** /mural/avisos-de-hoje", "the **path** /mural/avisos-de-hoje"), "certa": "esconde", "fb": P("O caminho faz parte do pedido HTTP, que vai cifrado.", "The path is part of the HTTP request, which is encrypted.")},
                 {"texto": P("o **texto** dos avisos", "the notices' **text**"), "certa": "esconde", "fb": P("Conteúdo da página: cifrado.", "Page content: encrypted.")},
             ]},
@@ -399,7 +399,7 @@ cadeado = {
             "pistas": [P("O que os roteadores precisam ler para entregar o pacote fica visível.", "Whatever routers need to read to deliver the packet stays visible."),
                        P("Tudo que é do HTTP (caminho, senha, página) vai no túnel.", "Everything belonging to HTTP (path, password, page) goes in the tunnel."),
                        P("Exemplo resolvido: IP e nome → visíveis; senha, caminho e texto → escondidos.", "Worked example: IP and name → visible; password, path and text → hidden.")],
-            "regra": P("HTTPS esconde o conteúdo e o caminho; IPs e nome do site continuam visíveis.", "HTTPS hides the content and path; IPs and the site name stay visible."),
+            "regra": P("HTTPS esconde o conteúdo e o caminho; os IPs e, em geral, o nome do site continuam visíveis.", "HTTPS hides the content and path; IPs and, in general, the site name stay visible."),
         },
         {
             "quem": "beacon",
@@ -418,7 +418,7 @@ cadeado = {
         "quem": "gale",
         "pergunta": [P("Num café, alguém usa o Wi-Fi público para ver o e-mail com HTTPS. O que o dono do Wi-Fi consegue ver?", "At a café, someone uses the public Wi-Fi to check email over HTTPS. What can the Wi-Fi owner see?")],
         "bancada": {"tipo": "classificar", "titulo": P("O Wi-Fi do café", "The café Wi-Fi"), "categorias": VISIVEL, "itens": [
-            {"texto": P("que a pessoa acessou o site de e-mail", "that the person accessed the email site"), "certa": "ve", "fb": P("O nome do site fica visível.", "The site name stays visible.")},
+            {"texto": P("que a pessoa acessou o site de e-mail", "that the person accessed the email site"), "certa": "ve", "fb": P("O nome do site em geral fica visível.", "The site name usually stays visible.")},
             {"texto": P("o assunto das mensagens", "the subject of the messages"), "certa": "esconde", "fb": P("Conteúdo: cifrado.", "Content: encrypted.")},
             {"texto": P("a hora e quanto foi baixado", "the time and how much was downloaded"), "certa": "ve", "fb": P("Volume e horário não são escondidos.", "Volume and timing aren't hidden.")},
             {"texto": P("a senha do e-mail", "the email password"), "certa": "esconde", "fb": P("Vai no túnel.", "It goes in the tunnel.")},
@@ -434,8 +434,8 @@ cadeado = {
                      op("Que o servidor é dono do nome", "That the server owns the name", True, "Isso.", "Right."),
                      op("Que o site é honesto", "That the site is honest", False, "Golpistas também têm certificado.", "Scammers have certificates too."),
                      op("Que a internet está rápida", "That the internet is fast", False, "Nada a ver com velocidade.", "Nothing to do with speed.")]}}],
-    "diario": P("HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, nome do site, hora e volume continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.",
-                "HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, site name, time and volume stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop."),
+    "diario": P("HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, hora, volume e, em geral, o nome do site continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.",
+                "HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, time, volume and, in general, the site name stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop."),
 }
 
 # ===================================================================================================

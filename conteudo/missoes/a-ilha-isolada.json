@@ -24,8 +24,8 @@
  "licao": {
   "ideia": [
    {
-    "pt": "Diagnóstico bom é **método**, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência.",
-    "en": "Good troubleshooting is **method**, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence."
+    "pt": "Diagnóstico bom é **método**, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência. Ping sem resposta é pista, não prova: confirme testando a porta (curl, nc).",
+    "en": "Good troubleshooting is **method**, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence. An unanswered ping is a clue, not proof: confirm by testing the port (curl, nc)."
    },
    {
     "pt": "Consertar não basta: se uma peça só derrubou a ilha, ela era um **ponto único de falha**. A correção de verdade acrescenta **redundância**, de preferência a mais barata que resolve.",

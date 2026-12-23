@@ -87,8 +87,8 @@
      "en": "IP 10.0.2.7 leads to the Lighthouse; port 443 leads to the board program (HTTPS)."
     },
     {
-     "pt": "A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual aba do navegador pediu.",
-     "en": "The reply goes back to 10.0.3.27:51000: the client's port says which browser tab asked."
+     "pt": "A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual conexão pediu.",
+     "en": "The reply goes back to 10.0.3.27:51000: the client's port says which connection asked."
     }
    ],
    "bancada": {
@@ -131,8 +131,8 @@
     }
    },
    "conclusao": {
-    "pt": "Duas abas abertas no mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes.",
-    "en": "Two tabs open on the same site are two conversations: same server IP and port, different client ports."
+    "pt": "Dois programas do mesmo celular falando com o mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes. Já o navegador costuma levar várias abas do mesmo site por uma conexão só (HTTP/2 e HTTP/3).",
+    "en": "Two programs on the same phone talking to the same site are two conversations: same server IP and port, different client ports. A browser, though, usually carries several tabs of the same site over a single connection (HTTP/2 and HTTP/3)."
    }
   },
   "confira": {
@@ -411,8 +411,8 @@
    "quem": "beacon",
    "pergunta": [
     {
-     "pt": "Três abas da Vila estão abertas no mural ao mesmo tempo. Quantos **sockets diferentes** do lado do cliente o Farol enxerga?",
-     "en": "Three Village tabs are open on the board at the same time. How many **different client-side sockets** does the Lighthouse see?"
+     "pt": "Três programas do mesmo computador da Vila (o navegador, o aplicativo do mural e o robô de backup) falam com o mural ao mesmo tempo, cada um com uma conexão. Quantos **sockets diferentes** do lado do cliente o Farol enxerga?",
+     "en": "Three programs on the same Village computer (the browser, the board app and the backup bot) talk to the board at the same time, each with one connection. How many **different client-side sockets** does the Lighthouse see?"
     }
    ],
    "resposta": {
@@ -432,20 +432,20 @@
      {
       "valor": 1,
       "fb": {
-       "pt": "O IP é o mesmo, mas cada aba usa uma porta de cliente diferente.",
-       "en": "The IP is the same, but each tab uses a different client port."
+       "pt": "O IP é o mesmo, mas cada conexão usa uma porta de cliente diferente.",
+       "en": "The IP is the same, but each connection uses a different client port."
       }
      }
     ]
    },
    "pistas": [
     {
-     "pt": "O IP da Vila é um só. O que muda entre as abas?",
-     "en": "The Village IP is just one. What changes between tabs?"
+     "pt": "O IP da Vila é um só. O que muda entre as conexões?",
+     "en": "The Village IP is just one. What changes between the connections?"
     },
     {
-     "pt": "Cada conversa precisa ser distinguível para a resposta voltar à aba certa.",
-     "en": "Each conversation must be distinguishable for the reply to return to the right tab."
+     "pt": "Cada conversa precisa ser distinguível para a resposta voltar ao programa certo.",
+     "en": "Each conversation must be distinguishable for the reply to return to the right program."
     },
     {
      "pt": "Exemplo resolvido: 10.0.3.27:51000, :51001 e :51002 → **3** sockets.",
@@ -453,8 +453,8 @@
     }
    ],
    "regra": {
-    "pt": "Cada conversa tem seu próprio par de sockets; a porta do cliente separa as abas.",
-    "en": "Each conversation has its own socket pair; the client port separates the tabs."
+    "pt": "Cada conversa tem seu próprio par de sockets; a porta do cliente separa as **conexões**.",
+    "en": "Each conversation has its own socket pair; the client port separates the **connections**."
    }
   }
  ],

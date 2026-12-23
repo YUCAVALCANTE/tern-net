@@ -312,19 +312,19 @@
       },
       "certa": "tcp",
       "fb": {
-       "pt": "Página precisa chegar inteira: TCP.",
-       "en": "A page must arrive whole: TCP."
+       "pt": "Página precisa chegar inteira: TCP. No HTTP/3, a entrega garantida é feita pelo QUIC, em cima do UDP.",
+       "en": "A page must arrive whole: TCP. In HTTP/3, guaranteed delivery is done by QUIC, on top of UDP."
       }
      },
      {
       "texto": {
-       "pt": "a transmissão ao vivo da regata",
-       "en": "the live stream of the regatta"
+       "pt": "o vídeo ao vivo do drone, para quem pilota a regata",
+       "en": "the drone's live video, for whoever is piloting it over the regatta"
       },
       "certa": "udp",
       "fb": {
-       "pt": "Ao vivo: melhor pular um quadro do que congelar.",
-       "en": "Live: better to skip a frame than freeze."
+       "pt": "Quem pilota precisa da imagem de agora: melhor pular um quadro do que congelar.",
+       "en": "The pilot needs the image from right now: better to skip a frame than freeze."
       }
      },
      {
@@ -349,12 +349,12 @@
      "en": "Ask: what hurts more here, missing or delayed?"
     },
     {
-     "pt": "Tempo real (voz, vídeo ao vivo, jogo) costuma ser UDP.",
-     "en": "Real time (voice, live video, games) is usually UDP."
+     "pt": "Tempo real (voz, videochamada, jogo) costuma ser UDP.",
+     "en": "Real time (voice, video calls, games) is usually UDP."
     },
     {
-     "pt": "Exemplo resolvido: mapa, mural e pagamento → TCP; voz e ao vivo → UDP.",
-     "en": "Worked example: map, board and payment → TCP; voice and live → UDP."
+     "pt": "Exemplo resolvido: mapa, mural e pagamento → TCP; voz e drone → UDP.",
+     "en": "Worked example: map, board and payment → TCP; voice and drone → UDP."
     }
    ],
    "regra": {

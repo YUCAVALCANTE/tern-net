@@ -131,7 +131,7 @@
       <p class="regra">Mesma rede: entrega direta. Outra rede: gateway padrão. Faixas privadas (10.x, 172.16–31.x, 192.168.x) se repetem e não andam na internet; o NAT troca o IP privado pelo público do roteador. 127.0.0.1 é o próprio aparelho.</p>
       <ul>
         <li>Destino na mesma rede: entrega direta. Fora dela: entrega ao gateway padrão.</li>
-        <li>Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. O resto é público.</li>
+        <li>Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. Quase todo o resto é público; há outras faixas reservadas, como 169.254.x (aparelho sem DHCP) e 100.64–127.x (CGNAT da operadora).</li>
         <li>NAT: na saída, o roteador troca o IP privado pelo público e guarda a troca para entregar a resposta certa.</li>
         <li>“Parecido” não é “mesma rede”: compare os bits de rede inteiros.</li>
       </ul>

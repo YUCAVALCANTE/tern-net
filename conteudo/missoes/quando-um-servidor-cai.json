@@ -18,8 +18,8 @@
   }
  },
  "abertura": {
-  "pt": "Às três da tarde, o servidor do Porto apagou. O balanceador continuou mandando pedidos para ele por um tempo, e metade da Vila viu erro. Depois tudo foi para o Farol e para a Vila, que quase não deram conta. O Beacon quer um plano para a próxima vez.",
-  "en": "At three in the afternoon, the Harbour server went dark. The balancer kept sending requests to it for a while, and half the Village saw errors. Then everything went to the Lighthouse and the Village, which barely coped. Beacon wants a plan for next time."
+  "pt": "Às três da tarde, o servidor do Porto apagou. O balanceador continuou mandando pedidos para ele por um tempo, e parte da Vila viu erro. Depois tudo foi para o Farol e para a Vila, que quase não deram conta. O Beacon quer um plano para a próxima vez.",
+  "en": "At three in the afternoon, the Harbour server went dark. The balancer kept sending requests to it for a while, and part of the Village saw errors. Then everything went to the Lighthouse and the Village, which barely coped. Beacon wants a plan for next time."
  },
  "licao": {
   "ideia": [
@@ -323,8 +323,8 @@
   {
    "pergunta": [
     {
-     "pt": "Lembra do começo da tarde, quando o Porto caiu e metade da Vila viu erro por alguns minutos? O que faltou?",
-     "en": "Remember early afternoon, when the Harbour fell and half the Village saw errors for a few minutes? What was missing?"
+     "pt": "Lembra do começo da tarde, quando o Porto caiu e parte da Vila viu erro por alguns minutos? O que faltou?",
+     "en": "Remember early afternoon, when the Harbour fell and part of the Village saw errors for a few minutes? What was missing?"
     }
    ],
    "resposta": {

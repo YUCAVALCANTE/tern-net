@@ -119,9 +119,9 @@
       <p>A Vila abre o mural: destino <strong>10.0.2.7:443</strong>. O celular escolhe para si uma porta qualquer, 51000.</p>
       <ol>
         <li>IP 10.0.2.7 leva ao Farol; porta 443 leva ao programa do mural (HTTPS).</li>
-        <li>A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual aba do navegador pediu.</li>
+        <li>A resposta volta para 10.0.3.27:51000: a porta do cliente diz qual conexão pediu.</li>
       </ol>
-      <p class="conclusao">Duas abas abertas no mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes.</p>
+      <p class="conclusao">Dois programas do mesmo celular falando com o mesmo site são duas conversas: mesmo IP e porta do servidor, portas do cliente diferentes. Já o navegador costuma levar várias abas do mesmo site por uma conexão só (HTTP/2 e HTTP/3).</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
@@ -130,7 +130,7 @@
       <ul>
         <li>Portas conhecidas: 80 HTTP, 443 HTTPS, 53 DNS, 22 SSH. O IP acha o aparelho; a porta, o programa.</li>
         <li>TCP abre a conexão com SYN, SYN-ACK, ACK antes de qualquer dado.</li>
-        <li>Cada conversa tem seu próprio par de sockets; a porta do cliente separa as abas.</li>
+        <li>Cada conversa tem seu próprio par de sockets; a porta do cliente separa as <strong>conexões</strong>.</li>
         <li>Firewall trabalha com portas: abrir uma porta é deixar um programa ser alcançado.</li>
       </ul>
     </section>

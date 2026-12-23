@@ -434,8 +434,8 @@
     }
    ],
    "regra": {
-    "pt": "Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. O resto é público.",
-    "en": "Private: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 is the device itself. The rest is public."
+    "pt": "Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. Quase todo o resto é público; há outras faixas reservadas, como 169.254.x (aparelho sem DHCP) e 100.64–127.x (CGNAT da operadora).",
+    "en": "Private: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 is the device itself. Almost everything else is public; other ranges are reserved too, such as 169.254.x (device with no DHCP) and 100.64–127.x (carrier CGNAT)."
    }
   },
   {

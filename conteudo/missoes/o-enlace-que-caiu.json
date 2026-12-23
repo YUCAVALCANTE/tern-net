@@ -43,8 +43,8 @@
      "en": "A route written by hand by whoever runs the network. It doesn't change on its own."
     },
     "dia": {
-     "pt": "O gateway padrão do seu computador é uma rota estática.",
-     "en": "Your computer's default gateway is a static route."
+     "pt": "Num roteador de filial: “tudo que não é daqui vai para a matriz”.",
+     "en": "On a branch router: “anything not local goes to head office”."
     }
    },
    {
@@ -623,8 +623,8 @@
     "en": "Compare: via Brasília straight to Porto Alegre (35) or via Brasília and São Paulo (15 + 14)."
    },
    {
-    "pt": "Exemplo resolvido: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**.",
-    "en": "Worked example: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**."
+    "pt": "Exemplo resolvido: Recife → Brasília (30) → São Paulo (15) → Porto Alegre (14) = **59 ms**.",
+    "en": "Worked example: Recife → Brasília (30) → São Paulo (15) → Porto Alegre (14) = **59 ms**."
    }
   ],
   "regra": {

@@ -197,7 +197,7 @@ duas_redes = {
             "pistas": [P("As faixas privadas: 10.x, 172.16 a 172.31, 192.168.x.", "Private ranges: 10.x, 172.16 to 172.31, 192.168.x."),
                        P("127.0.0.1 nunca sai do aparelho.", "127.0.0.1 never leaves the device."),
                        P("Exemplo resolvido: 192.168…, 10.20… e 172.20… → privados; 8.8.8.8 → público; 127.0.0.1 → especial.", "Worked example: 192.168…, 10.20… and 172.20… → private; 8.8.8.8 → public; 127.0.0.1 → special.")],
-            "regra": P("Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. O resto é público.", "Private: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 is the device itself. The rest is public."),
+            "regra": P("Privados: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 é o próprio aparelho. Quase todo o resto é público; há outras faixas reservadas, como 169.254.x (aparelho sem DHCP) e 100.64–127.x (CGNAT da operadora).", "Private: 10.x, 172.16–31.x, 192.168.x. 127.0.0.1 is the device itself. Almost everything else is public; other ranges are reserved too, such as 169.254.x (device with no DHCP) and 100.64–127.x (carrier CGNAT)."),
         },
         {
             "quem": "gale",
@@ -374,12 +374,12 @@ dns_ou_rede = {
     "abertura": P("“O mural não abre” virou a frase mais ouvida do arquipélago. Às vezes o barco nem sai; às vezes sai, mas ninguém sabe o endereço. A Gale quer que você descubra qual dos dois é, com dois testes só.",
                   "“The board won't open” became the archipelago's most-heard phrase. Sometimes the boat doesn't even leave; sometimes it leaves, but nobody knows the address. Gale wants you to find out which, with just two tests."),
     "licao": {
-        "ideia": [P("Se você consegue falar com o servidor **pelo IP** mas não **pelo nome**, a rede está boa e o problema é a tradução: **DNS**. Se nem pelo IP responde, o problema é de rede (enlace, rota, endereço).",
-                    "If you can reach the server **by IP** but not **by name**, the network is fine and the problem is the translation: **DNS**. If it doesn't answer even by IP, the problem is the network (link, route, address)."),
+        "ideia": [P("Se você consegue falar com o servidor **pelo IP** mas não **pelo nome**, a rede está boa e o problema é a tradução: **DNS**. Se nem pelo IP responde, comece pela rede (enlace, rota, endereço).",
+                    "If you can reach the server **by IP** but not **by name**, the network is fine and the problem is the translation: **DNS**. If it doesn't answer even by IP, start with the network (link, route, address)."),
                   P("O **nslookup** (ou dig) pergunta só ao DNS, sem mandar nada ao servidor: mostra que IP o nome está dando. Se ele mostra um IP velho, é **cache** com TTL ainda valendo.",
                     "**nslookup** (or dig) asks only DNS, without sending anything to the server: it shows which IP the name is giving. If it shows an old IP, it's **cache** with the TTL still valid.")],
         "termos": [
-            termo("ping", "ping", "Manda uma mensagem curta e espera o eco: prova que a rota até o destino funciona.", "Sends a short message and waits for the echo: proves the route to the destination works.",
+            termo("ping", "ping", "Manda uma mensagem curta e espera o eco. Se volta, a rota até o destino funciona. Se não volta, é só uma pista: o ping pode estar bloqueado.", "Sends a short message and waits for the echo. If it comes back, the route to the destination works. If it doesn't, that's only a clue: ping may be blocked.",
                   "ping 8.8.8.8", "ping 8.8.8.8", "", ""),
             termo("nslookup", "nslookup", "Pergunta ao DNS que IP corresponde a um nome, sem falar com o servidor do site.", "Asks DNS which IP matches a name, without talking to the site's server.",
                   "nslookup site.exemplo", "nslookup site.exemplo", "", ""),
@@ -416,7 +416,7 @@ dns_ou_rede = {
             "pistas": [P("Compare o ping pelo IP com o ping pelo nome.", "Compare the ping by IP with the ping by name."),
                        P("Se pelo IP funciona, o que sobra?", "If it works by IP, what's left?"),
                        P("Exemplo resolvido: IP responde, nome não, nslookup falha → problema de DNS.", "Worked example: IP answers, name doesn't, nslookup fails → DNS problem.")],
-            "regra": P("IP responde e nome não: é DNS. Nem o IP responde: é rede.", "IP answers and name doesn't: it's DNS. Not even the IP answers: it's the network."),
+            "regra": P("IP responde e nome não: é DNS. Nem o IP responde: comece pela rede. Ping sem resposta é pista, não prova (o ping pode estar bloqueado ou o servidor, desligado): confirme testando a porta com curl ou nc.", "IP answers and name doesn't: it's DNS. Not even the IP answers: start with the network. An unanswered ping is a clue, not proof (ping may be blocked or the server switched off): confirm by testing the port with curl or nc."),
         },
         {
             "quem": "beacon",
@@ -576,7 +576,7 @@ enlace_caiu = {
                     "The time until every router agrees on the new map is **convergence**. During that time, some packets may be lost. Afterwards, everything flows again, along a sometimes costlier path.")],
         "termos": [
             termo("Rota estática", "Static route", "Rota escrita à mão por quem administra a rede. Não muda sozinha.", "A route written by hand by whoever runs the network. It doesn't change on its own.",
-                  "O gateway padrão do seu computador é uma rota estática.", "Your computer's default gateway is a static route.", "", ""),
+                  "Num roteador de filial: “tudo que não é daqui vai para a matriz”.", "On a branch router: “anything not local goes to head office”.", "", ""),
             termo("Roteamento dinâmico", "Dynamic routing", "Roteadores trocam informações sobre enlaces e custos e recalculam as rotas quando algo muda.", "Routers exchange information about links and costs and recalculate routes when something changes.",
                   "OSPF dentro de uma empresa; BGP entre provedores.", "OSPF inside a company; BGP between providers.", "", ""),
             termo("Convergência", "Convergence", "O tempo até todos os roteadores terem o mesmo mapa atualizado depois de uma mudança.", "The time until all routers have the same updated map after a change.",
@@ -647,7 +647,7 @@ enlace_caiu = {
         "resposta": {"tipo": "meta"},
         "pistas": [P("Sem Salvador–São Paulo, como se chega a São Paulo?", "Without Salvador–São Paulo, how do you reach São Paulo?"),
                    P("Compare: por Brasília direto a Porto Alegre (35) ou por Brasília e São Paulo (15 + 14).", "Compare: via Brasília straight to Porto Alegre (35) or via Brasília and São Paulo (15 + 14)."),
-                   P("Exemplo resolvido: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**.", "Worked example: Recife → Salvador (12) → Brasília (20) → São Paulo (15) → Porto Alegre (14) = **61 ms**.")],
+                   P("Exemplo resolvido: Recife → Brasília (30) → São Paulo (15) → Porto Alegre (14) = **59 ms**.", "Worked example: Recife → Brasília (30) → São Paulo (15) → Porto Alegre (14) = **59 ms**.")],
         "regra": P("Falhou um enlace: recalcule com o que sobrou. O caminho novo pode ter mais saltos e ainda ser o melhor.", "A link failed: recalculate with what's left. The new path may have more hops and still be the best."),
     },
     "revisao": [{"quem": "gale", "pergunta": P("Qual a vantagem do roteamento dinâmico sobre o estático?", "What's the advantage of dynamic over static routing?"),
