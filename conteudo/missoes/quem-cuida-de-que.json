@@ -39,8 +39,8 @@
      "en": "Ping"
     },
     "def": {
-     "pt": "Um teste que manda uma mensagem curta a um endereço IP e espera a resposta: mostra se a rede chega até lá.",
-     "en": "A test that sends a short message to an IP address and waits for the reply: it shows whether the network reaches it."
+     "pt": "Um teste que manda uma mensagem curta a um endereço IP e espera a resposta. Se ela volta, a rede chega até lá. Se não volta, é pista, não prova: há servidores que bloqueiam o ping. Confirme testando a porta (curl, nc).",
+     "en": "A test that sends a short message to an IP address and waits for the reply. If it comes back, the network reaches it. If it doesn't, that's a clue, not proof: some servers block ping. Confirm by testing the port (curl, nc)."
     },
     "dia": {
      "pt": "Como bater na porta para ver se tem alguém.",

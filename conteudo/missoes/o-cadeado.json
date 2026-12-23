@@ -24,8 +24,8 @@
  "licao": {
   "ideia": [
    {
-    "pt": "**HTTPS** é HTTP dentro de um túnel **TLS**: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai **cifrado**. Quem está no meio vê que existe conversa, entre quais IPs e com qual nome de site, mas não o que é dito.",
-    "en": "**HTTPS** is HTTP inside a **TLS** tunnel: the content (pages, passwords, forms, the /mural path) travels **encrypted**. Someone in the middle sees that a conversation exists, between which IPs and with which site name, but not what is said."
+    "pt": "**HTTPS** é HTTP dentro de um túnel **TLS**: o conteúdo (páginas, senhas, formulários, o caminho /mural) vai **cifrado**. Quem está no meio vê que existe conversa, entre quais IPs e, em geral, com qual nome de site, mas não o que é dito.",
+    "en": "**HTTPS** is HTTP inside a **TLS** tunnel: the content (pages, passwords, forms, the /mural path) travels **encrypted**. Someone in the middle sees that a conversation exists, between which IPs and, in general, with which site name, but not what is said."
    },
    {
     "pt": "O **certificado** prova que o servidor é mesmo dono daquele nome, assinado por uma autoridade em quem o navegador confia. Ele evita que outro se passe pelo site. Mas o cadeado não diz que o site é honesto: um golpista também pode ter cadeado.",
@@ -112,8 +112,8 @@
        "en": "site name"
       },
       {
-       "pt": "sim",
-       "en": "yes"
+       "pt": "em geral, sim",
+       "en": "usually, yes"
       }
      ],
      [
@@ -188,8 +188,8 @@
    ],
    "previsao": {
     "pergunta": {
-     "pt": "Com HTTPS, o nome do site (mural.farol.exemplo) fica…",
-     "en": "With HTTPS, the site name (mural.farol.exemplo) is…"
+     "pt": "Com HTTPS, o nome do site (mural.farol.exemplo) em geral fica…",
+     "en": "With HTTPS, the site name (mural.farol.exemplo) is usually…"
     },
     "opcoes": [
      {
@@ -203,8 +203,8 @@
     ],
     "certa": 1,
     "explica": {
-     "pt": "O nome aparece na consulta DNS e no começo do TLS. O que o HTTPS esconde é o que vem depois.",
-     "en": "The name shows up in the DNS query and at the start of TLS. What HTTPS hides is what comes after."
+     "pt": "Em geral, o nome aparece na consulta DNS e no começo do TLS. Só some quando o DNS também é cifrado e o site usa ECH, que cifra o nome no TLS. O que o HTTPS sempre esconde é o que vem depois.",
+     "en": "In general, the name shows up in the DNS query and at the start of TLS. It only disappears when DNS is encrypted too and the site uses ECH, which encrypts the name in TLS. What HTTPS always hides is what comes after."
     }
    },
    "bancada": {
@@ -259,8 +259,8 @@
       },
       "certa": "ve",
       "fb": {
-       "pt": "Aparece no DNS e no início do TLS.",
-       "en": "It shows up in DNS and at the start of TLS."
+       "pt": "Em geral aparece no DNS e no início do TLS.",
+       "en": "It usually shows up in DNS and at the start of TLS."
       }
      },
      {
@@ -305,8 +305,8 @@
     }
    ],
    "regra": {
-    "pt": "HTTPS esconde o conteúdo e o caminho; IPs e nome do site continuam visíveis.",
-    "en": "HTTPS hides the content and path; IPs and the site name stay visible."
+    "pt": "HTTPS esconde o conteúdo e o caminho; os IPs e, em geral, o nome do site continuam visíveis.",
+    "en": "HTTPS hides the content and path; IPs and, in general, the site name stay visible."
    }
   },
   {
@@ -413,8 +413,8 @@
      },
      "certa": "ve",
      "fb": {
-      "pt": "O nome do site fica visível.",
-      "en": "The site name stays visible."
+      "pt": "O nome do site em geral fica visível.",
+      "en": "The site name usually stays visible."
      }
     },
     {
@@ -522,7 +522,7 @@
   }
  ],
  "diario": {
-  "pt": "HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, nome do site, hora e volume continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.",
-  "en": "HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, site name, time and volume stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop."
+  "pt": "HTTPS = HTTP dentro do TLS: esconde conteúdo, senhas e caminho; IPs, hora, volume e, em geral, o nome do site continuam visíveis. O certificado prova a posse do nome, não a honestidade. Aviso de certificado: pare.",
+  "en": "HTTPS = HTTP inside TLS: hides content, passwords and path; IPs, time, volume and, in general, the site name stay visible. The certificate proves ownership of the name, not honesty. Certificate warning: stop."
  }
 }

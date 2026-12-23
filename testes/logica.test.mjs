@@ -49,3 +49,25 @@ test('números em PT e EN', () => {
   assert.equal(M.conferirNumero('10', { valor: 10, tol: 0 }).ok, true);
   assert.equal(M.conferirNumero('20', { valor: 10, tol: 0, erros: [{ valor: 20 }] }).motivo, 'conhecido');
 });
+
+test('o exemplo resolvido das bancadas de rota é o caminho que a bancada aceita', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const pasta = new URL('../conteudo/missoes/', import.meta.url);
+  let vistas = 0;
+  for (const arquivo of readdirSync(pasta)) {
+    const missao = JSON.parse(readFileSync(new URL(arquivo, pasta), 'utf8'));
+    for (const passo of [...missao.etapas, missao.transferencia]) {
+      const b = passo.bancada;
+      if (b?.tipo !== 'rotas') continue;
+      const melhor = M.menorCaminho(b.de, b.para, b.nos.map(n => n.id), b.enlaces.filter(e => !e.fora));
+      for (const idioma of ['pt', 'en']) {
+        const dica = passo.pistas.at(-1)[idioma];
+        assert.ok(dica.includes(`**${melhor.custo}`), `${arquivo} (${idioma}): custo ${melhor.custo} não está em "${dica}"`);
+        const onde = melhor.caminho.map(id => { const n = b.nos.find(x => x.id === id).nome; return dica.indexOf(n[idioma] ?? n); });
+        assert.ok(onde.every((p, i) => p >= 0 && (!i || p > onde[i - 1])), `${arquivo} (${idioma}): rota ${melhor.caminho} não está em "${dica}"`);
+      }
+      vistas++;
+    }
+  }
+  assert.ok(vistas >= 3, `só ${vistas} bancadas de rota encontradas`);
+});

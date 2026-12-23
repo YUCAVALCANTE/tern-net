@@ -118,10 +118,10 @@
       <h2 id="t-ex">Exemplo resolvido</h2>
       <p>A Vila abre <strong>https://mural.farol.exemplo/mural</strong>, com RTT de 50 ms até o Farol.</p>
       <ol>
-        <li>DNS (1 RTT), TCP (1 RTT), TLS (1 RTT): 150 ms sem nenhum dado da página.</li>
+        <li>DNS (1 RTT), TCP (1 RTT), TLS 1.3 (1 RTT; no TLS 1.2 seriam 2): 150 ms sem nenhum dado da página.</li>
         <li>GET e resposta (1 RTT): o mural chega em ~200 ms.</li>
       </ol>
-      <p class="conclusao">Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT.</p>
+      <p class="conclusao">Com o DNS no cache e a conexão reaproveitada, as próximas páginas custam só 1 RTT. Aqui simplificamos: a ida ao DNS vai até o resolvedor, que costuma estar mais perto que o site.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">

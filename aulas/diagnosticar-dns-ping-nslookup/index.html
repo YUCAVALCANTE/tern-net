@@ -100,14 +100,14 @@
 
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
-      <p>Se você consegue falar com o servidor <strong>pelo IP</strong> mas não <strong>pelo nome</strong>, a rede está boa e o problema é a tradução: <strong>DNS</strong>. Se nem pelo IP responde, o problema é de rede (enlace, rota, endereço).</p>
+      <p>Se você consegue falar com o servidor <strong>pelo IP</strong> mas não <strong>pelo nome</strong>, a rede está boa e o problema é a tradução: <strong>DNS</strong>. Se nem pelo IP responde, comece pela rede (enlace, rota, endereço).</p>
       <p>O <strong>nslookup</strong> (ou dig) pergunta só ao DNS, sem mandar nada ao servidor: mostra que IP o nome está dando. Se ele mostra um IP velho, é <strong>cache</strong> com TTL ainda valendo.</p>
     </section>
 
     <section aria-labelledby="t-termos">
       <h2 id="t-termos">Palavras desta aula</h2>
       <dl class="termos">
-        <div class="termo"><dt>ping</dt><dd><p>Manda uma mensagem curta e espera o eco: prova que a rota até o destino funciona.</p><p class="ex"><span>No dia a dia:</span> ping 8.8.8.8</p></dd></div>
+        <div class="termo"><dt>ping</dt><dd><p>Manda uma mensagem curta e espera o eco. Se volta, a rota até o destino funciona. Se não volta, é só uma pista: o ping pode estar bloqueado.</p><p class="ex"><span>No dia a dia:</span> ping 8.8.8.8</p></dd></div>
         <div class="termo"><dt>nslookup</dt><dd><p>Pergunta ao DNS que IP corresponde a um nome, sem falar com o servidor do site.</p><p class="ex"><span>No dia a dia:</span> nslookup site.exemplo</p></dd></div>
       </dl>
     </section>
@@ -126,7 +126,7 @@
       <h2 id="t-diario">Para levar no diário de bordo</h2>
       <p class="regra">Teste pelo IP e pelo nome. IP ok e nome não: DNS. Nem o IP: rede. O nslookup pergunta só ao DNS. Mudança de DNS demora o TTL antigo para chegar a todos.</p>
       <ul>
-        <li>IP responde e nome não: é DNS. Nem o IP responde: é rede.</li>
+        <li>IP responde e nome não: é DNS. Nem o IP responde: comece pela rede. Ping sem resposta é pista, não prova (o ping pode estar bloqueado ou o servidor, desligado): confirme testando a porta com curl ou nc.</li>
         <li>Mudança de DNS chega a todos só depois do TTL antigo vencer: baixe o TTL antes de trocar de servidor.</li>
         <li>“É DNS” só quando o IP responde e o nome não. Se o DNS dá o IP e o IP não responde, procure na rede.</li>
       </ul>
@@ -142,7 +142,7 @@
       <summary>In English: How to tell whether it&#x27;s DNS or the network: free lesson with ping and nslookup</summary>
       <div>
         <p>Learn to separate a DNS failure from a network failure with ping by IP, ping by name and nslookup, and why an IP change takes time to reach everyone.</p>
-        <p>If you can reach the server <strong>by IP</strong> but not <strong>by name</strong>, the network is fine and the problem is the translation: <strong>DNS</strong>. If it doesn&#x27;t answer even by IP, the problem is the network (link, route, address).</p>
+        <p>If you can reach the server <strong>by IP</strong> but not <strong>by name</strong>, the network is fine and the problem is the translation: <strong>DNS</strong>. If it doesn&#x27;t answer even by IP, start with the network (link, route, address).</p>
         <p><strong>nslookup</strong> (or dig) asks only DNS, without sending anything to the server: it shows which IP the name is giving. If it shows an old IP, it&#x27;s <strong>cache</strong> with the TTL still valid.</p>
         <p class="regra">Test by IP and by name. IP ok but name not: DNS. Not even the IP: network. nslookup asks only DNS. A DNS change takes the old TTL to reach everyone.</p>
         <p><a href="../../#/licao/dns-ou-rede">Practise it in the game</a></p>

@@ -100,7 +100,7 @@
 
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
-      <p>Diagnóstico bom é <strong>método</strong>, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência.</p>
+      <p>Diagnóstico bom é <strong>método</strong>, não palpite: teste de baixo para cima (enlace, gateway, rota, nome, serviço) e pare na primeira camada que falha. Ela aponta o defeito; o resto falha por consequência. Ping sem resposta é pista, não prova: confirme testando a porta (curl, nc).</p>
       <p>Consertar não basta: se uma peça só derrubou a ilha, ela era um <strong>ponto único de falha</strong>. A correção de verdade acrescenta <strong>redundância</strong>, de preferência a mais barata que resolve.</p>
     </section>
 
@@ -142,7 +142,7 @@
       <summary>In English: Network troubleshooting and redundancy: free lesson combining layers, routes and links</summary>
       <div>
         <p>Troubleshoot an island with no network by testing bottom-up, find the single point of failure and add the link that gives redundancy at minimum cost.</p>
-        <p>Good troubleshooting is <strong>method</strong>, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence.</p>
+        <p>Good troubleshooting is <strong>method</strong>, not guesswork: test bottom-up (link, gateway, route, name, service) and stop at the first layer that fails. It points to the fault; the rest fails as a consequence. An unanswered ping is a clue, not proof: confirm by testing the port (curl, nc).</p>
         <p>Fixing isn&#x27;t enough: if a single part took the island down, it was a <strong>single point of failure</strong>. The real fix adds <strong>redundancy</strong>, preferably the cheapest that does the job.</p>
         <p class="regra">Troubleshooting: bottom-up, to the first failure (traceroute shows where the route stops). Fixing is half of it: remove the single point of failure by closing a ring, with the link that protects most for the least.</p>
         <p><a href="../../#/licao/a-ilha-isolada">Practise it in the game</a></p>
