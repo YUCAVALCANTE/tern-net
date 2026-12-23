@@ -155,8 +155,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, cadeado é selo de confiança",
-      "en": "Yes, a padlock is a seal of trust"
+      "pt": "Sim: o cadeado é um selo que só vai para sites já conferidos",
+      "en": "Yes: a padlock is a seal that's only given to sites that have been checked"
      },
      "ok": false,
      "fb": {
@@ -344,8 +344,8 @@
      },
      {
       "texto": {
-       "pt": "Trocar para http:// para sumir o aviso",
-       "en": "Switch to http:// to make the warning go away"
+       "pt": "Trocar para http:// na barra, para o aviso sumir, e seguir",
+       "en": "Switch to http:// in the bar, so the warning goes away, and carry on"
       },
       "ok": false,
       "fb": {

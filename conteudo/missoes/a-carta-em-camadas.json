@@ -164,8 +164,8 @@
     },
     {
      "texto": {
-      "pt": "Transporte",
-      "en": "Transport"
+      "pt": "Transporte (TCP ou UDP)",
+      "en": "Transport (TCP or UDP)"
      },
      "ok": false,
      "fb": {
@@ -329,8 +329,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Só o quadro: o endereço do enlace basta",
-       "en": "Just the frame: the link address is enough"
+       "pt": "Só o quadro: o endereço do enlace já basta para chegar a qualquer rede",
+       "en": "Just the frame: the link address is enough to reach any network at all"
       },
       "ok": false,
       "fb": {
@@ -660,8 +660,8 @@
      },
      {
       "texto": {
-       "pt": "Não: um é para Wi-Fi e o outro para cabo",
-       "en": "No: one is for Wi-Fi and the other for cable"
+       "pt": "Não: um serve para redes Wi-Fi e o outro só para redes com cabo",
+       "en": "No: one is meant for Wi-Fi networks and the other only for cabled ones"
       },
       "ok": false,
       "fb": {

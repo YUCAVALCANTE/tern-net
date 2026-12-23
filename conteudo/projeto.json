@@ -426,8 +426,8 @@
      },
      {
       "texto": {
-       "pt": "Tanto faz, a rede é que precisa de redundância",
-       "en": "Doesn't matter, it's the network that needs redundancy"
+       "pt": "Tanto faz: a rede é que precisa de redundância, o servidor não",
+       "en": "It doesn't matter: it's the network that needs redundancy, not the server"
       },
       "ok": false,
       "fb": {
@@ -563,8 +563,8 @@
      },
      {
       "texto": {
-       "pt": "HTTP na porta 80, que é mais rápido",
-       "en": "HTTP on port 80, which is faster"
+       "pt": "HTTP na porta 80, que é mais rápido e não precisa de certificado",
+       "en": "HTTP on port 80, which is faster and doesn't need a certificate"
       },
       "ok": false,
       "fb": {

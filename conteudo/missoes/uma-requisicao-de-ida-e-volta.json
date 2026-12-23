@@ -154,8 +154,8 @@
     },
     {
      "texto": {
-      "pt": "Do servidor, que quebrou",
-      "en": "The server's, which crashed"
+      "pt": "Do servidor, que quebrou ao receber o pedido",
+      "en": "The server's, which crashed when it got the request"
      },
      "ok": false,
      "fb": {

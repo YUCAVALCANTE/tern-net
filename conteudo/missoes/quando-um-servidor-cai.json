@@ -141,8 +141,8 @@
     },
     {
      "texto": {
-      "pt": "Deixar o servidor mais rápido",
-      "en": "To make the server faster"
+      "pt": "Deixar mais rápido o servidor que está lento",
+      "en": "To speed up the server that has become slow"
      },
      "ok": false,
      "fb": {
@@ -343,8 +343,8 @@
      },
      {
       "texto": {
-       "pt": "Mais memória no Porto",
-       "en": "More memory in the Harbour"
+       "pt": "Mais memória no Porto, para ele aguentar os pedidos enquanto está fora",
+       "en": "More memory in the Harbour, so it can hold the requests while it's down"
       },
       "ok": false,
       "fb": {

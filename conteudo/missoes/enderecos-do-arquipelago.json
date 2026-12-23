@@ -173,8 +173,8 @@
     },
     "opcoes": [
      {
-      "pt": "sim, começa parecido",
-      "en": "yes, it starts the same way"
+      "pt": "sim, porque os dois começam com 10.0",
+      "en": "yes, because both of them start with 10.0"
      },
      {
       "pt": "não, o terceiro número é outro",

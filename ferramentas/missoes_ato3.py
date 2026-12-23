@@ -271,7 +271,7 @@ requisicao = {
         "confira": {
             "pergunta": P("O site responde “404”. De quem é o erro?", "The site replies “404”. Whose error is it?"),
             "opcoes": [op("Do pedido: pediu uma página que não existe", "The request's: it asked for a page that doesn't exist", True, "Isso: 4xx é erro do lado do pedido.", "Right: 4xx is an error on the request side."),
-                       op("Do servidor, que quebrou", "The server's, which crashed", False, "Servidor quebrado responde 5xx.", "A crashed server replies 5xx."),
+                       op("Do servidor, que quebrou ao receber o pedido", "The server's, which crashed when it got the request", False, "Servidor quebrado responde 5xx.", "A crashed server replies 5xx."),
                        op("Da rede", "The network's", False, "Se o servidor respondeu 404, a rede funcionou.", "If the server replied 404, the network worked.")],
         },
     },
@@ -378,7 +378,7 @@ cadeado = {
         },
         "confira": {
             "pergunta": P("Um site tem cadeado. Isso garante que ele é confiável?", "A site has a padlock. Does that guarantee it's trustworthy?"),
-            "opcoes": [op("Sim, cadeado é selo de confiança", "Yes, a padlock is a seal of trust", False, "Golpistas também conseguem certificado para os próprios domínios.", "Scammers can get certificates for their own domains too."),
+            "opcoes": [op("Sim: o cadeado é um selo que só vai para sites já conferidos", "Yes: a padlock is a seal that's only given to sites that have been checked", False, "Golpistas também conseguem certificado para os próprios domínios.", "Scammers can get certificates for their own domains too."),
                        op("Não: garante que a conversa é cifrada e com o dono daquele nome", "No: it guarantees the conversation is encrypted and with that name's owner", True, "Isso: confira também se o nome é o certo.", "Right: also check the name is the right one.")],
         },
     },
@@ -407,7 +407,7 @@ cadeado = {
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Não continuar: o servidor não provou ser quem diz", "Don't continue: the server didn't prove it is who it says", True, "Isso: pode ser configuração errada ou alguém no meio. De qualquer jeito, não mande senha.", "Right: it could be a misconfiguration or someone in the middle. Either way, don't send a password."),
                 op("Continuar, porque ainda é cifrado", "Continue, because it's still encrypted", False, "Cifrado com quem? Sem identidade conferida, você pode estar falando com um impostor.", "Encrypted with whom? Without a checked identity, you may be talking to an impostor."),
-                op("Trocar para http:// para sumir o aviso", "Switch to http:// to make the warning go away", False, "Aí some o aviso e some a proteção junto.", "Then the warning goes away and so does the protection.")]},
+                op("Trocar para http:// na barra, para o aviso sumir, e seguir", "Switch to http:// in the bar, so the warning goes away, and carry on", False, "Aí some o aviso e some a proteção junto.", "Then the warning goes away and so does the protection.")]},
             "pistas": [P("Para que serve o certificado?", "What is the certificate for?"),
                        P("O nome no certificado bate com o nome pedido?", "Does the name on the certificate match the one requested?"),
                        P("Exemplo resolvido: nome diferente → identidade não provada → não continue.", "Worked example: different name → identity not proven → don't continue.")],
@@ -502,7 +502,7 @@ latencia = {
                       "legenda": P("As duas opções do Porto", "The Harbour's two options")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("O rádio: o comando é pequeno, a latência domina", "The radio: the command is small, latency dominates", True, "Isso: 1 KB passa em menos de 1 ms em qualquer um; a diferença está nos 5 ms contra 120 ms de cada ida.", "Right: 1 KB passes in under 1 ms on either; the difference is 5 ms vs 120 ms each way."),
-                op("O cabo: é mais rápido", "The cable: it's faster", False, "“Mais rápido” em vazão. Para algo minúsculo, o que conta é quanto demora para chegar.", "“Faster” in throughput. For something tiny, what counts is how long it takes to arrive."),
+                op("O cabo: ele passa mais por segundo, então tudo chega antes", "The cable: it carries more per second, so everything gets there sooner", False, "“Mais rápido” em vazão. Para algo minúsculo, o que conta é quanto demora para chegar.", "“Faster” in throughput. For something tiny, what counts is how long it takes to arrive."),
                 op("Tanto faz", "Doesn't matter", False, "Cada comando espera 120 ms no cabo contra 5 ms no rádio: 24 vezes mais.", "Each command waits 120 ms on the cable vs 5 ms on the radio: 24 times more.")]},
             "pistas": [P("Quanto tempo 1 KB leva para passar em cada enlace?", "How long does 1 KB take to pass on each link?"),
                        P("Se a passagem é quase zero, o que sobra no tempo?", "If passing takes almost zero, what's left of the time?"),

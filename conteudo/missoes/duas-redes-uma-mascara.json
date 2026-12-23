@@ -453,8 +453,8 @@
     },
     "opcoes": [
      {
-      "pt": "com três IPs privados diferentes",
-      "en": "with three different private IPs"
+      "pt": "com três IPs privados diferentes, um por aparelho",
+      "en": "with three different private IPs, one per device"
      },
      {
       "pt": "com o mesmo IP público, o do roteador",
@@ -483,8 +483,8 @@
      },
      {
       "texto": {
-       "pt": "192.168.0.10, .11 e .12",
-       "en": "192.168.0.10, .11 and .12"
+       "pt": "192.168.0.10, .11 e .12, um para cada aparelho",
+       "en": "192.168.0.10, .11 and .12, one for each device"
       },
       "ok": false,
       "fb": {
@@ -647,8 +647,8 @@
      },
      {
       "texto": {
-       "pt": "Dar nome aos sites",
-       "en": "To give names to sites"
+       "pt": "Dar nome aos sites e traduzir cada nome em endereço",
+       "en": "To give names to sites and translate each one to an address"
       },
       "ok": false,
       "fb": {

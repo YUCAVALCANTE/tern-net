@@ -147,8 +147,8 @@
     },
     {
      "texto": {
-      "pt": "Qual servidor terá mais peso",
-      "en": "Which server gets more weight"
+      "pt": "Qual servidor terá mais peso na divisão",
+      "en": "Which server gets more weight in the split"
      },
      "ok": false,
      "fb": {

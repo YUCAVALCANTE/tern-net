@@ -58,8 +58,8 @@ async function responder(p, r) {
   if (r.tipo === 'escolha') {
     const certa = r.opcoes.findIndex(o => o.ok);
     const errada = r.opcoes.findIndex(o => !o.ok);
-    if (errada >= 0) await bloco.locator('.opcao').nth(errada).click();
-    await bloco.locator('.opcao').nth(certa).click();
+    if (errada >= 0) await bloco.locator(`.opcao[data-op="${errada}"]`).click();
+    await bloco.locator(`.opcao[data-op="${certa}"]`).click();
   } else if (r.tipo === 'numero') {
     await bloco.locator('input').fill('abc');
     await bloco.locator('button').click();
@@ -83,7 +83,7 @@ async function passarLicao(p, def, id) {
   const certa = def.licao.confira.opcoes.findIndex(o => o.ok);
   if (!(await p.evaluate(k => JSON.parse(localStorage.getItem(k) || '{}').licoes, CHAVE))?.[id])
     ok(await p.locator('.foco-rodape .btn.primario').isDisabled(), `${id}: só começa a missão depois de acertar a conferência`);
-  await p.locator('.licao-confira .opcao').nth(certa).click();
+  await p.locator(`.licao-confira .opcao[data-op="${certa}"]`).click();
   await p.locator('.foco-rodape .btn.primario').click();
 }
 
@@ -100,7 +100,7 @@ async function jogarMissao(p, id) {
     ok(!(await p.locator('.foco-rodape .btn.primario').isVisible()), `${id}.${i}: “Seguir” só aparece depois de resolver`);
     if (et.previsao) {
       ok(await p.locator('.bancada-bloco').isHidden(), `${id}.${i}: bancada escondida antes da previsão`);
-      await p.locator('.previsao .opcao').nth(et.previsao.certa === 0 ? 1 : 0).click();
+      await p.locator(`.previsao .opcao[data-op="${et.previsao.certa === 0 ? 1 : 0}"]`).click();
       await p.locator('.previsao .certeza-3').click();
       await p.locator('.previsao .btn.primario').click();
     }
@@ -204,7 +204,7 @@ async function jogarMissao(p, id) {
     await pc.waitForSelector('.pergunta-diag');
     const rv = (DEF[id].revisao || []).find(r => r.resposta?.tipo === 'escolha');
     const ops = rv ? rv.resposta.opcoes : DEF[id].licao.confira.opcoes;
-    await pc.locator('.foco .opcao').nth(ops.findIndex(o => o.ok)).click();
+    await pc.locator(`.foco .opcao[data-op="${ops.findIndex(o => o.ok)}"]`).click();
     await pc.locator('.foco-rodape .btn').click();
     await pc.locator('.foco-rodape .btn').click();
   }

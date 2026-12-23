@@ -16,6 +16,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { telaProjeto, carregarProjeto, projetoAprovado } from './projeto.js';
+import { ordemNaTela } from './ordem.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -277,14 +278,15 @@ function telaDiagnostico() {
     let escolhida = null;
     const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
     const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': tx(q.pergunta) });
+    const ordem = ordemNaTela(q.opcoes);
     const botoes = q.opcoes.map((o, k) => {
-      const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => {
+      const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'data-op': k, 'aria-checked': 'false', onclick: () => {
         if (verificado) return;
         escolhida = k; botoes.forEach((x, j) => x.setAttribute('aria-checked', String(j === k))); verificar.disabled = false;
-      } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[k]), rico(o.texto, 'span'));
-      grupo.append(b);
+      } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[ordem.indexOf(k)]), rico(o.texto, 'span'));
       return b;
     });
+    grupo.append(...ordem.map(k => botoes[k]));
     let verificado = false;
     const verificar = h('button', { class: 'btn primario btn-largo', type: 'button', disabled: true, onclick: () => {
       if (!verificado) {

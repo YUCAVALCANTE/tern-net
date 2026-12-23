@@ -242,8 +242,8 @@
     },
     "opcoes": [
      {
-      "pt": "é sempre o de menos saltos",
-      "en": "is always the one with fewest hops"
+      "pt": "é sempre o que tem o menor número de saltos",
+      "en": "is always the one with the smallest number of hops"
      },
      {
       "pt": "pode ter mais saltos, se forem baratos",
@@ -452,8 +452,8 @@
     },
     "opcoes": [
      {
-      "pt": "sim, direto é sempre melhor",
-      "en": "yes, direct is always better"
+      "pt": "sim, enlace direto é sempre melhor",
+      "en": "yes, a direct link is always better"
      },
      {
       "pt": "não, se houver caminho mais barato",

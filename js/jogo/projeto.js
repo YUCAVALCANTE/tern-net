@@ -6,6 +6,7 @@ import { h, limpar, rico, anunciar, retorno, fala } from './ui.js';
 import { criarBancada } from './bancadas.js';
 import { conferirNumero } from './logica.js';
 import * as E from './estado.js';
+import { ordemNaTela } from './ordem.js';
 
 export const ID_PROJETO = 'projeto-final';
 export const projetoAprovado = () => !!E.estado().missoes[ID_PROJETO]?.concluida;
@@ -56,10 +57,11 @@ export function telaProjeto(C, P, raiz) {
     let corpo;
     if (q.resposta.tipo === 'escolha') {
       const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-labelledby': idTit });
+      const ordem = ordemNaTela(q.resposta.opcoes);
       const botoes = q.resposta.opcoes.map((o, k) => h('button', { class: `opcao proj-op-${k}`, type: 'button', role: 'radio', 'aria-checked': String(resp[q.id] === k), onclick: () => {
         resp[q.id] = k; botoes.forEach((x, j) => x.setAttribute('aria-checked', String(j === k))); limpar(ret);
-      } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[k]), rico(o.texto, 'span')));
-      grupo.append(...botoes);
+      } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[ordem.indexOf(k)]), rico(o.texto, 'span')));
+      grupo.append(...ordem.map(k => botoes[k]));
       corpo = grupo;
     } else {
       const inp = h('input', { id: `pn-${q.id}`, type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'campo-num', value: resp[q.id] ?? '' });
