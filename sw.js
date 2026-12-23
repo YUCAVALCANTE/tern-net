@@ -1,7 +1,7 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-e337513317';
+const VERSAO = 'tern-net-2ce16bf5ad';
 const BASICO = [
   "./",
   "index.html",
@@ -45,6 +45,20 @@ const BASICO = [
   "img/icone-512.png",
   "img/icone-mascaravel.png",
   "img/icone.svg",
+  "img/ilhas/01.svg",
+  "img/ilhas/02.svg",
+  "img/ilhas/03.svg",
+  "img/ilhas/04.svg",
+  "img/ilhas/05.svg",
+  "img/ilhas/06.svg",
+  "img/ilhas/07.svg",
+  "img/ilhas/08.svg",
+  "img/ilhas/09.svg",
+  "img/ilhas/10.svg",
+  "img/ilhas/mar-1.svg",
+  "img/ilhas/mar-2.svg",
+  "img/ilhas/mar-3.svg",
+  "img/ilhas/mar-4.svg",
   "conteudo/missoes/a-carta-em-camadas.json",
   "conteudo/missoes/a-ilha-isolada.json",
   "conteudo/missoes/a-nova-ilha.json",

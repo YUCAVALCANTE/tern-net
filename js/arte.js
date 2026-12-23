@@ -4,7 +4,7 @@
 
 const C = {
   oceano: '#234C66', oceano2: '#1B3D53', oceano3: '#132C3D', ceu: '#679CC4', ceuEsc: '#2F5E80',
-  sol: '#E5BB57', solEsc: '#C9962F', recife: '#6CA8A7', recifeEsc: '#2D6766', espuma: '#F2F4EF', branco: '#FFFFFF',
+  sol: '#E5BB57', solEsc: '#C9962F', recife: '#6CA8A7', recifeEsc: '#2D6766', espuma: '#F2F4EF', coral: '#D9694F', branco: '#FFFFFF',
 };
 
 const poli = (pts, fill, extra = '') => `<polygon points="${pts}" fill="${fill}"${extra}/>`;
@@ -66,66 +66,61 @@ export function retratoTern() {
   <polygon points="${HEX}" fill="none" stroke="${C.espuma}" stroke-opacity=".25" stroke-width="2"/>`;
 }
 
+// Beacon, o cartógrafo: papagaio-do-mar (Fratercula arctica), com o bico aceso como um farol e a rosa dos ventos no peito.
 export function retratoBeacon() {
   return `<defs><clipPath id="corte-beacon"><polygon points="${HEX}"/></clipPath></defs>
   <g clip-path="url(#corte-beacon)">
-    <rect width="160" height="160" fill="${C.ceuEsc}"/>
-    <g stroke="${C.ceu}" stroke-opacity=".35" stroke-width="1">
-      <path d="M0 40 H160 M0 70 H160 M0 100 H160 M0 130 H160 M40 0 V160 M80 0 V160 M120 0 V160"/>
-    </g>
-    <g transform="translate(80 46)">
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-28;28;-28" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
-        ${poli('0,0 90,-22 90,22', C.sol, ' opacity=".28"')}
-        ${poli('0,0 -90,-22 -90,22', C.sol, ' opacity=".16"')}
-      </g>
-    </g>
-    ${poli('0,140 30,126 60,132 100,124 130,130 160,122 160,160 0,160', C.oceano3)}
-    ${poli('56,134 66,124 94,124 104,134', '#4A6E86')}
-    ${poli('66,124 70,62 90,62 94,124', C.branco)}
-    ${poli('80,62 90,62 94,124 80,124', '#DCE5EA')}
-    ${poli('68,98 92,98 93,110 67,110', '#C7493A')}
-    ${poli('80,98 92,98 93,110 80,110', '#A63B2F')}
-    ${poli('69,76 91,76 91.6,86 68.4,86', '#C7493A')}
-    ${poli('80,76 91,76 91.6,86 80,86', '#A63B2F')}
-    ${poli('64,62 96,62 96,58 64,58', C.oceano3)}
-    ${poli('70,58 90,58 90,44 70,44', C.sol)}
-    <rect x="73" y="47" width="14" height="8" fill="#FFF3CF"><animate attributeName="opacity" values="1;.55;1" dur="2.5s" repeatCount="indefinite"/></rect>
-    ${poli('68,44 80,34 92,44', C.oceano3)}
-    <circle cx="80" cy="33" r="2.2" fill="${C.sol}"/>
-    <g transform="translate(122 112)">
-      <circle r="13" fill="${C.oceano3}" stroke="${C.espuma}" stroke-opacity=".5"/>
-      ${poli('0,-10 3,0 0,10 -3,0', C.espuma)}
-      ${poli('0,-10 3,0 -3,0', C.sol)}
-    </g>
+    <rect width="160" height="160" fill="#7FB0CF"/>
+    <g fill="none" stroke="${C.espuma}" stroke-opacity=".4" stroke-width="1.2"><path d="M0 34H160M0 70H160M0 106H160M36 0V160M72 0V160M108 0V160M144 0V160"/></g>
+    <path d="M10 118L46 96L76 112" fill="none" stroke="${C.oceano}" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+    ${poli('18,160 24,118 44,92 70,86 96,96 108,122 110,160', C.oceano3)}
+    ${poli('62,160 66,116 84,98 98,100 108,122 110,160', C.branco)}
+    ${poli('62,160 66,116 84,98 82,160', '#D9E3E8')}
+    ${poli('24,118 44,92 58,104 50,160 18,160', '#1F4358')}
+    ${poli('40,96 38,62 50,38 74,28 94,34 102,48 98,96 70,104', C.oceano3)}
+    ${poli('58,62 70,46 90,44 102,56 100,80 84,92 64,86', C.branco)}
+    ${poli('58,62 64,86 84,92 78,70', '#D3DDE4')}
+    ${poli('94,46 116,46 134,62 126,70 100,72', C.coral)}
+    ${poli('100,72 126,70 134,62 126,82 110,90 98,84', '#B8503A')}
+    ${poli('94,46 104,45.600 107,71.600 98,84 95,70', '#5E7E93')}
+    ${poli('104,45.600 109,45.800 111,71.300 107,71.600', C.sol)}
+    ${poli('107,71.600 111,71.300 109,89 104,87', C.solEsc)}
+    <path d="M120 49L123 70L118 86" fill="none" stroke="#8E3B2B" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M100 72L126 70" stroke="#7E3426" stroke-width="1.800"/>
+    ${poli('92,73 98,70 101,78 95,81', C.sol)}
+    ${poli('72,62 80,52 89,61 81,66', C.oceano3)}
+    <path d="M71 63L60 74" stroke="${C.oceano3}" stroke-width="2.400" stroke-linecap="round"/>
+    <circle cx="80.500" cy="59.500" r="4.400" fill="${C.coral}"/><circle cx="80.500" cy="59.500" r="2.700" fill="${C.oceano3}"/><circle cx="81.500" cy="58.500" r="1" fill="#fff"/>
+    <g transform="translate(88 132)"><circle r="13" fill="${C.oceano}" stroke="${C.sol}" stroke-width="2.4"/>${poli('0,-10 3,0 0,10 -3,0', C.espuma)}${poli('0,-10 3,0 -3,0', C.coral)}</g>
+    <path d="M70 100L82 121M104 104L95 121" stroke="${C.sol}" stroke-width="2"/>
   </g>
   <polygon points="${HEX}" fill="none" stroke="${C.espuma}" stroke-opacity=".25" stroke-width="2"/>`;
 }
 
+// Gale, operadora de enlaces: fragata (Fregata magnificens), a ave que plana nos ventos fortes. A fêmea tem o peito branco.
 export function retratoGale() {
-  const onda = (y, atraso, cor) => `<path d="M-30 ${y} q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="${cor}" stroke-width="3" stroke-linecap="round" opacity=".55">
-      <animateTransform attributeName="transform" type="translate" values="0 0;-40 0" dur="${atraso}s" repeatCount="indefinite"/></path>`;
+  const vento = (y, atraso, cor) => `<path d="M-40 ${y}h60l10 -7h34l10 7h60l10 -7h34l10 7h60" fill="none" stroke="${cor}" stroke-width="2.6" stroke-linejoin="round" opacity=".6">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-114 0" dur="${atraso}s" repeatCount="indefinite"/></path>`;
   return `<defs><clipPath id="corte-gale"><polygon points="${HEX}"/></clipPath></defs>
   <g clip-path="url(#corte-gale)">
-    <rect width="160" height="160" fill="${C.recifeEsc}"/>
-    ${onda(34, 2.2, C.recife)}${onda(52, 3.1, '#9FD6CF')}
-    ${poli('0,132 50,124 110,130 160,122 160,160 0,160', C.oceano3)}
-    <g fill="none" stroke="${C.sol}" stroke-width="3" stroke-linecap="round">
-      <path d="M96 52 a22 22 0 0 1 0 30"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0s" repeatCount="indefinite"/></path>
-      <path d="M104 44 a34 34 0 0 1 0 46"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".3s" repeatCount="indefinite"/></path>
-      <path d="M64 52 a22 22 0 0 0 0 30"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0s" repeatCount="indefinite"/></path>
-      <path d="M56 44 a34 34 0 0 0 0 46"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".3s" repeatCount="indefinite"/></path>
-    </g>
-    <g stroke="${C.espuma}" stroke-width="2.4" stroke-linejoin="round" fill="none">
-      <path d="M80 60 L62 128 M80 60 L98 128 M71 94 H89 M66 112 H94 M71 94 L94 112 M89 94 L66 112 M75 78 H85 M75 78 L89 94 M85 78 L71 94"/>
-    </g>
-    ${poli('58,128 102,128 106,134 54,134', '#4A6E86')}
-    <circle cx="80" cy="60" r="6" fill="${C.sol}"/>
-    <circle cx="80" cy="60" r="6" fill="none" stroke="${C.sol}" stroke-width="2"><animate attributeName="r" values="6;16" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.8s" repeatCount="indefinite"/></circle>
-    <g transform="translate(116 108)">
-      ${poli('0,-12 12,0 0,12 -12,0', C.sol)}
-      <path d="M0 -5 V2 M0 5.5 V6" stroke="${C.oceano3}" stroke-width="2.6" stroke-linecap="round"/>
-    </g>
+    <rect width="160" height="160" fill="#E8C87A"/>
+    <circle cx="52" cy="46" r="20" fill="#F7E6B4"/>
+    ${vento(40, 6, C.branco)}${vento(66, 9, C.branco)}
+    ${poli('0,130 26,121 54,130 82,121 110,130 138,121 160,130 160,160 0,160', C.recifeEsc)}
+    ${poli('10,160 14,128 6,96 30,112 52,98 80,100 98,120 100,160', '#1B2B38')}
+    ${poli('6,96 30,112 40,160 10,160 14,128', '#2B4456')}
+    ${poli('60,160 62,122 76,102 94,112 100,134 100,160', C.branco)}
+    ${poli('60,160 62,122 76,102 78,160', '#D3DDE4')}
+    ${poli('48,108 50,70 60,46 78,38 94,46 98,60 92,80 90,112 70,118', '#1B2B38')}
+    ${poli('48,108 50,70 60,46 66,72 62,112', '#2B4456')}
+    ${poli('92,52 114,56 128,57 136,62 137,72 132,81 129,71 116,68 95,67', '#8FA9B8')}
+    ${poli('95,67 116,68 129,71 127,75 114,75 94,74', '#5E7E93')}
+    <path d="M97 60L118 62" stroke="#33505F" stroke-width="1.600" stroke-linecap="round"/>
+    <circle cx="82" cy="57" r="6.200" fill="#7FB6D6"/><circle cx="82" cy="57" r="3.600" fill="#0D1820"/><circle cx="83.400" cy="55.600" r="1.200" fill="#fff"/>
+    <path d="M54 44Q74 20 96 42" fill="none" stroke="${C.oceano}" stroke-width="4" stroke-linecap="round"/>
+    ${poli('54,50 66,46 72,58 68,70 56,70 50,60', C.oceano)}
+    ${poli('57,54 65,51 68,59 65,66 58,66 54,60', C.sol)}
+    <path d="M60 70Q68 86 90 80" fill="none" stroke="${C.oceano}" stroke-width="2.600" stroke-linecap="round"/><circle cx="91" cy="80" r="3" fill="${C.sol}"/>
   </g>
   <polygon points="${HEX}" fill="none" stroke="${C.espuma}" stroke-opacity=".25" stroke-width="2"/>`;
 }
