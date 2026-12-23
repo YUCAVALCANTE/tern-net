@@ -751,16 +751,6 @@ body { background-color: var(--marfim); background-image: linear-gradient(rgba(1
 .mundo-cab { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
 .mundo-cab h3 { margin: 0; font-size: 1.15rem; }
 .mundo-tema { margin: 0; color: var(--grafite-2); font-size: .93rem; }
-.selo-mundo { flex: none; width: 58px; height: 58px; overflow: visible; }
-.selo-mundo .raso { fill: rgba(108, 168, 167, .22); stroke: rgba(45, 103, 102, .45); stroke-dasharray: 3 4; }
-.selo-mundo .base { fill: #2F5E80; }
-.selo-mundo .face { fill: #fff; stroke: var(--oceano); stroke-width: 1.5; }
-.selo-mundo .num { font: 500 14px var(--mono); fill: var(--mar); text-anchor: middle; }
-.selo-mundo.completo .face { fill: var(--oceano); stroke: var(--sol); stroke-width: 2.5; }
-.selo-mundo.completo .num { fill: var(--sol-claro); }
-.selo-mundo.atual .raso { stroke: var(--sol); stroke-width: 2; animation: girar 18s linear infinite; transform-box: fill-box; transform-origin: center; }
-.mundo-futuro .selo-mundo .face { fill: transparent; stroke-dasharray: 4 4; stroke: var(--grafite-2); }
-.mundo-futuro .selo-mundo .base { fill: transparent; }
 .trilha-missoes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
 .missao-link { position: relative; padding-left: 14px; }
 .missao-link .no-icone { display: grid; place-items: center; flex: none; width: 30px; height: 30px; font-size: .8rem; color: var(--mar); background: var(--sol-claro); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
@@ -821,19 +811,9 @@ body { background-color: var(--marfim); background-image: linear-gradient(rgba(1
 .pacote-festa:nth-child(n+8) { animation-delay: 1.15s; }
 @keyframes festa { 0% { opacity: 0; transform: translate(0, 0) rotate(45deg); } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(225deg); } }
 
-/* vinhetas dos atos */
-.v-mar { fill: var(--mar); }
+/* ondas geométricas */
 .v-onda { fill: none; stroke: rgba(169, 203, 230, .25); stroke-width: 1.5; animation: deriva 22s linear infinite; }
 .v-onda.o2 { animation-duration: 30s; animation-direction: reverse; }
-.v-enlace { stroke: rgba(242, 244, 239, .45); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; animation: fluxo 1.6s linear infinite; }
-.v-ilha { fill: var(--espuma); stroke: #2F5E80; stroke-width: 6; paint-order: stroke; }
-.v-pacote { fill: var(--sol); stroke: var(--mar); stroke-width: 1.5; }
-.v-pacote.fila { fill: var(--recife); }
-.v-grade { stroke: rgba(169, 203, 230, .14); }
-.v-facho { fill: var(--sol); opacity: .25; } .v-facho.fraco { opacity: .12; }
-.v-farol { fill: var(--espuma); } .v-luz { fill: var(--sol); } .v-teto { fill: #2F5E80; }
-.v-torre { fill: none; stroke: var(--espuma); stroke-width: 2.5; stroke-linejoin: round; }
-.v-sinal { fill: none; stroke: var(--sol); stroke-width: 2; }
 
 /* bancadas de rede: um pedaço de mar com ilhas */
 .selo-sim { display: inline-block; margin: 0 0 10px; font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--recife-txt); background: var(--verde-claro); padding: 3px 10px; border-radius: 999px; }
@@ -980,14 +960,6 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible, h1[tabindex="-
 .mundo + .mundo::before { content: ""; position: absolute; left: -18px; top: 8px; bottom: 8px; border-left: 1px dashed rgba(169, 203, 230, .22); }
 .mundo-cab h3 { color: var(--espuma); font-size: 1.25rem; }
 .mundo-tema, .mundo .em-breve { color: var(--ceu-txt); }
-.selo-mundo { width: 64px; height: 64px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); }
-.selo-mundo .raso { fill: rgba(108, 168, 167, .2); stroke: rgba(169, 203, 230, .45); }
-.selo-mundo .base { fill: #0E2231; }
-.selo-mundo .face { fill: var(--espuma); stroke: rgba(242, 244, 239, .9); }
-.mundo-futuro .selo-mundo .face { stroke: rgba(169, 203, 230, .6); }
-.mundo-futuro .selo-mundo .num { fill: var(--ceu-txt); }
-.mundo-futuro .selo-mundo { filter: none; }
-.selo-mundo.completo .face { fill: var(--oceano); }
 
 /* as missões são boias numa rota pontilhada */
 .trilha-missoes { position: relative; gap: 4px; margin-top: 10px; }
@@ -1022,7 +994,6 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible, h1[tabindex="-
 .foco-barra { position: static; height: auto; background: none; }
 .foco-mar { position: sticky; top: 62px; z-index: 29; height: 64px; background: var(--mar); overflow: hidden; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .5); }
 .foco-mar .vinheta { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; }
-.foco-mar .vinheta > :not(.v-mar):not(.v-onda) { display: none; }
 .licao-cena { position: relative; margin: 26px 0 0; height: 170px; border-radius: 24px; overflow: hidden; background: var(--mar); box-shadow: 0 22px 44px -26px rgba(20, 43, 58, .6); }
 .licao-cena .vinheta { position: absolute; inset: 0; width: 100%; height: 100%; }
 .licao-cena .tern-viva { position: absolute; width: 130px; max-width: none; left: 50%; top: 18px; margin-left: -65px; animation: plana 3.2s ease-in-out infinite; }
@@ -1135,3 +1106,74 @@ html.sem-movimento .foco-voo { transition: none; }
 .pagina-projeto .proj-criterio h2 { display: flex; align-items: center; gap: 10px; }
 .pagina-projeto .proj-criterio h2::before { content: ""; width: 16px; height: 16px; flex: none; background: var(--sol); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .pagina-projeto .proj-pergunta { padding: 14px 18px; margin: 12px 0; background: rgba(255, 255, 255, .7); border-radius: 18px; box-shadow: 0 14px 30px -24px rgba(20, 43, 58, .5); }
+
+/* ==========================================================================
+   As ilhas vistas do alto (img/ilhas): cada mundo é uma ilha com o seu assunto.
+   No mapa dos mundos elas alternam de lado e a rota pontilhada passa de uma à outra.
+   ========================================================================== */
+.icone { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; fill: currentColor; }
+.icone .ic-traco { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: square; }
+.btn .icone, .em-breve .icone { margin-right: .45em; }
+.sequencia .icone { color: #B4532F; margin-right: .3em; }
+.no-icone .icone { width: 13px; height: 13px; }
+
+.arquipelago .desenho { transition: opacity .25s; }
+.ilha.travado .desenho { filter: saturate(.7) brightness(.8); }
+.rastro:has(.rastro-lista:empty) { display: none; }
+.ilha .visto-fundo { fill: var(--sol); }
+.ilha .desenho ~ .visto { stroke: var(--mar); stroke-width: 3.6; }
+.ilha .desenho ~ .pulso { stroke-width: 2.5; }
+.ilha .desenho ~ .pulso { animation: none; }
+.ilha.atual .desenho ~ .pulso { stroke-dasharray: 7 8; animation: fluxo 1.6s linear infinite; }
+.ilha .nome-n { font: 500 14px var(--mono); fill: var(--sol-claro); }
+
+.ato { margin: 44px 0 20px; }
+.ato-cab { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 24px; padding: 0; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.ato-cab > div { flex: 1 1 320px; }
+.ato-bichos { flex: 0 1 440px; min-width: 0; width: 440px; height: auto; }
+.ato-tit, .ato-lugar { padding: 0; }
+.ato-tit { font-size: 2.3rem; line-height: 1.1; margin: 0 0 6px; }
+.ato-tit .sobre { display: block; margin: 0 0 6px; }
+.ato-tit .ato-sub { display: block; font-size: 1.15rem; line-height: 1.35; margin-top: 6px; }
+.mundos { display: block; padding: 6px 0 0; }
+.mundo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 46px; align-items: center; min-height: 330px; }
+.mundo:nth-child(even) .mundo-ilha { order: 2; }
+.mundo + .mundo::before { content: none; }
+.mundo-ilha { position: relative; }
+.ilha-desenho { position: relative; z-index: 1; display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; animation: flutua 7s ease-in-out infinite; }
+.mundo:nth-child(2n) .ilha-desenho { animation-delay: -3s; }
+.ilha-desenho.apagada { filter: saturate(.72) brightness(.82); }
+.mundo-ilha .tern-viva { position: absolute; z-index: 2; width: 26%; max-width: none; height: auto; left: 8%; top: 2%; filter: drop-shadow(0 22px 8px rgba(0, 0, 0, .28)); }
+.rota-entre { position: absolute; z-index: 0; top: 50%; height: 330px; width: calc(100% + 46px); left: 50%; overflow: visible; }
+.mundo:nth-child(even) .rota-entre { left: auto; right: 50%; }
+.rota-entre path { fill: none; stroke: rgba(242, 244, 239, .55); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 11; }
+.mundo-completo .rota-entre path { stroke: var(--sol); }
+.mundo-info { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; max-width: 460px; }
+.mundo:nth-child(even) .mundo-info { justify-self: end; width: 100%; }
+.mundo-num { font: 500 2.9rem/1 var(--mono); color: transparent; -webkit-text-stroke: 1.5px var(--sol); }
+.mundo-info h3 { margin: 0; color: var(--espuma); font-size: 1.7rem; line-height: 1.15; }
+.mundo-info .trilha-missoes { grid-column: 1 / -1; }
+.mundo-feitos { white-space: nowrap; }
+.missao-link .no-icone { box-shadow: none; }
+
+.licao-cena { height: 250px; background: linear-gradient(180deg, var(--oceano-2), var(--oceano)); }
+.licao-cena .ilha-desenho { position: absolute; width: auto; height: 236px; right: 8%; top: 8px; margin: 0; }
+.licao-cena .tern-viva { left: 12%; margin: 0; top: 34px; width: 170px; }
+.licao-cena .pacote-voo { left: calc(12% + 152px); top: 128px; }
+
+@media (max-width: 640px) {
+  .ilha .nome { font-size: 24px; } .ilha .nome-n { font-size: 20px; }
+  .ato-cab { display: block; } .ato-bichos { width: 88%; margin: 0 auto 8px; display: block; }
+  .mundo { grid-template-columns: 1fr; min-height: 0; margin-bottom: 40px; }
+  .mundo:nth-child(even) .mundo-ilha { order: 0; }
+  .rota-entre { display: none; }
+  .mundo-info { gap: 4px 12px; }
+  .licao-cena { height: 210px; }
+  .licao-cena .ilha-desenho { height: 190px; right: -14px; top: 16px; }
+  .licao-cena .tern-viva { left: 4%; width: 120px; top: 14px; }
+  .licao-cena .pacote-voo { left: calc(4% + 106px); top: 80px; }
+}
+html.sem-movimento .ilha-desenho { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ilha-desenho { animation: none; } }
+html:has(body.em-foco) { scroll-padding: 138px 0 116px; } /* o foco nunca para atrás do topo nem do botão preso embaixo (WCAG 2.4.11) */
+.foco-mar { box-shadow: 0 -8px 0 var(--mar), 0 10px 24px -16px rgba(0, 0, 0, .5); }

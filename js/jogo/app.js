@@ -2,9 +2,9 @@
 // #/ (início: o arquipélago vivo, a jornada e os 10 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, anunciar, limpar, rico, retorno } from './ui.js';
+import { h, anunciar, limpar, rico, retorno, icone } from './ui.js';
 import { ternAnimada, retratoVivo, sincronizarMovimento } from './mascote.js';
-import { cenaArquipelago, vinhetaAto, seloMundo, LUGARES } from './arquipelago.js';
+import { cenaArquipelago, ilhaMundo, bichosAto, rotaEntre, LUGARES } from './arquipelago.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -114,11 +114,11 @@ function statusMissao(id) {
   const st = E.estado();
   const r = st.missoes[id];
   const total = C.missoes[id].etapas.length;
-  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}`, icone: '✓' };
-  if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Conclua a missão anterior', 'Finish the previous mission'), icone: '🔒' };
-  if (r?.pulada && !(r.passo > 0)) return { classe: 'pulada', texto: L('Você já sabe · pode jogar quando quiser', 'You already know it · play any time'), icone: '✓' };
-  if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento'), icone: '▶' };
-  return { classe: 'nova', texto: t('nova'), icone: '▶' };
+  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}`, icone: 'visto' };
+  if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Conclua a missão anterior', 'Finish the previous mission'), icone: 'cadeado' };
+  if (r?.pulada && !(r.passo > 0)) return { classe: 'pulada', texto: L('Você já sabe · pode jogar quando quiser', 'You already know it · play any time'), icone: 'visto' };
+  if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento'), icone: 'seguir' };
+  return { classe: 'nova', texto: t('nova'), icone: 'seguir' };
 }
 
 const minutos = def => 6 + def.etapas.length * 4 + 4; // lição curta + etapas + caso novo
@@ -147,9 +147,9 @@ function telaInicio() {
 
   const ave = retratoVivo('inicio-ave');
   const botao = def
-    ? h('a', { class: 'btn primario btn-jornada', href: destinoMissao(id), onclick: () => E.marcarAntes() }, h('span', { 'aria-hidden': 'true' }, '▶ '), primeiraVez ? L('Começar a jornada', 'Start the journey') : L('Continuar a jornada', 'Continue the journey'))
+    ? h('a', { class: 'btn primario btn-jornada', href: destinoMissao(id), onclick: () => E.marcarAntes() }, icone('seguir'), primeiraVez ? L('Começar a jornada', 'Start the journey') : L('Continuar a jornada', 'Continue the journey'))
     : comProjeto && !projetoOk
-      ? h('a', { class: 'btn primario btn-jornada', href: '#/projeto' }, h('span', { 'aria-hidden': 'true' }, '▶ '), L('Fazer o projeto final', 'Do the final project'))
+      ? h('a', { class: 'btn primario btn-jornada', href: '#/projeto' }, icone('seguir'), L('Fazer o projeto final', 'Do the final project'))
       : h('a', { class: 'btn primario btn-jornada', href: '#/certificado' }, L('Ver o certificado', 'See the certificate'));
   const fracNivel = nv.prox ? (total - nv.base) / (nv.prox - nv.base) : 1;
 
@@ -166,7 +166,7 @@ function telaInicio() {
     h('p', { class: 'placar' },
       nv.prox ? L(`${total}/${nv.prox} XP · próximo: ${nv.proxNome}`, `${total}/${nv.prox} XP · next: ${nv.proxNome}`) : `${total} XP`,
       ` · ${L(`${concluidas}/${C.ordem.length} missões`, `${concluidas}/${C.ordem.length} missions`)} · `,
-      h('span', { class: 'sequencia' }, h('span', { 'aria-hidden': 'true' }, '🔥 '), seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
+      h('span', { class: 'sequencia' }, icone('chama'), seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
     h('div', { class: 'jornada-botoes' },
       def ? h('a', { class: 'btn alt', href: '#/diagnostico' }, L('Já sei um pouco: diagnóstico', 'I know a bit: diagnostic')) : null,
       h('a', { class: 'btn alt', href: '#/diario' }, t('diario')),
@@ -195,29 +195,32 @@ function telaInicio() {
   });
   encerrarTela = cena.encerrar;
 
-  const blocoMundo = numero => {
+  const blocoMundo = (numero, k, lista) => {
+    // as ilhas alternam de lado e a rota pontilhada vai de uma à outra
+    const ilha = classe => h('div', { class: 'mundo-ilha', 'aria-hidden': 'true' }, k < lista.length - 1 ? rotaEntre(k % 2 === 1) : null, ilhaMundo(numero, classe), numero === mundoAtual ? ternAnimada({ tamanho: 'medio' }).el : null);
+    const n = h('span', { class: 'mundo-num', 'aria-hidden': 'true' }, numero);
     const m = jogaveis[numero];
     if (!m) {
       const f = futuros[numero];
       return h('li', { class: 'mundo mundo-futuro', id: `mundo-${numero}` },
-        h('div', { class: 'mundo-cab' }, seloMundo(numero),
+        ilha('apagada'), h('div', { class: 'mundo-info' }, n,
           h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, f.nome)),
-            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), t('emBreve')))));
+            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, icone('cadeado'), t('emBreve')))));
     }
     const feitos = m.missoes.filter(x => st.missoes[x]?.concluida).length;
     const completo = feitos === m.missoes.length;
     return h('li', { class: `mundo${completo ? ' mundo-completo' : ''}${numero === mundoAtual ? ' mundo-atual' : ''}`, id: `mundo-${numero}` },
-      h('div', { class: 'mundo-cab' },
-        seloMundo(numero, completo ? 'completo' : numero === mundoAtual ? 'atual' : ''),
-        h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} · ${feitos}/${m.missoes.length}`))),
+      ilha(completo ? 'completa' : m.missoes.some(x => liberada(C, st, x)) ? '' : 'apagada'),
+      h('div', { class: 'mundo-info' }, n,
+        h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} `, h('span', { class: 'mundo-feitos' }, `· ${feitos}/${m.missoes.length}`))),
       h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
         const sm = statusMissao(x);
         const atual = x === id;
-        const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, sm.icone), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
+        const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, icone(sm.icone)), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
         return h('li', {}, sm.classe === 'travada'
           ? h('span', { class: `missao-link ${sm.classe}`, 'aria-disabled': 'true' }, ...conteudo)
           : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
-      })));
+      }))));
   };
   const lugares = LUGARES();
 
@@ -229,9 +232,9 @@ function telaInicio() {
       h('h2', { id: 'mundos-t' }, L(`Os ${TOTAL_MUNDOS} mundos do arquipélago`, `The archipelago's ${TOTAL_MUNDOS} worlds`)),
       h('p', { class: 'mapa-lead' }, L('Quatro mares, um por ato. Cada ilha é um mundo; cada mensagem, uma missão.', 'Four seas, one per act. Each island is a world; each message, a mission.')),
       (C.atos || []).map((a, k) => h('section', { class: `ato ato-${k}` },
-        h('div', { class: 'ato-cab' }, vinhetaAto(k),
-          h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
-          h('p', { class: 'ato-lugar' }, lugares[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} ilhas conectadas`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} islands connected`)}`))),
+        h('div', { class: 'ato-cab' }, bichosAto(k),
+          h('div', {}, h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, tx(a.sub))),
+          h('p', { class: 'ato-lugar' }, lugares[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} ilhas conectadas`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} islands connected`)}`)))),
         h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo))))),
     C.projeto ? h('div', { class: 'envelope' }, h('section', { class: `cartao projeto-cartao${projetoOk ? ' feito' : ''}`, 'aria-labelledby': 'projeto-t' },
       h('h2', { id: 'projeto-t' }, L('Projeto final', 'Final project'), ': ', tx(C.projeto.titulo)),
@@ -240,7 +243,7 @@ function telaInicio() {
         : L(`O plano da rede do arquipélago inteiro, avaliado numa rubrica de 100 pontos (aprovação com ${C.projeto.minimo}). Abre depois das ${C.ordem.length} missões.`, `The network plan for the whole archipelago, marked on a 100-point rubric (pass mark ${C.projeto.minimo}). It opens after the ${C.ordem.length} missions.`)),
       cursoCompleto(C) || C.ordem.every(x => st.missoes[x]?.concluida)
         ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn alt', href: '#/projeto' }, projetoOk ? L('Rever o projeto', 'Review the project') : L('Abrir o projeto final', 'Open the final project')))
-        : h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), L(`${concluidas} de ${C.ordem.length} missões concluídas`, `${concluidas} of ${C.ordem.length} missions complete`)))) : null,
+        : h('p', { class: 'em-breve' }, icone('cadeado'), L(`${concluidas} de ${C.ordem.length} missões concluídas`, `${concluidas} of ${C.ordem.length} missions complete`)))) : null,
     h('div', { class: 'envelope' }, secaoConquistas(C, st)),
     h('div', { class: 'envelope' }, h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
       h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),

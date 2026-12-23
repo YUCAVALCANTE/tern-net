@@ -3,7 +3,7 @@
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 import { ternAnimada } from './mascote.js';
-import { vinhetaAto } from './arquipelago.js';
+import { ondas } from './arquipelago.js';
 
 export function abrirFoco(raiz, { trilha, contador, fechar = '#/', ato = 0 }) {
   document.body.classList.add('em-foco');
@@ -20,7 +20,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', ato = 0 }) {
       h('a', { class: 'voltar-cf foco-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('p', { class: 'foco-trilha' }, h('b', {}, 'Tern.net'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
       cont),
-    h('div', { class: `foco-mar foco-mar-${Math.max(0, ato)}` }, vinhetaAto(Math.max(0, ato)),
+    h('div', { class: `foco-mar foco-mar-${Math.max(0, ato)}` }, ondas(64),
       h('div', { class: 'foco-rota' },
         h('span', { class: 'foco-ilha ini', 'aria-hidden': 'true' }), h('span', { class: 'foco-ilha fim', 'aria-hidden': 'true' }),
         h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),

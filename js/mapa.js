@@ -8,9 +8,14 @@ import { tern } from './arte.js';
 const NS = 'http://www.w3.org/2000/svg';
 
 // Posições num viewBox de 1000 x 640 (mesma ordem dos mundos).
-const POS = [
+const POS_LARGO = [
   [110, 430], [225, 235], [355, 420], [465, 205], [590, 395],
   [705, 190], [820, 390], [915, 205], [860, 560], [520, 560],
+];
+// No jogo, em tela estreita, o mapa fica em pé (560 x 940) para as ilhas aparecerem grandes.
+const POS_ALTO = [
+  [135, 95], [420, 105], [140, 290], [425, 290], [420, 480],
+  [440, 670], [268, 700], [420, 850], [120, 800], [135, 500],
 ];
 export const ENLACES = [
   [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [6, 8], [8, 9],
@@ -39,7 +44,7 @@ function poligono(cx, cy, r, forma) {
 }
 
 // Menor número de saltos de "de" até "para", ignorando enlaces fora do ar.
-export function rota(de, para, fora = new Set(), n = POS.length, enlaces = ENLACES) {
+export function rota(de, para, fora = new Set(), n = POS_LARGO.length, enlaces = ENLACES) {
   if (de === para) return [de];
   const viz = Array.from({ length: n }, () => []);
   for (const [a, b] of enlaces) {
@@ -68,20 +73,23 @@ export function rota(de, para, fora = new Set(), n = POS.length, enlaces = ENLAC
 
 export function chave(a, b) { return a < b ? `${a}-${b}` : `${b}-${a}`; }
 
+// arte(m) devolve o desenho da ilha (img/ilhas/NN.svg) no lugar do polígono; alto = mapa em pé.
 // Opções do jogo: href(m, i) troca o link de cada ilha; estado(m, i) devolve 'feito' | 'atual' | 'travado' | '' (classe da ilha).
-export function criarMapa(alvo, { mundos, textos, registrar, href, estado }) {
-  const svg = el('svg', { viewBox: '0 0 1000 640', role: 'group', 'aria-labelledby': 'mapa-t mapa-d', class: 'arquipelago' });
+export function criarMapa(alvo, { mundos, textos, registrar, href, estado, arte, alto = false }) {
+  const POS = alto ? POS_ALTO : POS_LARGO;
+  const [W, H] = alto ? [560, 940] : [1000, 640];
+  const svg = el('svg', { viewBox: arte ? (alto ? '0 -34 560 996' : '-6 70 1032 606') : `0 0 ${W} ${H}`, role: 'group', 'aria-labelledby': 'mapa-t mapa-d', class: 'arquipelago' });
   const titulo = el('title', { id: 'mapa-t' }, svg);
   const desc = el('desc', { id: 'mapa-d' }, svg);
 
   const defs = el('defs', {}, svg);
   const pad = el('pattern', { id: 'grade', width: 40, height: 40, patternUnits: 'userSpaceOnUse' }, defs);
   el('circle', { cx: 2, cy: 2, r: 1.2, class: 'grade-ponto' }, pad);
-  el('rect', { x: 0, y: 0, width: 1000, height: 640, fill: 'url(#grade)', class: 'grade' }, svg);
+  el('rect', { x: -40, y: -40, width: W + 80, height: H + 80, fill: 'url(#grade)', class: 'grade' }, svg);
 
   // Ondas: linhas geométricas que derivam devagar.
   const ondas = el('g', { class: 'ondas', 'aria-hidden': 'true' }, svg);
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < H / 90 - 0.2; i++) {
     const y = 60 + i * 90;
     let d = `M -200 ${y}`;
     for (let x = -200; x < 1200; x += 80) d += ` l 40 -10 l 40 10`;
@@ -101,26 +109,34 @@ export function criarMapa(alvo, { mundos, textos, registrar, href, estado }) {
     linhas.set(chave(a, b), g);
   }
 
+  // as mensagens passam por baixo das ilhas e dos nomes
+  const gPacotes = el('g', { class: 'pacotes', 'aria-hidden': 'true' }, svg);
   const gIlhas = el('g', { class: 'ilhas' }, svg);
   const ilhas = mundos.map((m, i) => {
     const [cx, cy] = POS[i];
     const a = el('a', { href: href ? href(m, i) : `#mundo-${m.id}`, class: `ilha ato-${m.ato} ${estado ? estado(m, i) : ''}`.trim(), 'data-i': i }, gIlhas);
     const g = el('g', { class: 'ilha-corpo' }, a);
     const r = m.forma === 'tri' ? R_TRI : R;
-    el('polygon', { points: poligono(cx, cy, r + 16, m.forma), class: 'raso' }, g);
-    el('polygon', { points: poligono(cx, cy + 9, r, m.forma), class: 'base' }, g);
-    el('polygon', { points: poligono(cx, cy, r, m.forma), class: 'face' }, g);
-    if (m.forma !== 'tri') el('polygon', { points: poligono(cx, cy, R * 0.45, m.forma), class: 'miolo' }, g);
-    el('circle', { cx, cy, r: R + 20, class: 'pulso' }, g);
-    if (estado && estado(m, i) === 'feito') el('path', { d: `M${cx + 22} ${cy - 40}l6 6 12-13`, class: 'visto' }, g);
-    const num = el('text', { x: cx, y: cy + (m.forma === 'tri' ? 12 : 5), class: 'num', 'aria-hidden': 'true' }, g);
-    num.textContent = m.n;
-    const nome = el('text', { x: cx, y: cy + R + 36, class: 'nome', lang: 'en' }, a);
-    nome.textContent = m.nome;
+    if (arte) {
+      const l = alto ? 226 : 213;
+      el('image', { href: arte(m), x: cx - l / 2, y: cy - l * 0.388, width: l, height: l * 0.7184, class: 'desenho' }, g);
+      el('ellipse', { cx, cy: cy + 6, rx: l * 0.395, ry: l * 0.248, class: 'pulso' }, g);
+      if (estado && estado(m, i) === 'feito') { el('circle', { cx: cx + l * 0.303, cy: cy - l * 0.184, r: 13, class: 'visto-fundo' }, g); el('path', { d: `M${cx + l * 0.303 - 6} ${cy - l * 0.184}l4 5 8-9`, class: 'visto' }, g); }
+    } else {
+      el('polygon', { points: poligono(cx, cy, r + 16, m.forma), class: 'raso' }, g);
+      el('polygon', { points: poligono(cx, cy + 9, r, m.forma), class: 'base' }, g);
+      el('polygon', { points: poligono(cx, cy, r, m.forma), class: 'face' }, g);
+      if (m.forma !== 'tri') el('polygon', { points: poligono(cx, cy, R * 0.45, m.forma), class: 'miolo' }, g);
+      el('circle', { cx, cy, r: R + 20, class: 'pulso' }, g);
+      if (estado && estado(m, i) === 'feito') el('path', { d: `M${cx + 22} ${cy - 40}l6 6 12-13`, class: 'visto' }, g);
+      const num = el('text', { x: cx, y: cy + (m.forma === 'tri' ? 12 : 5), class: 'num', 'aria-hidden': 'true' }, g);
+      num.textContent = m.n;
+    }
+    const nome = el('text', { x: cx, y: arte ? cy + (alto ? 88 : 80) : cy + R + 36, class: 'nome', lang: 'en' }, a);
+    if (arte) el('tspan', { class: 'nome-n' }, nome).textContent = `${m.n} `;
+    nome.append(m.nome);
     return a;
   });
-
-  const gPacotes = el('g', { class: 'pacotes', 'aria-hidden': 'true' }, svg);
 
   // A andorinha (arte facetada de arte.js), com as asas batendo.
   const ave = el('g', { class: 'tern', 'aria-hidden': 'true' }, svg);

@@ -19,10 +19,32 @@ let problemas = 0;
 async function auditar(p, nome) {
   await p.waitForTimeout(300);
   await p.addScriptTag({ content: AXE });
-  const v = await p.evaluate(async tags => (await axe.run(document, { runOnly: { type: 'tag', values: tags } })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`), TAGS);
+  const v = await p.evaluate(async tags => {
+    // Durante a leitura do axe, topo e botão presos voltam ao fluxo: ele mede o alvo parado, sem a sobreposição da rolagem (coberta pelo teste de foco abaixo)
+    const presas = [...document.querySelectorAll('body *')].filter(e => ['sticky', 'fixed'].includes(getComputedStyle(e).position));
+    presas.forEach(e => { e.style.position = 'static'; });
+    const r = await axe.run(document, { runOnly: { type: 'tag', values: tags } });
+    presas.forEach(e => { e.style.position = ''; });
+    return r.violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`);
+  }, TAGS);
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select,[role=button],[role=tab]')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.width < 24 || r.height < 24) && !e.closest('p, li, td, dd, figcaption') && !(e.tagName === 'INPUT' && e.closest('label')); }).map(e => (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 30)));
-  const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
+  // Foco à vista (WCAG 2.4.11): o que recebe foco não pode ficar atrás do topo nem do botão preso embaixo.
+  const cobertos = await p.evaluate(() => {
+    const presas = [...document.querySelectorAll('body *')].filter(e => ['sticky', 'fixed'].includes(getComputedStyle(e).position) && getComputedStyle(e).pointerEvents !== 'none' && e.getBoundingClientRect().height > 0);
+    const antes = document.activeElement, y = scrollY, out = [];
+    document.documentElement.style.scrollBehavior = 'auto';
+    for (const e of document.querySelectorAll('main a[href], main button, main input, main select, main textarea, main summary, main [tabindex="0"]')) {
+      if (e.disabled || !e.getClientRects().length) continue;
+      e.focus();
+      if (document.activeElement !== e) continue;
+      const q = e.getBoundingClientRect(), m = q.top + q.height / 2, x = q.left + q.width / 2;
+      if (presas.some(b => { const k = b.getBoundingClientRect(); return !b.contains(e) && !e.contains(b) && m > k.top && m < k.bottom && x > k.left && x < k.right; })) out.push((e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 30));
+    }
+    antes?.focus?.({ preventScroll: true }); scrollTo(0, y); document.documentElement.style.scrollBehavior = '';
+    return out;
+  });
+  const erros = [...v, ...cobertos.map(x => `foco coberto: ${x}`), ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`); erros.forEach(e => console.log('    ' + e));
 }
@@ -34,7 +56,7 @@ async function novaPagina(b, opts) {
   p.on('pageerror', e => { problemas++; console.log('    erro de JavaScript: ' + e.message); });
   return p;
 }
-const MODOS = [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]];
+const MODOS = [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]].filter(([m]) => !process.env.MODO || m === process.env.MODO); // MODO=celular roda só um tamanho
 const IDIOMA_EN = '#btn-idioma';
 const PRIMEIRA = JSON.parse(readFileSync(new URL('../conteudo/mundos.json', import.meta.url), 'utf8')).mundos[0].missoes[0];
 

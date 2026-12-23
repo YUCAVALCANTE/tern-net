@@ -28,6 +28,15 @@ export function s(tag, attrs = {}, ...filhos) {
   return el;
 }
 
+// Ícones do jogo, no mesmo traço reto da carta náutica (no lugar dos emojis)
+const ICONES = {
+  visto: ['path', { d: 'M4 12.5l5.500 5.500L20 6.500', class: 'ic-traco' }],
+  seguir: ['path', { d: 'M7 4l13 8-13 8z' }],
+  cadeado: ['path', { d: 'M5 11h14v10H5zM8 11V7l2.500-3h3L16 7v4h-2.500V8l-1-1.500h-1L10.500 8v3z' }],
+  chama: ['path', { d: 'M12 2l6 9 1 5-3 5-4 1-4-1-3-5 1-4 3 2z' }],
+};
+export const icone = nome => s('svg', { viewBox: '0 0 24 24', class: `icone icone-${nome}`, 'aria-hidden': 'true', focusable: 'false' }, s(...ICONES[nome]));
+
 let vivo;
 export function anunciar(msg) {
   vivo = vivo || document.getElementById('anuncio');
