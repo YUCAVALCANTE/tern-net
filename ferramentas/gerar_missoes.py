@@ -83,7 +83,7 @@ duas_ilhas = {
         },
         "confira": {
             "pergunta": P("Você abre um vídeo no celular. Nessa conversa, quem é o cliente?", "You open a video on your phone. In this conversation, who is the client?"),
-            "opcoes": [op("O site de vídeos, porque é grande", "The video site, because it's big", False, "Tamanho não define o papel. O site atende o pedido: é o servidor.", "Size doesn't decide the role. The site answers the request: it's the server."),
+            "opcoes": [op("O site de vídeos, porque ele é bem maior", "The video site, because it's much bigger", False, "Tamanho não define o papel. O site atende o pedido: é o servidor.", "Size doesn't decide the role. The site answers the request: it's the server."),
                        op("O celular, porque ele pede o vídeo", "The phone, because it asks for the video", True, "Isso: quem pede é o cliente.", "Right: whoever asks is the client."),
                        op("O roteador de casa", "The home router", False, "O roteador só repassa as mensagens: é um nó de passagem.", "The router only forwards the messages: it's a relay node.")],
         },
@@ -327,7 +327,7 @@ carta = {
             "pergunta": P("Qual camada responde à pergunta “para qual **endereço** vai esta mensagem?”", "Which layer answers “to which **address** is this message going?”"),
             "opcoes": [op("Aplicação", "Application", False, "A aplicação diz o que se quer (o mural), não para onde vai.", "The application says what's wanted (the board), not where it goes."),
                        op("Internet (IP)", "Internet (IP)", True, "Isso: o endereço IP vai no cabeçalho do pacote.", "Right: the IP address goes in the packet header."),
-                       op("Transporte", "Transport", False, "O transporte escolhe o programa (a porta), não a máquina.", "Transport picks the program (the port), not the machine.")],
+                       op("Transporte (TCP ou UDP)", "Transport (TCP or UDP)", False, "O transporte escolhe o programa (a porta), não a máquina.", "Transport picks the program (the port), not the machine.")],
         },
     },
     "etapas": [
@@ -351,7 +351,7 @@ carta = {
                          "opcoes": [P("sim, precisa ler tudo para decidir", "yes, it must read everything to decide"), P("não, só até o endereço IP", "no, only up to the IP address")], "certa": 1,
                          "explica": P("Para escolher a rota basta o endereço de destino, que está no cabeçalho IP. O roteador não precisa (nem deveria) olhar o conteúdo.", "To pick the route, the destination address is enough, and it's in the IP header. The router doesn't need to (and shouldn't) look at the content.")},
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Só o quadro: o endereço do enlace basta", "Just the frame: the link address is enough", False, "O quadro só diz quem é o próximo vizinho, e o vizinho é o próprio Recife. Para saber o destino final, precisa do IP.", "The frame only says who the next neighbour is, and that's the Reef itself. To know the final destination, it needs the IP."),
+                op("Só o quadro: o endereço do enlace já basta para chegar a qualquer rede", "Just the frame: the link address is enough to reach any network at all", False, "O quadro só diz quem é o próximo vizinho, e o vizinho é o próprio Recife. Para saber o destino final, precisa do IP.", "The frame only says who the next neighbour is, and that's the Reef itself. To know the final destination, it needs the IP."),
                 op("Até o pacote IP: o endereço de destino decide a rota", "Up to the IP packet: the destination address decides the route", True, "Isso: roteadores trabalham na camada de internet. Depois põem um quadro novo para o próximo enlace.", "Right: routers work at the internet layer. Then they put on a new frame for the next link."),
                 op("Tudo, até o “GET /mural”", "Everything, down to “GET /board”", False, "O pedido é assunto do Farol (aplicação). O roteador só encaminha.", "The request is the Lighthouse's business (application). The router only forwards.")]},
             "pistas": [P("Que informação é preciso ter para escolher um caminho?", "What information do you need to pick a path?"),
@@ -398,7 +398,7 @@ carta = {
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Sim, as camadas são as mesmas", "Yes, the layers are the same", False, "O OSI tem 7 camadas e o TCP/IP, 4: algumas se juntam.", "OSI has 7 layers and TCP/IP has 4: some merge."),
                      op("Não: descrevem o mesmo caminho com divisões diferentes", "No: they describe the same journey with different divisions", True, "Isso.", "Right."),
-                     op("Não: um é para Wi-Fi e o outro para cabo", "No: one is for Wi-Fi and the other for cable", False, "Os dois valem para qualquer meio.", "Both apply to any medium.")]}}],
+                     op("Não: um serve para redes Wi-Fi e o outro só para redes com cabo", "No: one is meant for Wi-Fi networks and the other only for cabled ones", False, "Os dois valem para qualquer meio.", "Both apply to any medium.")]}}],
     "diario": P("Cada camada põe o seu cabeçalho em volta do que veio de cima (encapsulamento): dados → segmento (portas) → pacote (IP) → quadro (próximo salto). Roteador abre até o IP. Na chegada, a ordem se inverte. OSI tem 7 camadas, TCP/IP tem 4: não são idênticos.",
                 "Each layer puts its header around what came from above (encapsulation): data → segment (ports) → packet (IP) → frame (next hop). A router opens up to IP. On arrival, the order reverses. OSI has 7 layers, TCP/IP has 4: they aren't identical."),
 }
@@ -482,7 +482,7 @@ quem_cuida = {
                          "explica": P("Cada camada usa a de baixo para funcionar. Sem enlace, não há como o IP, o TCP e o HTTP mandarem nada.", "Each layer uses the one below to work. Without a link, IP, TCP and HTTP have no way to send anything.")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Falha embaixo derruba tudo o que está em cima; falha em cima não derruba o que está embaixo", "A failure below brings down everything above; a failure above doesn't bring down what's below", True, "Isso: dependência só de cima para baixo. Por isso o sintoma (“nada funciona”) nem sempre mostra a causa.", "Right: dependency only runs top-down. That's why the symptom (“nothing works”) doesn't always show the cause."),
-                op("Toda falha derruba todas as camadas", "Every failure brings down all layers", False, "Quando o mural trava, os pings ainda voltam: as camadas de baixo seguem.", "When the board crashes, pings still come back: the lower layers carry on."),
+                op("Toda falha derruba todas as camadas ao mesmo tempo, porque uma não funciona sem as outras", "Every failure brings down all the layers at once, because none of them works without the others", False, "Quando o mural trava, os pings ainda voltam: as camadas de baixo seguem.", "When the board crashes, pings still come back: the lower layers carry on."),
                 op("As camadas são independentes", "The layers are independent", False, "Não: cada uma usa a de baixo.", "No: each one uses the one below.")]},
             "pistas": [P("O HTTP consegue chegar ao Farol sem o enlace?", "Can HTTP reach the Lighthouse without the link?"),
                        P("E o enlace precisa do mural para funcionar?", "And does the link need the board in order to work?"),

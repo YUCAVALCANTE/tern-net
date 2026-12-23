@@ -57,7 +57,7 @@ enderecos = {
         {
             "pergunta": [P("Chegaram cinco cartas. Quais destes endereços estão na **mesma rede** que a Vila, **10.0.3.27/24**? Essas a Tern entrega sem sair da ilha.", "Five letters arrived. Which of these addresses are on the **same network** as the Village, **10.0.3.27/24**? Those Tern delivers without leaving the island.")],
             "previsao": {"pergunta": P("10.0.30.5 está na mesma rede que 10.0.3.27/24?", "Is 10.0.30.5 on the same network as 10.0.3.27/24?"),
-                         "opcoes": [P("sim, começa parecido", "yes, it starts the same way"), P("não, o terceiro número é outro", "no, the third number is different")], "certa": 1,
+                         "opcoes": [P("sim, porque os dois começam com 10.0", "yes, because both of them start with 10.0"), P("não, o terceiro número é outro", "no, the third number is different")], "certa": 1,
                          "explica": P("Com /24, os três primeiros números inteiros precisam ser iguais. 3 e 30 são números diferentes, não importa que “pareçam”.", "With /24, the first three whole numbers must match. 3 and 30 are different numbers, however similar they look.")},
             "bancada": {"tipo": "subrede", "ip": "10.0.3.27", "prefixo": 24, "hosts": ["10.0.3.200", "10.0.30.5", "10.0.3.1", "10.1.3.27", "10.0.4.27"], "meta": {"tipo": "mesma"}},
             "resposta": {"tipo": "meta"},
@@ -203,11 +203,11 @@ duas_redes = {
             "quem": "gale",
             "pergunta": [P("Um site na internet recebe pedidos de **três** celulares da mesma casa ao mesmo tempo. Que endereço de origem o site vê nesses pedidos?", "A website receives requests from **three** phones in the same house at the same time. What source address does the site see on those requests?")],
             "previsao": {"pergunta": P("Os três pedidos chegam ao site…", "The three requests reach the site…"),
-                         "opcoes": [P("com três IPs privados diferentes", "with three different private IPs"), P("com o mesmo IP público, o do roteador", "with the same public IP, the router's")], "certa": 1,
+                         "opcoes": [P("com três IPs privados diferentes, um por aparelho", "with three different private IPs, one per device"), P("com o mesmo IP público, o do roteador", "with the same public IP, the router's")], "certa": 1,
                          "explica": P("Na saída, o NAT troca o endereço privado de cada celular pelo IP público do roteador. Para o site, os três vêm do mesmo lugar.", "On the way out, NAT swaps each phone's private address for the router's public IP. To the site, all three come from the same place.")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("O IP público do roteador, igual para os três", "The router's public IP, the same for all three", True, "Isso: o NAT esconde a rede de dentro atrás de um endereço só e lembra quem pediu o quê para devolver as respostas.", "Right: NAT hides the inside network behind a single address and remembers who asked for what to return the answers."),
-                op("192.168.0.10, .11 e .12", "192.168.0.10, .11 and .12", False, "Esses endereços privados não andam pela internet: o roteador troca antes de sair.", "Those private addresses don't travel the internet: the router swaps them before they leave."),
+                op("192.168.0.10, .11 e .12, um para cada aparelho", "192.168.0.10, .11 and .12, one for each device", False, "Esses endereços privados não andam pela internet: o roteador troca antes de sair.", "Those private addresses don't travel the internet: the router swaps them before they leave."),
                 op("127.0.0.1", "127.0.0.1", False, "Esse é o loopback, nunca sai do aparelho.", "That's the loopback, it never leaves the device.")]},
             "pistas": [P("Endereço privado se repete em milhões de casas. Ele serviria para o site responder?", "A private address repeats in millions of houses. Would it work for the site to reply?"),
                        P("Quem fica na fronteira entre a casa e a internet?", "Who sits on the border between the house and the internet?"),
@@ -233,7 +233,7 @@ duas_redes = {
     "revisao": [{"quem": "gale", "pergunta": P("Para que serve o gateway padrão?", "What is the default gateway for?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Receber tudo que vai para fora da rede local", "To receive everything going outside the local network", True, "Isso: é a saída da rede.", "Right: it's the network's way out."),
-                     op("Dar nome aos sites", "To give names to sites", False, "Isso é o DNS, o próximo mundo.", "That's DNS, the next world."),
+                     op("Dar nome aos sites e traduzir cada nome em endereço", "To give names to sites and translate each one to an address", False, "Isso é o DNS, o próximo mundo.", "That's DNS, the next world."),
                      op("Guardar os arquivos da rede", "To store the network's files", False, "Isso seria um servidor de arquivos.", "That would be a file server.")]}}],
     "diario": P("Mesma rede: entrega direta. Outra rede: gateway padrão. Faixas privadas (10.x, 172.16–31.x, 192.168.x) se repetem e não andam na internet; o NAT troca o IP privado pelo público do roteador. 127.0.0.1 é o próprio aparelho.",
                 "Same network: direct delivery. Another network: default gateway. Private ranges (10.x, 172.16–31.x, 192.168.x) repeat and don't travel the internet; NAT swaps the private IP for the router's public one. 127.0.0.1 is the device itself."),
@@ -359,7 +359,7 @@ nome_numero = {
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Porque a resposta ficou no cache até o TTL vencer", "Because the answer stayed in cache until the TTL expired", True, "Isso.", "Right."),
                      op("Porque o site ficou mais leve", "Because the site got lighter", False, "O tamanho do site não muda a consulta DNS.", "The site's size doesn't change the DNS query."),
-                     op("Porque a raiz decorou o seu IP", "Because the root memorised your IP", False, "A raiz nem sabe o IP do site, só quem cuida do final.", "The root doesn't even know the site's IP, only who handles the ending.")]}}],
+                     op("Porque a raiz decorou o seu IP e respondeu direto", "Because the root memorised your IP and answered directly", False, "A raiz nem sabe o IP do site, só quem cuida do final.", "The root doesn't even know the site's IP, only who handles the ending.")]}}],
     "diario": P("DNS traduz nome em IP perguntando do geral ao específico: cache → resolvedor → raiz → TLD → autoritativo. A resposta fica no cache pelo TTL. Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail).",
                 "DNS translates names into IPs, asking from general to specific: cache → resolver → root → TLD → authoritative. The answer stays cached for the TTL. Records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (email)."),
 }
@@ -395,7 +395,7 @@ dns_ou_rede = {
         },
         "confira": {
             "pergunta": P("O ping pelo IP **não** responde. Vale a pena mexer no DNS?", "Ping by IP does **not** answer. Is it worth touching DNS?"),
-            "opcoes": [op("Sim, DNS sempre é o culpado", "Yes, DNS is always to blame", False, "O teste pelo IP nem usa DNS: a falha é antes.", "The IP test doesn't even use DNS: the failure is earlier."),
+            "opcoes": [op("Sim: DNS é sempre o culpado quando um site não abre", "Yes: DNS is always to blame when a site won't open", False, "O teste pelo IP nem usa DNS: a falha é antes.", "The IP test doesn't even use DNS: the failure is earlier."),
                        op("Não: sem rota pelo IP, a falha é de rede", "No: with no route by IP, it's a network failure", True, "Isso: conserte a rede primeiro.", "Right: fix the network first.")],
         },
     },
@@ -411,7 +411,7 @@ dns_ou_rede = {
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("Onde está o defeito?", "Where is the fault?"), "opcoes": [
                 op("No DNS: o nome não está sendo traduzido", "In DNS: the name isn't being translated", True, "Isso: pelo IP chega, pelo nome não.", "Right: by IP it gets there, by name it doesn't."),
-                op("Na rota até o Farol", "In the route to the Lighthouse", False, "O ping pelo IP voltou: a rota está boa.", "The ping by IP came back: the route is fine."),
+                op("Na rota: os pacotes se perdem antes do Farol", "In the route: packets are lost before the Lighthouse", False, "O ping pelo IP voltou: a rota está boa.", "The ping by IP came back: the route is fine."),
                 op("No servidor do mural", "In the board server", False, "O servidor respondeu ao ping pelo IP.", "The server answered the ping by IP.")]},
             "pistas": [P("Compare o ping pelo IP com o ping pelo nome.", "Compare the ping by IP with the ping by name."),
                        P("Se pelo IP funciona, o que sobra?", "If it works by IP, what's left?"),
@@ -427,7 +427,7 @@ dns_ou_rede = {
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("O cache guardou o IP antigo e só vai perguntar de novo quando o TTL vencer", "The cache kept the old IP and will only ask again when the TTL expires", True, "Isso. Por isso, antes de mudar de servidor, se baixa o TTL com antecedência.", "Right. That's why, before moving servers, you lower the TTL in advance."),
                 op("O DNS novo está errado", "The new DNS is wrong", False, "Quem pergunta agora recebe 10.0.2.9: o registro novo está certo.", "Whoever asks now gets 10.0.2.9: the new record is right."),
-                op("O enlace até o servidor novo caiu", "The link to the new server is down", False, "A outra metade chega ao novo: a rota existe.", "The other half reaches the new one: the route exists.")]},
+                op("O enlace até o servidor novo caiu, e o velho responde no lugar dele por enquanto", "The link to the new server is down, and the old one is answering in its place for now", False, "A outra metade chega ao novo: a rota existe.", "The other half reaches the new one: the route exists.")]},
             "pistas": [P("O que o TTL de 1 dia permite que os resolvedores façam?", "What does a 1-day TTL allow resolvers to do?"),
                        P("Quem perguntou às 8h vai perguntar de novo quando?", "When will whoever asked at 8am ask again?"),
                        P("Exemplo resolvido: perguntou às 8h, guardou até as 8h do dia seguinte. Até lá, continua indo para 10.0.2.7.", "Worked example: asked at 8am, kept it until 8am the next day. Until then, it keeps going to 10.0.2.7.")],
@@ -446,7 +446,7 @@ dns_ou_rede = {
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P("A equipe tem razão?", "Is the team right?"), "opcoes": [
             op("Não: o DNS traduz certo; o caminho depois do gateway até o sistema é que falha", "No: DNS translates correctly; the path past the gateway to the system is what fails", True, "Isso: o nome virou IP, mas nem o IP responde.", "Right: the name became an IP, but not even the IP answers."),
-            op("Sim, é DNS", "Yes, it's DNS", False, "O nslookup respondeu com o IP: o DNS funcionou.", "nslookup replied with the IP: DNS worked."),
+            op("Sim: se o sistema não abre pelo nome, o problema é sempre na tradução do nome, não na rede", "Yes: if the system won't open by name, the problem is always in translating that name, not in the network", False, "O nslookup respondeu com o IP: o DNS funcionou.", "nslookup replied with the IP: DNS worked."),
             op("É o cabo do computador", "It's the computer's cable", False, "O gateway respondeu: o cabo local está bom.", "The gateway answered: the local cable is fine.")]},
         "pistas": [P("O nslookup deu um IP?", "Did nslookup give an IP?"),
                    P("E esse IP responde ao ping?", "And does that IP answer ping?"),
@@ -509,7 +509,7 @@ caminho_barato = {
         {
             "pergunta": [P("Leve um pacote da **Vila** ao **Farol** pelo caminho de **menor custo**. Escolha o próximo salto a cada ilha.", "Take a packet from the **Village** to the **Lighthouse** along the **lowest-cost** path. Choose the next hop at each island.")],
             "previsao": {"pergunta": P("O caminho mais barato…", "The cheapest path…"),
-                         "opcoes": [P("é sempre o de menos saltos", "is always the one with fewest hops"), P("pode ter mais saltos, se forem baratos", "may have more hops, if they're cheap")], "certa": 1,
+                         "opcoes": [P("é sempre o que tem o menor número de saltos", "is always the one with the smallest number of hops"), P("pode ter mais saltos, se forem baratos", "may have more hops, if they're cheap")], "certa": 1,
                          "explica": P("Vários enlaces baratos podem somar menos que um caro.", "Several cheap links can add up to less than one expensive one.")},
             "bancada": {"tipo": "rotas", "de": "V", "para": "F", "largura": 640, "altura": 380, "nos": ROTA_NOS,
                         "enlaces": [enl("V", "R", custo=1), enl("V", "P", custo=4), enl("R", "B", custo=6), enl("R", "P", custo=1), enl("P", "B", custo=2), enl("B", "F", custo=1), enl("R", "F", custo=10)]},
@@ -526,7 +526,7 @@ caminho_barato = {
                       "linhas": [[P("Vila", "Village"), P("Vila", "Village"), 1], [P("Porto", "Harbour"), P("Porto", "Harbour"), 1], [P("Baía", "Bay"), P("Porto", "Harbour"), 3], [P("Farol", "Lighthouse"), "?", "?"]],
                       "legenda": P("Tabela do Recife", "The Reef's table")},
             "previsao": {"pergunta": P("O Recife tem enlace direto com o Farol (custo 10). Ele usa esse enlace?", "The Reef has a direct link to the Lighthouse (cost 10). Does it use that link?"),
-                         "opcoes": [P("sim, direto é sempre melhor", "yes, direct is always better"), P("não, se houver caminho mais barato", "no, if there's a cheaper path")], "certa": 1,
+                         "opcoes": [P("sim, enlace direto é sempre melhor", "yes, a direct link is always better"), P("não, se houver caminho mais barato", "no, if there's a cheaper path")], "certa": 1,
                          "explica": P("Pelo Porto e pela Baía custa 1 + 2 + 1 = 4, bem menos que 10.", "Via the Harbour and the Bay it costs 1 + 2 + 1 = 4, much less than 10.")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Porto (custo total 4)", "Harbour (total cost 4)", True, "Isso: o Recife só precisa saber que o próximo salto é o Porto; o Porto decide o resto.", "Right: the Reef only needs to know the next hop is the Harbour; the Harbour decides the rest."),
@@ -592,7 +592,7 @@ enlace_caiu = {
         },
         "confira": {
             "pergunta": P("Uma rota estática aponta para um enlace que caiu. O que acontece?", "A static route points to a link that went down. What happens?"),
-            "opcoes": [op("Ela se corrige sozinha", "It fixes itself", False, "Estática não muda sozinha: é isso que a define.", "Static doesn't change on its own: that's what defines it."),
+            "opcoes": [op("Ela se corrige sozinha assim que o vizinho avisa", "It fixes itself as soon as a neighbour reports it", False, "Estática não muda sozinha: é isso que a define.", "Static doesn't change on its own: that's what defines it."),
                        op("Os pacotes se perdem até alguém trocar a rota", "Packets are lost until someone changes the route", True, "Isso.", "Right.")],
         },
     },
@@ -629,7 +629,7 @@ enlace_caiu = {
             "pergunta": [P("Logo depois que o enlace caiu, alguns pacotes se perderam por alguns segundos, e depois tudo voltou. O que aconteceu nesses segundos?", "Right after the link went down, some packets were lost for a few seconds, and then everything came back. What happened in those seconds?")],
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Convergência: os roteadores ainda estavam trocando o mapa novo", "Convergence: the routers were still exchanging the new map", True, "Isso: até todos concordarem, alguns ainda mandavam pelo enlace caído.", "Right: until all of them agreed, some still sent via the downed link."),
-                op("O DNS estava errado", "DNS was wrong", False, "O DNS não sabe de enlaces; o problema era de rota.", "DNS knows nothing of links; the problem was routing."),
+                op("O DNS estava errado: ele ainda mandava para o endereço antigo", "DNS was wrong: it was still sending people to the old address", False, "O DNS não sabe de enlaces; o problema era de rota.", "DNS knows nothing of links; the problem was routing."),
                 op("O Farol desligou", "The Lighthouse switched off", False, "Se o Farol tivesse desligado, nada teria voltado sozinho.", "If the Lighthouse had switched off, nothing would have come back on its own.")]},
             "pistas": [P("Os roteadores descobrem a queda todos no mesmo instante?", "Do the routers all discover the failure at the same instant?"),
                        P("Enquanto um roteador não sabe, para onde ele manda?", "While a router doesn't know, where does it send?"),
@@ -654,7 +654,7 @@ enlace_caiu = {
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Recalcula sozinho quando um enlace cai", "It recalculates on its own when a link goes down", True, "Isso.", "Right."),
                      op("Nunca perde pacotes", "It never loses packets", False, "Durante a convergência, pode perder.", "During convergence, it can lose some."),
-                     op("Não precisa de enlaces redundantes", "It doesn't need redundant links", False, "Sem outro caminho, não há o que recalcular.", "Without another path, there's nothing to recalculate.")]}}],
+                     op("Não precisa de enlaces redundantes para funcionar", "It doesn't need any redundant links in order to work", False, "Sem outro caminho, não há o que recalcular.", "Without another path, there's nothing to recalculate.")]}}],
     "diario": P("Rota estática não muda sozinha; roteamento dinâmico (OSPF, BGP) recalcula o menor caminho quando um enlace cai. Até todos concordarem (convergência), pacotes podem se perder. Com redundância, a falha vira lentidão, não parada.",
                 "A static route doesn't change on its own; dynamic routing (OSPF, BGP) recalculates the shortest path when a link fails. Until all agree (convergence), packets may be lost. With redundancy, a failure becomes slowness, not a stop."),
 }

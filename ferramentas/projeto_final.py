@@ -73,7 +73,7 @@ PROJETO = {
          "resposta": {"tipo": "escolha", "opcoes": [
              op("1, se for um servidor bom", "1, if it's a good server", False, "Um servidor só é ponto único de falha, por melhor que seja.", "A single server is a single point of failure, however good it is.", ),
              op("2 ou mais, atrás de um balanceador com checagem de saúde", "2 or more, behind a balancer with health checks", True, "", ""),
-             op("Tanto faz, a rede é que precisa de redundância", "Doesn't matter, it's the network that needs redundancy", False, "Rede redundante até um servidor único continua parando quando ele cai.", "A redundant network leading to a single server still stops when it fails.")]}},
+             op("Tanto faz: a rede é que precisa de redundância, o servidor não", "It doesn't matter: it's the network that needs redundancy, not the server", False, "Rede redundante até um servidor único continua parando quando ele cai.", "A redundant network leading to a single server still stops when it fails.")]}},
         # ---------------- Capacidade ----------------
         {"id": "c1", "criterio": "capacidade", "pontos": 10,
          "pergunta": P("Pico de **480** pedidos/s, servidores de **200** pedidos/s. Quantos servidores com **N+1**?", "Peak of **480** requests/s, servers of **200** requests/s. How many servers with **N+1**?"),
@@ -96,7 +96,7 @@ PROJETO = {
          "pergunta": P("O mural tem login para os moradores. O que o plano exige?", "The board has a login for residents. What does the plan require?"),
          "resposta": {"tipo": "escolha", "opcoes": [
              op("HTTPS com certificado válido para o nome do mural", "HTTPS with a valid certificate for the board's name", True, "", ""),
-             op("HTTP na porta 80, que é mais rápido", "HTTP on port 80, which is faster", False, "Senhas em HTTP viajam abertas: qualquer um no Wi-Fi do Porto lê.", "Passwords over HTTP travel in the clear: anyone on the Harbour Wi-Fi reads them."),
+             op("HTTP na porta 80, que é mais rápido e não precisa de certificado", "HTTP on port 80, which is faster and doesn't need a certificate", False, "Senhas em HTTP viajam abertas: qualquer um no Wi-Fi do Porto lê.", "Passwords over HTTP travel in the clear: anyone on the Harbour Wi-Fi reads them."),
              op("UDP, para não ter aperto de mão", "UDP, to avoid the handshake", False, "Login precisa chegar inteiro e cifrado: TCP com TLS.", "A login must arrive whole and encrypted: TCP with TLS.")]}},
     ],
 }

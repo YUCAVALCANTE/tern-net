@@ -62,7 +62,7 @@ dividir = {
         {
             "pergunta": [P("Chegam **540** pedidos por segundo. Ajuste os **pesos** para ninguém transbordar.", "**540** requests per second arrive. Adjust the **weights** so nobody overflows.")],
             "previsao": {"pergunta": P("Para não transbordar, os pesos devem seguir…", "To avoid overflowing, the weights should follow…"),
-                         "opcoes": [P("o mesmo número para todos", "the same number for everyone"), P("a proporção das capacidades (3 : 2 : 1)", "the ratio of the capacities (3 : 2 : 1)")], "certa": 1,
+                         "opcoes": [P("o mesmo número para todos, para ninguém reclamar", "the same number for everyone, to keep things fair"), P("a proporção das capacidades (3 : 2 : 1)", "the ratio of the capacities (3 : 2 : 1)")], "certa": 1,
                          "explica": P("Com pesos 3, 2 e 1, cada um recebe na mesma proporção da sua capacidade: 270, 180 e 90.", "With weights 3, 2 and 1, each gets in the same ratio as its capacity: 270, 180 and 90.")},
             "bancada": {"tipo": "balancear", "total": 540, "servidores": [srv("Farol", "Lighthouse", 300), srv("Porto", "Harbour", 200), srv("Vila", "Village", 100)], "meta": {"tipo": "sem-estouro"}},
             "resposta": {"tipo": "meta"},
@@ -134,7 +134,7 @@ servidor_cai = {
         "confira": {
             "pergunta": P("Para que serve a checagem de saúde?", "What is the health check for?"),
             "opcoes": [op("Tirar da roda o servidor que não responde", "To remove from rotation the server that doesn't answer", True, "Isso: sem ela, pedidos vão para um servidor morto.", "Right: without it, requests go to a dead server."),
-                       op("Deixar o servidor mais rápido", "To make the server faster", False, "Ela só pergunta se está vivo.", "It only asks whether it's alive.")],
+                       op("Deixar mais rápido o servidor que está lento", "To speed up the server that has become slow", False, "Ela só pergunta se está vivo.", "It only asks whether it's alive.")],
         },
     },
     "etapas": [
@@ -169,7 +169,7 @@ servidor_cai = {
             "pergunta": [P("Lembra do começo da tarde, quando o Porto caiu e metade da Vila viu erro por alguns minutos? O que faltou?", "Remember early afternoon, when the Harbour fell and half the Village saw errors for a few minutes? What was missing?")],
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Uma checagem de saúde frequente, para tirar o Porto da roda logo", "A frequent health check, to remove the Harbour from rotation quickly", True, "Isso: o balanceador só soube da queda minutos depois e seguiu mandando pedidos para lá.", "Right: the balancer only learned of the failure minutes later and kept sending requests there."),
-                op("Mais memória no Porto", "More memory in the Harbour", False, "O Porto caiu de vez; memória não mudaria para onde os pedidos iam.", "The Harbour went down entirely; memory wouldn't change where requests went."),
+                op("Mais memória no Porto, para ele aguentar os pedidos enquanto está fora", "More memory in the Harbour, so it can hold the requests while it's down", False, "O Porto caiu de vez; memória não mudaria para onde os pedidos iam.", "The Harbour went down entirely; memory wouldn't change where requests went."),
                 op("Trocar HTTPS por HTTP", "Swap HTTPS for HTTP", False, "Nada a ver: o problema era mandar pedido para servidor morto.", "Unrelated: the problem was sending requests to a dead server.")]},
             "pistas": [P("Quem decide para onde vai cada pedido?", "Who decides where each request goes?"),
                        P("Como ele descobre que um servidor caiu?", "How does it find out a server is down?"),
@@ -247,7 +247,7 @@ isolada = {
             "resposta": {"tipo": "escolha", "pergunta": P("Qual é a causa raiz?", "What is the root cause?"), "opcoes": [
                 op("O enlace entre a Baía e o Recife (a rota para logo depois do gateway)", "The link between the Bay and the Reef (the route stops right past the gateway)", True, "Isso: o traceroute morre no primeiro salto depois do gateway. DNS e mural falham por consequência.", "Right: traceroute dies at the first hop past the gateway. DNS and the board fail as a consequence."),
                 op("O DNS", "DNS", False, "O DNS nem foi alcançado: a falha vem antes.", "DNS wasn't even reached: the failure comes earlier."),
-                op("O servidor do mural", "The board server", False, "Nenhum pacote chegou perto do Farol.", "No packet got anywhere near the Lighthouse.")]},
+                op("O servidor do mural: ele recebe os pedidos, mas não consegue responder a ninguém", "The board server: it receives the requests, but it can't manage to reply to anyone", False, "Nenhum pacote chegou perto do Farol.", "No packet got anywhere near the Lighthouse.")]},
             "pistas": [P("Qual é o primeiro teste que falha, de baixo para cima?", "Which is the first test to fail, bottom-up?"),
                        P("O traceroute mostra até onde o pacote chegou.", "Traceroute shows how far the packet got."),
                        P("Exemplo resolvido: enlace ok, gateway ok, traceroute para depois do gateway → enlace Baía–Recife.", "Worked example: link ok, gateway ok, traceroute stops past the gateway → Bay–Reef link.")],
@@ -291,7 +291,7 @@ isolada = {
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("no enlace ou roteador logo depois do gateway", "in the link or router just past the gateway", True, "Isso.", "Right."),
                      op("no DNS", "in DNS", False, "Traceroute pelo IP não depende de DNS.", "Traceroute by IP doesn't depend on DNS."),
-                     op("no navegador", "in the browser", False, "O navegador nem entrou na história.", "The browser isn't involved at all.")]}}],
+                     op("no navegador, que não montou o pedido do jeito certo", "in the browser, which didn't build the request properly", False, "O navegador nem entrou na história.", "The browser isn't involved at all.")]}}],
     "diario": P("Diagnóstico: de baixo para cima, até a primeira falha (o traceroute mostra onde a rota para). Consertar é metade: tire o ponto único de falha fechando um anel, com o enlace que protege mais gastando menos.",
                 "Troubleshooting: bottom-up, to the first failure (traceroute shows where the route stops). Fixing is half of it: remove the single point of failure by closing a ring, with the link that protects most for the least."),
 }
@@ -333,7 +333,7 @@ nova_ilha = {
         "confira": {
             "pergunta": P("Qual pergunta vem primeiro no projeto da ilha?", "Which question comes first in the island's design?"),
             "opcoes": [op("Quantos endereços ela precisa", "How many addresses it needs", True, "Isso: sem endereços, nada se fala.", "Right: without addresses, nothing talks."),
-                       op("Qual servidor terá mais peso", "Which server gets more weight", False, "Isso é capacidade, a última pergunta.", "That's capacity, the last question.")],
+                       op("Qual servidor terá mais peso na divisão", "Which server gets more weight in the split", False, "Isso é capacidade, a última pergunta.", "That's capacity, the last question.")],
         },
     },
     "etapas": [

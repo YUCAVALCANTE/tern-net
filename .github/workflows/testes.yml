@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Respostas sem padrão (posição e tamanho das alternativas)
+        run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js sw.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || exit 1; done
       - name: Missões e páginas de aula geradas a partir do conteúdo

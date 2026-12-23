@@ -135,8 +135,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, DNS sempre é o culpado",
-      "en": "Yes, DNS is always to blame"
+      "pt": "Sim: DNS é sempre o culpado quando um site não abre",
+      "en": "Yes: DNS is always to blame when a site won't open"
      },
      "ok": false,
      "fb": {
@@ -246,8 +246,8 @@
      },
      {
       "texto": {
-       "pt": "Na rota até o Farol",
-       "en": "In the route to the Lighthouse"
+       "pt": "Na rota: os pacotes se perdem antes do Farol",
+       "en": "In the route: packets are lost before the Lighthouse"
       },
       "ok": false,
       "fb": {
@@ -343,8 +343,8 @@
      },
      {
       "texto": {
-       "pt": "O enlace até o servidor novo caiu",
-       "en": "The link to the new server is down"
+       "pt": "O enlace até o servidor novo caiu, e o velho responde no lugar dele por enquanto",
+       "en": "The link to the new server is down, and the old one is answering in its place for now"
       },
       "ok": false,
       "fb": {
@@ -463,8 +463,8 @@
     },
     {
      "texto": {
-      "pt": "Sim, é DNS",
-      "en": "Yes, it's DNS"
+      "pt": "Sim: se o sistema não abre pelo nome, o problema é sempre na tradução do nome, não na rede",
+      "en": "Yes: if the system won't open by name, the problem is always in translating that name, not in the network"
      },
      "ok": false,
      "fb": {

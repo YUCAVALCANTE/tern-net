@@ -199,8 +199,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Ela se corrige sozinha",
-      "en": "It fixes itself"
+      "pt": "Ela se corrige sozinha assim que o vizinho avisa",
+      "en": "It fixes itself as soon as a neighbour reports it"
      },
      "ok": false,
      "fb": {
@@ -463,8 +463,8 @@
      },
      {
       "texto": {
-       "pt": "O DNS estava errado",
-       "en": "DNS was wrong"
+       "pt": "O DNS estava errado: ele ainda mandava para o endereço antigo",
+       "en": "DNS was wrong: it was still sending people to the old address"
       },
       "ok": false,
       "fb": {
@@ -666,8 +666,8 @@
      },
      {
       "texto": {
-       "pt": "Não precisa de enlaces redundantes",
-       "en": "It doesn't need redundant links"
+       "pt": "Não precisa de enlaces redundantes para funcionar",
+       "en": "It doesn't need any redundant links in order to work"
       },
       "ok": false,
       "fb": {

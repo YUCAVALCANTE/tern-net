@@ -320,8 +320,8 @@
      },
      {
       "texto": {
-       "pt": "O servidor do mural",
-       "en": "The board server"
+       "pt": "O servidor do mural: ele recebe os pedidos, mas não consegue responder a ninguém",
+       "en": "The board server: it receives the requests, but it can't manage to reply to anyone"
       },
       "ok": false,
       "fb": {
@@ -688,8 +688,8 @@
      },
      {
       "texto": {
-       "pt": "no navegador",
-       "en": "in the browser"
+       "pt": "no navegador, que não montou o pedido do jeito certo",
+       "en": "in the browser, which didn't build the request properly"
       },
       "ok": false,
       "fb": {

@@ -467,8 +467,8 @@
      },
      {
       "texto": {
-       "pt": "Toda falha derruba todas as camadas",
-       "en": "Every failure brings down all layers"
+       "pt": "Toda falha derruba todas as camadas ao mesmo tempo, porque uma não funciona sem as outras",
+       "en": "Every failure brings down all the layers at once, because none of them works without the others"
       },
       "ok": false,
       "fb": {
