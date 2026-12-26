@@ -2,6 +2,7 @@
 // prever bem com certeza, resolver casos novos sem ajuda, revisar). Não liberam nada (GDD: XP não substitui domínio).
 import { L } from './i18n.js';
 import { h } from './ui.js';
+import { ESTACOES } from '../travessia/indice.js';
 
 const doMundo = (no, cor, icone, nome, desc) => ({
   id: `mundo-${no}`, cor, icone, nome, desc,
@@ -70,6 +71,14 @@ export const CONQUISTAS = [
   },
 ];
 
+// Selo do nível avançado. Fica fora de CONQUISTAS de propósito: não entra na contagem do curso nem no certificado.
+export const seloTravessia = st => {
+  const feitos = ESTACOES.filter(e => st.avancado?.[e.id]?.concluida).length;
+  return { id: 'travessia', cor: '#1F6F78', icone: 'M3 5c5 0 7 3 9 7s4 7 9 7M12 9.500l2.500 2.500-2.500 2.500-2.500-2.500zM17 4l4 1-3 3M3 19h5', feitos, total: ESTACOES.length, ganha: feitos >= ESTACOES.length,
+    nome: { pt: 'Nível avançado', en: 'Advanced level' },
+    desc: { pt: `Ligou as ${ESTACOES.length} estações da Grande Travessia. Conta à parte do curso.`, en: `Connected all ${ESTACOES.length} stations of the Great Crossing. Counted apart from the course.` } };
+};
+
 export function calcularConquistas(C, st) {
   // mundos ainda sem missões (em breve) não mostram insígnia
   return CONQUISTAS.map(c => {
@@ -102,7 +111,7 @@ export function secaoConquistas(C, st) {
   return h('section', { class: 'conquistas', 'aria-labelledby': 'conq-t' },
     h('div', { class: 'conq-cab' }, h('h2', { id: 'conq-t' }, L('Conquistas', 'Achievements')),
       h('p', { class: 'small' }, L(`${n} de ${lista.length}. Marcam o caminho; não liberam nada.`, `${n} of ${lista.length}. They mark the path; they don't unlock anything.`))),
-    h('ul', { class: 'conq-lista' }, lista.map(c => h('li', { class: `conq ${c.ganha ? 'ganha' : ''}` },
+    h('ul', { class: 'conq-lista' }, [...lista, seloTravessia(st)].map(c => h('li', { class: `conq ${c.ganha ? 'ganha' : ''}` },
       seloSVG(c, c.ganha),
       h('div', {}, h('b', {}, L(c.nome.pt, c.nome.en)), h('p', {}, L(c.desc.pt, c.desc.en)),
         h('p', { class: 'conq-prog' }, rotuloProgresso(c),

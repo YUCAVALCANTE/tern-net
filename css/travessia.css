@@ -28,6 +28,8 @@
 .tv-conta { color: var(--ceu-t); }
 .tv-conta b { color: var(--claro); }
 .tv-nota { max-width: 66ch; font-size: 1rem; color: var(--ceu-t); margin: 14px 0 0; }
+.tv-selo { display: flex; align-items: center; gap: 14px; font: 600 1.2rem var(--serifa); color: var(--ouro-claro); }
+.tv-selo .selo-svg { width: 64px; height: 64px; flex: none; }
 .tv-mapa { position: relative; background: #234C66; overflow: hidden; }
 .tv-mar { position: absolute; inset: 0; max-width: none; }
 .tv-fundo { fill: #0F2A3B; opacity: .13; }
@@ -114,6 +116,8 @@
 .tv-cod { background: #132C3D; color: #F2F4EF; font: 500 .92rem/1.6 var(--mono); padding: 14px 16px; margin: 10px 0 0; overflow-x: auto; border-radius: 4px; tab-size: 2; }
 .tv-cod code { font: inherit; }
 
+.tv-estacao h2, .tv-estacao h3, .tv-estacao p, .tv-estacao li, .tv-estacao dd, .tv-estacao label { overflow-wrap: anywhere; }
+
 /* bancada */
 .tv-lab { position: relative; background: #132C3D; padding: 26px 0 96px; }
 .tv-lab > .envelope { max-width: 1360px; }
@@ -147,6 +151,8 @@
 .tv-pistas li::marker { font-family: var(--mono); color: #E5BB57; }
 .tv-pistas:not(:empty) { margin: 6px 0 16px; }
 .tv-solucao { margin: 10px 0 18px; }
+.tv-solucao summary { cursor: pointer; min-height: 32px; color: #BCD7EC; }
+@media (min-width: 1001px) and (min-height: 780px) { .tv-bancada.tipo-config .tv-lado { position: sticky; top: 84px; } }
 .tv-res:focus { outline: none; }
 .tv-veredito { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; }
 .tv-veredito p { margin: 0; font: 600 1.25rem/1.25 var(--serifa); }
@@ -229,15 +235,21 @@ button.tv-prova[aria-pressed="true"] { background: rgba(229, 187, 87, .15); box-
 .tv-vizinhas a { font: 600 1.15rem var(--serifa); text-decoration: none; min-height: 44px; } .tv-vizinhas a:hover { text-decoration: underline; } .tv-vizinhas a span { display: block; font: 500 .88rem var(--mono); color: #45596A; } .tv-vizinhas .sul { text-align: right; }
 
 @media (max-width: 1000px) {
-  .tv-duas { grid-template-columns: minmax(0, 1fr); }
+  .tv-duas, .tv-bancada.so .tv-duas { grid-template-columns: minmax(0, 1fr); }
+  /* numa coluna só, o que se lê antes (mapa da rede, dados, captura) vem antes do que se escreve */
+  .tv-lado { display: contents; } .tv-lado > .tv-figura, .tipo-campos .tv-lado > *, .tipo-filtro .tv-painel { order: -1; } .tv-lado > .tv-painel:empty { display: none; }
+  .tv-terminal, .tipo-config .tv-painel { order: 1; } .tipo-filtro .tv-tabela { max-height: 320px; }
   .tv-exemplo, .tv-fim { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 760px) {
-  /* no celular o topo da travessia vira uma linha só, com o nome do jogo */
+@media (max-width: 900px) {
+  /* em tela estreita o topo da travessia vira uma linha só, com o nome do jogo */
   .na-travessia .menu, .na-travessia .conta-btn:not(.dentro) { display: none; }
   .na-travessia .topo-linha { flex-wrap: nowrap; min-height: 54px; gap: 8px; }
   .na-travessia .marca { font-size: 1.15rem; gap: 6px; } .na-travessia .marca-icone { width: 30px; height: 30px; }
   .na-travessia .botao-icone { padding: 7px 11px; }
+}
+@media (max-width: 760px) {
+  .tv-cena .tv-cabo, .tv-cena .tv-cabo-capa { display: none; }
   .tv-abre-txt { padding-top: 26px; padding-bottom: 145px; }
   .tv-lead { font-size: 1.0625rem; }
   .tv-cena-corpo { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; padding-bottom: 40px; }

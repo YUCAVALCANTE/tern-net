@@ -21,7 +21,7 @@ const quando = (d, W) => (W < 520 ? d[0] : d[1]);
 export function mapaRede(cena) {
   let foco = null;
   const nomes = Object.keys(cena.nos), desenhar = W => {
-    const cel = W < 520, reta = new Set(nomes.map(k => cena.nos[k].y)).size === 1, H = reta ? (cel ? 150 : 210) : cel ? 330 : Math.min(400, Math.round(W * 0.6)), tam = cel ? 62 : 92, topo = cel ? 34 : 50, xs = nomes.map(k => cena.nos[k].x), ys = nomes.map(k => cena.nos[k].y), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], mx = Math.max(cel ? 32 : 56, ...nomes.filter(k => [x0, x1].includes(cena.nos[k].x)).map(k => (k.length * (cel ? 7.3 : 8.2) + 18) / 2));
+    const cel = W < 520, reta = new Set(nomes.map(k => cena.nos[k].y)).size === 1, H = reta ? (cel ? 150 : 210) : cel ? 330 : Math.min(400, Math.round(W * 0.6)), tam = cel ? 62 : 92, topo = cel ? 48 : 70, xs = nomes.map(k => cena.nos[k].x), ys = nomes.map(k => cena.nos[k].y), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], mx = Math.max(cel ? 32 : 56, ...nomes.filter(k => [x0, x1].includes(cena.nos[k].x)).map(k => (k.length * (cel ? 7.3 : 8.2) + 18) / 2));
     const pos = Object.fromEntries(nomes.map(k => [k, { x: mx + (cena.nos[k].x - x0) / (x1 - x0 || 1) * (W - 2 * mx), y: y1 === y0 ? H / 2 : topo + (cena.nos[k].y - y0) / (y1 - y0) * (H - topo - (cel ? 48 : 58)) }]));
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' });
     for (let y = 26, k = 0; y < H; y += 46, k++) svg.append(s('path', { d: `M${(k * 97) % W} ${y}l14 -4l14 4l14 -4l14 4`, class: 'tv-onda' }));
@@ -30,7 +30,7 @@ export function mapaRede(cena) {
       const [a, ia] = pa.split(':'), [b, ib] = pb.split(':'), A = pos[a], B = pos[b], d = Math.hypot(B.x - A.x, B.y - A.y), u = [(B.x - A.x) / d, (B.y - A.y) / d], cai = cortado(a, b);
       svg.append(s('path', { d: `M${n(A.x)} ${n(A.y + 5)}L${n(B.x)} ${n(B.y + 5)}`, class: 'tv-cabo-sombra' }), s('path', { d: `M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}`, class: `tv-fio${cai ? ' cortado' : ''}` }));
       if (cai) { const m = [(A.x + B.x) / 2, (A.y + B.y) / 2]; rot.push(s('path', { d: `M${n(m[0] - 8)} ${n(m[1] - 8)}l16 16m0 -16l-16 16`, class: 'tv-x' })); }
-      if (!cena.bgp && !(cel && d < 96)) for (const [P, i, k] of [[A, ia, 1], [B, ib, -1]]) if (i !== 'e0') { const q = Math.min(tam * 0.56 + (Math.abs(u[1]) > 0.8 ? 14 : 4), d * 0.4); rot.push(s('text', { x: n(P.x + u[0] * k * q + (Math.abs(u[1]) > 0.8 ? 14 : 0)), y: n(P.y + u[1] * k * q - 5), 'text-anchor': 'middle', class: 'tv-iface' }, i)); }
+      if (!cena.bgp && !(cel && d < 96)) for (const [P, i, k] of [[A, ia, 1], [B, ib, -1]]) if (i !== 'e0') { const q = Math.min(tam * 0.56 + (Math.abs(u[1]) > 0.8 ? 14 : u[1] * k > 0.35 ? 26 : 4), d * 0.4); rot.push(s('text', { x: n(P.x + u[0] * k * q + (Math.abs(u[1]) > 0.8 ? 14 : 0)), y: n(P.y + u[1] * k * q - 5), 'text-anchor': 'middle', class: 'tv-iface' }, i)); }
     }
     const cam = (f.cam || []).filter(x => pos[x]);
     if (cam.length > 1) {
@@ -77,10 +77,10 @@ function tempo(v) {
   const el = elastico('tv-tempo', W => {
     const lh = 46, H = v.faixas.length * lh + 34, svg = s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' }), px = t => 8 + Math.min(t, v.ate) / v.ate * (W - 16), passo = [6, 12, 24, 48, 96].find(p => v.ate / p <= (W < 520 ? 6 : 10)) || 120;
     for (let t = 0; t <= v.ate; t += passo) svg.append(s('path', { d: `M${n(px(t))} 0V${H - 22}`, class: 'tv-grade' }), s('text', { x: n(px(t)), y: H - 6, 'text-anchor': t ? (t + passo > v.ate ? 'end' : 'middle') : 'start', class: 'tv-iface' }, `${t}h`));
-    v.faixas.forEach((x, k) => { const y = k * lh + 18, a = px(x.ini), b = px(x.fim); svg.append(s('text', { x: 8, y: y - 4, class: 'tv-iface' }, `${x.rotulo}  ·  ${x.txt}`)); if (x.cauda && x.cauda > x.fim) svg.append(s('rect', { x: n(b), y: y + 2, width: n(Math.max(0, px(x.cauda) - b)), height: 16, class: `tv-cauda ${x.tom}` })); svg.append(s('rect', { x: n(a), y: y + 2, width: n(Math.max(3, b - a)), height: 16, class: `tv-fx ${x.tom}` })); });
+    v.faixas.forEach((x, k) => { const y = k * lh + 18, a = px(x.ini), b = px(x.fim); svg.append(s('text', { x: 8, y: y - 4, class: 'tv-iface' }, `${tx(x.rotulo)}  ·  ${x.txt}`)); if (x.cauda && x.cauda > x.fim) svg.append(s('rect', { x: n(b), y: y + 2, width: n(Math.max(0, px(x.cauda) - b)), height: 16, class: `tv-cauda ${x.tom}` })); svg.append(s('rect', { x: n(a), y: y + 2, width: n(Math.max(3, b - a)), height: 16, class: `tv-fx ${x.tom}` })); });
     if (v.marco) svg.append(s('path', { d: `M${n(px(v.marco.h))} 0V${H - 22}`, class: 'tv-marco' }), s('text', { x: n(px(v.marco.h)) + (v.marco.h > v.ate * 0.6 ? -5 : 5), y: H - 26, 'text-anchor': v.marco.h > v.ate * 0.6 ? 'end' : 'start', class: 'tv-iface forte' }, v.marco.txt));
     return svg; });
-  return h('figure', { class: 'tv-figura' }, el, h('figcaption', {}, L('Barra cheia: o que está publicado. Barra listrada: quem ainda guarda a resposta anterior.', 'Solid bar: what is published. Hatched bar: whoever still holds the previous answer.')));
+  return h('figure', { class: 'tv-figura' }, el, h('figcaption', {}, L('Barra cheia: o que está publicado. Barra clara: quem ainda guarda a resposta anterior.', 'Solid bar: what is published. Pale bar: whoever still holds the previous answer.')));
 }
 // ---------- cascata de arquivos ----------
 function cascata(v) {

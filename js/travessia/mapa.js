@@ -3,6 +3,8 @@
 import { L, tx } from '../jogo/i18n.js';
 import { h, s, icone, limpar } from '../jogo/ui.js';
 import { ternAnimada, semMovimento } from '../jogo/mascote.js';
+import { seloTravessia, seloSVG } from '../jogo/conquistas.js';
+import * as E from '../jogo/estado.js';
 import { ILHA } from '../jogo/arquipelago.js';
 import { ESTACOES, aberta, contar, concluida, mundoDe, resumo } from './progresso.js';
 
@@ -81,6 +83,7 @@ export function telaMapa(C, raiz) {
       h('h1', { tabindex: '-1' }, L('A Grande Travessia', 'The Great Crossing')),
       h('p', { class: 'tv-lead' }, L('Todo ano a andorinha-do-ártico voa de um polo ao outro e volta. Desta vez ela segue um cabo submarino, e em cada estação há um problema de rede como os do trabalho: você calcula, configura, lê a captura e testa numa rede que responde de verdade.', 'Every year the Arctic tern flies from one pole to the other and back. This time it follows a submarine cable, and at each station there is a network problem like the ones at work: you calculate, configure, read the capture and test on a network that really answers.')),
       h('p', { class: 'tv-conta' }, h('b', {}, L(`${r.prontas} de ${r.total}`, `${r.prontas} of ${r.total}`)), L(' estações ligadas · ', ' stations connected · '), h('b', {}, L(`${r.feitos} de ${r.exercicios}`, `${r.feitos} of ${r.exercicios}`)), L(` exercícios · uns ${r.horas} h no total`, ` exercises · about ${r.horas} h in all`)),
+      r.completa ? h('p', { class: 'tv-selo' }, seloSVG(seloTravessia(E.estado())), h('b', {}, L('Selo Nível avançado conquistado', 'Advanced level seal earned'))) : null,
       h('div', { class: 'acoes esq' }, alvo ? h('a', { class: 'btn tv-ouro', href: `#/travessia/${alvo.id}` }, icone('seguir'), contar(alvo) ? L(`Continuar em ${tx(alvo.estacao)}`, `Continue at ${tx(alvo.estacao)}`) : L(`Ir para ${tx(alvo.estacao)}`, `Go to ${tx(alvo.estacao)}`)) : null, h('a', { class: 'btn tv-vazado', href: '#/' }, L('Voltar ao arquipélago', 'Back to the archipelago'))),
       h('p', { class: 'tv-nota' }, r.abertas < r.total ? L(`${r.abertas} de ${r.total} abertas para praticar. Cada estação abre quando você conclui o mundo dela no arquipélago; a explicação de todas já pode ser lida.`, `${r.abertas} of ${r.total} open for practice. Each station opens when you finish its world in the archipelago; every explanation can already be read.`) : r.completa ? L('As dezesseis estações estão ligadas. O selo da travessia está nas suas conquistas.', 'All sixteen stations are connected. The crossing\'s seal is among your achievements.') : L('Faça na ordem que quiser.', 'Do them in any order.'), ' ', L('A travessia tem contagem própria: não dá XP e não muda o certificado do curso.', 'The crossing has its own count: it gives no XP and does not change the course certificate.')))),
     caixa));

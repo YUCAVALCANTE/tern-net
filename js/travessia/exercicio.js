@@ -13,7 +13,7 @@ export const paragrafos = o => (Array.isArray(o) ? o : [o]).map(p => rico(p));
 // Comentário de configuração escrito nas duas línguas: "# português / english" mostra só a da tela
 export const naLingua = txt => txt.replace(/# (.+?) \/ (.+)$/gm, (_, pt, en) => `# ${L(pt, en)}`);
 // Bloco monoespaçado que rola dentro dele mesmo
-export const codigo = (txt, rotulo, classe = '') => h('pre', { class: `tv-cod ${classe}`, tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', {}, naLingua(txt)));
+export const codigo = (txt, rotulo, classe = '') => h('pre', { class: `tv-cod ${classe}`, tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', {}, naLingua(typeof txt === 'string' ? txt : tx(txt))));
 
 export function editor(valor, { rotulo, minimo = 8, aoMudar }) {
   const regua = h('div', { class: 'tv-regua', 'aria-hidden': 'true' });
@@ -54,11 +54,12 @@ export function bancada(est, ex, { indice, aoResolver, proximo }) {
   const chave = `${est.id}.${ex.id}`, todos = est.exs.map(e => e.id);
   let pistas = 0, tentativas = 0, demo = false, semente = 1 + Math.floor(Math.random() * 1e6), pronto = !!E.avancado(est.id).ex[ex.id];
   const res = h('div', { class: 'tv-res', tabindex: '-1' }), lado = h('div', { class: 'tv-lado' }), acoes = h('div', { class: 'tv-acoes' }), pistasEl = h('ol', { class: 'tv-pistas' });
-  const btPista = h('button', { type: 'button', class: 'btn tv-vazado', onclick: () => pista() }), btSol = h('button', { type: 'button', class: 'btn tv-vazado', hidden: true, onclick: () => solucao(true) }, L('Mostrar uma solução', 'Show a solution'));
+  const btPista = h('button', { type: 'button', class: 'btn tv-vazado', onclick: () => pista() }), btSol = h('button', { type: 'button', class: 'btn tv-vazado', hidden: true, onclick: () => solucao() }, L('Mostrar uma solução', 'Show a solution'));
   const rotuloPista = () => { btPista.textContent = pistas < ex.dicas.length ? L(`Pista ${pistas + 1} de ${ex.dicas.length}`, `Hint ${pistas + 1} of ${ex.dicas.length}`) : L('Sem mais pistas', 'No more hints'); btPista.toggleAttribute('disabled', pistas >= ex.dicas.length); };
   const pista = () => { if (pistas >= ex.dicas.length) return; pistasEl.append(rico(ex.dicas[pistas++], 'li')); rotuloPista(); pistasEl.lastElementChild.setAttribute('tabindex', '-1'); pistasEl.lastElementChild.focus({ preventScroll: true }); libera(); };
   const libera = () => { btSol.hidden = !(ex.solucao && pistas >= ex.dicas.length && tentativas >= 2 && !pronto); };
-  const solucao = marca => { if (marca) demo = true; btSol.hidden = true; pistasEl.after(h('div', { class: 'tv-solucao' }, h('p', { class: 'sobre' }, L('Uma solução possível', 'One possible solution')), codigo(ex.solucao, L('Uma solução possível', 'One possible solution')), marca ? h('p', {}, L('Leia linha por linha, feche e escreva a sua. Este exercício fica anotado como resolvido com a solução aberta.', 'Read it line by line, look away and write your own. This exercise is noted as solved with the solution open.')) : null)); };
+  const comentada = () => h('details', { class: 'tv-solucao' }, h('summary', {}, L('Comparar com uma solução possível', 'Compare with one possible solution')), codigo(ex.solucao, L('Uma solução possível', 'One possible solution')));
+  const solucao = () => { demo = true; btSol.hidden = true; pistasEl.after(h('div', { class: 'tv-solucao' }, h('p', { class: 'sobre' }, L('Uma solução possível', 'One possible solution')), codigo(ex.solucao, L('Uma solução possível', 'One possible solution')), h('p', {}, L('Leia linha por linha, feche e escreva a sua. Este exercício fica anotado como resolvido com a solução aberta.', 'Read it line by line, look away and write your own. This exercise is noted as solved with the solution open.')))); };
   rotuloPista();
 
   function resultado(ok, titulo, corpo) {
@@ -66,12 +67,11 @@ export function bancada(est, ex, { indice, aoResolver, proximo }) {
     limpar(res).append(h('div', { class: `tv-veredito ${ok ? 'ok' : 'nao'}`, role: ok ? 'status' : 'alert' }, ave.el, h('p', {}, titulo)), corpo);
   }
   function resolveu(corpo) {
-    const novo = !pronto; pronto = true;
+    pronto = true;
     const acabou = E.resolverAvancado(est.id, ex.id, todos, { pista: pistas, demo });
     ev('resposta', { licao: est.id, exercicio: chave, acertou: true });
     const prox = proximo();
-    resultado(true, acabou ? L('Estação ligada! O cabo segue para o próximo trecho.', 'Station connected! The cable runs on to the next stretch.') : L('Resolvido.', 'Solved.'), [corpo, h('div', { class: 'acoes esq' }, prox ? h('button', { type: 'button', class: 'btn tv-ouro', onclick: prox.ir }, prox.texto) : h('a', { class: 'btn tv-ouro', href: '#/travessia' }, L('Voltar ao mapa da travessia', 'Back to the crossing map')))]);
-    if (novo && ex.solucao && !demo && ex.tipo !== 'campos') solucao(false);
+    resultado(true, acabou ? L('Estação ligada! O cabo segue para o próximo trecho.', 'Station connected! The cable runs on to the next stretch.') : L('Resolvido.', 'Solved.'), [corpo, ex.solucao && !demo ? comentada() : null, h('div', { class: 'acoes esq' }, prox ? h('button', { type: 'button', class: 'btn tv-ouro', onclick: prox.ir }, prox.texto) : h('a', { class: 'btn tv-ouro', href: '#/travessia' }, L('Voltar ao mapa da travessia', 'Back to the crossing map')))]);
     btSol.hidden = true; aoResolver(acabou);
   }
   const falhou = (titulo, corpo) => { tentativas++; ev('resposta', { licao: est.id, exercicio: chave, acertou: false }); resultado(false, titulo, corpo); libera(); };
@@ -94,7 +94,7 @@ export function bancada(est, ex, { indice, aoResolver, proximo }) {
         ed.erros(r.erros.map(e => e.linha)); mapa?.focar(null);
         return falhou(L('Ainda não dá para testar.', 'It cannot be tested yet.'), h('ul', { class: 'tv-provas' }, r.erros.slice(0, 6).map(e => h('li', { class: 'nao' }, h('div', { class: 'tv-prova' }, h('span', { class: 'tv-sinal', 'aria-hidden': 'true' }, '×'), h('span', { class: 'tv-prova-txt' }, e.linha ? h('b', {}, L(`Linha ${e.linha}`, `Line ${e.linha}`)) : null, rico(e.msg, 'span')))))));
       }
-      const bts = [], lista = h('ul', { class: 'tv-provas' }, r.provas.map((p, k) => { const li = linhaProva(p, mapa && p.cam?.length ? () => mostra(k) : null); bts.push(li.querySelector('button')); return li; }));
+      const bts = [], lista = h('ul', { class: 'tv-provas' }, r.provas.map((p, k) => { const li = linhaProva(p, mapa && p.cam?.length ? () => { mostra(k); if (matchMedia('(max-width: 1000px)').matches) mapa.el.scrollIntoView({ block: 'center' }); } : null); bts.push(li.querySelector('button')); return li; }));
       const mostra = k => { const p = r.provas[k]; bts.forEach((b, j) => b?.setAttribute('aria-pressed', String(j === k))); mapa.focar({ cam: p.cam, queda: p.queda, caidos: p.caidos, ok: p.ok }); };
       const bom = r.provas.filter(p => p.ok).length, ok = r.provas.length > 0 && bom === r.provas.length;
       if (ok) resolveu(lista); else falhou(L(`${bom} de ${r.provas.length} testes passaram.`, `${bom} of ${r.provas.length} tests passed.`), lista);
