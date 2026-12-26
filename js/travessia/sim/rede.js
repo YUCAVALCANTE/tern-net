@@ -363,6 +363,7 @@ export function montar(cena, texto, op = {}) {
   const tipos = Object.fromEntries(Object.entries(cena.nos).map(([n, x]) => [n, x.tipo]));
   const base = lerConfig(cena.fixo || '', tipos).disp;
   const { disp, erros } = lerConfig(texto, tipos, cena.meus || null, base);
+  for (const [n, t] of Object.entries(tipos)) if (['host', 'router', 'switch'].includes(t)) disp[n] ||= novoAparelho(t); // aparelho sem nenhuma linha existe, só não faz nada
   if (cena.erros) erros.push(...cena.erros(disp));
   for (const [n, a] of Object.entries(disp)) if (a.tipo === 'router') for (const i of [...Object.keys(a.ifaces), ...Object.keys(a.ospf)]) {
     const p = i.replace(/\.\d+$/, '');

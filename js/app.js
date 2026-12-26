@@ -2,6 +2,7 @@
 import { MUNDOS, ATOS, CICLO, PERSONAGENS } from './ementa.js';
 import { UI, fmt } from './i18n.js';
 import { criarMapa } from './mapa.js';
+import { ESTACOES } from './travessia/indice.js';
 import { retratoTern, retratoBeacon, retratoGale } from './arte.js';
 
 document.documentElement.classList.add('js');
@@ -85,6 +86,16 @@ function renderMundos() {
   aplicarFiltro(filtroAtual, false);
 }
 
+// Nível avançado: as estações vêm do índice gerado, com o mundo que abre cada uma
+function renderAvancado() {
+  const tx = t(), horas = Math.round(ESTACOES.reduce((n, e) => n + e.min, 0) / 60);
+  $('#avancado-conta').textContent = fmt(tx.avancadoConta, { n: ESTACOES.length, ex: ESTACOES.reduce((n, e) => n + e.exs.length, 0), h: horas });
+  $('#lista-avancado').replaceChildren(...ESTACOES.map((e) => h('li', {},
+    h('h3', {}, h('a', { href: `../#/travessia/${e.id}`, text: e.titulo[lang] })),
+    h('p', { text: e.resumo[lang] }),
+    h('p', { class: 'avancado-mundo', text: `${e.estacao[lang]} · ${tx.mundo} ${e.mundo}` }))));
+}
+
 function renderCiclo() {
   $('#ciclo').replaceChildren(...CICLO.map((c, i) => h('li', { class: 'etapa' },
     h('span', { class: 'etapa-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
@@ -136,7 +147,7 @@ function aplicarIdioma() {
   bi.setAttribute('aria-label', tx.trocaIdioma);
   bi.setAttribute('lang', tx.trocaIdiomaLang);
   atualizarBotaoMovimento();
-  renderAtos(); renderMundos(); renderCiclo(); renderPersonagens();
+  renderAtos(); renderMundos(); renderCiclo(); renderAvancado(); renderPersonagens();
   pausarSmil();
   if (mapa) mapa.atualizarTextos();
 }
