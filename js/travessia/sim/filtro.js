@@ -53,7 +53,7 @@ export function compilar(txt) {
     if (['==', '!=', '>', '<', '>=', '<='].includes(op)) {
       i++; const v = valor(f[i++]);
       if (/^ip\.(src|dst|addr)$/.test(c) && !v.ip && !v.p) falha(`${c} compara com um endereço IP.`, `${c} compares with an IP address.`);
-      if (op === '!=') return p => { const a = g(p); return a.length > 0 && a.every(x => cmp(x, '!=', v)); }; // Wireshark 4: nenhum dos valores é igual
+      if (op === '!=') return p => { const a = g(p); return a.length > 0 && a.every(x => cmp(x, '!=', v)); }; // Wireshark 3.6 em diante: nenhum dos valores é igual
       return p => g(p).some(a => cmp(a, op, v));
     }
     return p => g(p).length > 0; // só o nome do campo: "existe neste pacote"
