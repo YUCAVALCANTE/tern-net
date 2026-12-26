@@ -37,7 +37,7 @@ export function rodar(rede, de, texto) {
     const ip = alvo(host.replace(/\/.*$/, ''));
     if (!ip) return [M(`uso: ${cmd} e um endereço IP`, `usage: ${cmd} and an IP address`)];
     if (cmd === 'ping') { const r = rede.ping(de, ip); return r.ok ? [M(`resposta de ${escrever(ip)}`, `reply from ${escrever(ip)}`)] : [M('sem resposta', 'no reply'), limpo(explicar(r))]; }
-    if (cmd === 'curl') { const r = rede.conectar(de, ip, { porta }); return r.ok ? [M(`conectado a ${escrever(ip)}:${porta}, download completo${r.mss ? `, MSS ${r.mss}` : ''}`, `connected to ${escrever(ip)}:${porta}, download complete${r.mss ? `, MSS ${r.mss}` : ''}`)] : [r.motivo === 'recusada' ? M('conexão recusada', 'connection refused') : r.motivo === 'mudo' ? M('conectou, mas o download travou', 'connected, but the download hung') : M('tempo esgotado', 'timed out'), limpo(explicar(r))]; }
+    if (cmd === 'curl') { const r = rede.conectar(de, ip, { porta }); return r.ok ? [M(`conectado a ${escrever(ip)}:${porta}, download completo${r.mss ? `, MSS ${r.mss}` : ''}`, `connected to ${escrever(ip)}:${porta}, download complete${r.mss ? `, MSS ${r.mss}` : ''}`)] : [r.motivo === 'recusada' ? M('conexão recusada', 'connection refused') : ['mudo', 'calado'].includes(r.motivo) ? M('conectou, mas o download travou', 'connected, but the download hung') : M('tempo esgotado', 'timed out'), limpo(explicar(r))]; }
     const r = rede.traceroute(de, ip);
     return [...r.saltos.map((s, i) => (s.mudo ? ` ${i + 1}  * * *` : ` ${i + 1}  ${s.ip ? escrever(s.ip) : '*'}  (${s.d})`)), ...(r.ok ? [] : [r.motivo === 'laco' ? M('o caminho anda em círculos', 'the path goes in circles') : M('parou aqui', 'stopped here')])];
   }

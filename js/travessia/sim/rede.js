@@ -258,6 +258,7 @@ export class Rede {
       if (!quem.length) return fim_('sem-arp', { alvo });
       const mtu = Math.min(this.mtuIface(d, s.iface), quem[0].mtu);
       if (p.len > mtu) {
+        if (p.len <= this.mtuIface(d, s.iface)) return fim_('grande', { mtu, enlace: [d, quem[0].d], calado: true }); // o roteador acha que cabe: some no enlace, sem aviso
         if (p.df || p.src.f === 6) return fim_('grande', { mtu, enlace: [d, quem[0].d], pLocal: local });
         passos[passos.length - 1].fragmentou = true;
       }
@@ -304,6 +305,7 @@ export class Rede {
       const seg = this.levar(srv, { ...vira(ida.p), flags: 'A', len: mss + cab });
       if (seg.chegou) return { ...base, ok: true, mss, ajustes, camVolta: seg.cam };
       if (seg.motivo !== 'grande') return { ...seg, ...base, ok: false, naVolta: true, motivo: seg.motivo, onde: seg.onde };
+      if (seg.calado) return { ...base, ok: false, naVolta: true, motivo: 'calado', onde: seg.onde, mtu: seg.mtu, mss };
       if (!seg.pLocal) {
         const eu = this.l3[seg.onde].find(q => q.f === dst.f);
         const aviso = this.levar(seg.onde, { proto: dst.f === 4 ? 'icmp' : 'icmpv6', src: eu.ip, dst: seg.p.src, sport: 3, dport: 4, len: 68, erroDe: tupla(seg.p) });
@@ -346,6 +348,7 @@ export function explicar(r, rede) {
     case 'recusada': return f(`o pacote chegou a **${d}**, mas nada escuta nessa porta: a resposta foi RST (conexão recusada).`, `the packet reached **${d}**, but nothing listens on that port: the answer was RST (connection refused).`);
     case 'trocado': return f(`a resposta chegou com outro endereço de origem${r.recebeu ? ` (${ip(r.recebeu)})` : ''}. Quem perguntou não reconhece a conversa e descarta.`, `the answer arrived with a different source address${r.recebeu ? ` (${ip(r.recebeu)})` : ''}. The asker does not recognise the conversation and drops it.`);
     case 'mudo': return f(`a conexão abre, mas os segmentos cheios não cabem depois de **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, e o aviso ICMP não chega a quem envia. O download trava.`, `the connection opens, but full segments do not fit past **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, and the ICMP notice never reaches the sender. The download hangs.`);
+    case 'calado': return f(`a conexão abre, mas os segmentos cheios somem depois de **${d}**: o enlace só leva ${r.mtu} bytes e a interface dele acredita que cabe mais. Ninguém gera aviso.`, `the connection opens, but full segments vanish past **${d}**: the link only carries ${r.mtu} bytes and its interface believes more will fit. Nobody sends a notice.`);
     case 'grande': return f(`o pacote é maior que a MTU (${r.mtu}) na saída de **${d}**.`, `the packet is larger than the MTU (${r.mtu}) leaving **${d}**.`);
     case 'tempestade': return f(`há um laço entre switches sem spanning tree: cada broadcast se multiplica e a rede local para.`, `there is a loop between switches without spanning tree: every broadcast multiplies and the local network stops.`);
     case 'sem-endereco': return f(`**${d}** não tem um endereço dessa família que sirva para sair.`, `**${d}** has no usable address of that family to send from.`);
