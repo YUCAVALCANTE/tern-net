@@ -24,7 +24,7 @@ const avC = t => {
   return { erros, provas: [caso(90, 7), caso(45, 7), caso(6, 1), ped(90), ped(45), ped(6)] };
 };
 export default {
-  id: 't13', mundo: '07', quem: 'puff', min: 45,
+  id: 't13', mundo: '07', quem: 'beacon', min: 45,
   estacao: M('Cofre dos Selos', 'Vault of Seals'), titulo: M('Quem assinou quem assinou', 'Who signed the one who signed'),
   resumo: M('Cadeia de certificados, nomes, renovação de verdade e clientes velhos e novos.', 'Certificate chains, names, real renewal, and old and new clients.'),
   caso: [M('No cofre, todo documento traz um selo, e todo selo foi conferido por alguém acima. Basta faltar **um** nome no meio para o visitante recusar o documento, mesmo sendo legítimo.', 'In the vault, every document carries a seal, and every seal was checked by someone above. If just **one** name in the middle is missing, the visitor refuses the document, genuine as it is.'), M('Os chamados da semana: abre no computador e falha no aplicativo; o certificado foi renovado e o site caiu assim mesmo; o parceiro entra sem se identificar.', 'This week\'s tickets: it opens on the computer and fails in the app; the certificate was renewed and the site went down anyway; the partner gets in without identifying itself.')],

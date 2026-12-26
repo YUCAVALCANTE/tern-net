@@ -55,7 +55,7 @@ const avF = t => {
     prova(M('a troca termina em até 10 dias', 'the rollover ends within 10 days'), passos.length && fim <= 240, passos.length ? M(`Termina na hora ${fim}.`, `It ends at hour ${fim}.`) : M('O roteiro está vazio.', 'The plan is empty.'))] };
 };
 export default {
-  id: 't12', mundo: '04', quem: 'puff', min: 55,
+  id: 't12', mundo: '04', quem: 'beacon', min: 55,
   estacao: M('Faróis dos Nomes', 'Lighthouses of Names'), titulo: M('Quem responde pelo nome', 'Who answers for the name'),
   resumo: M('Zona, delegação, TTL, troca de servidor e a corrente do DNSSEC.', 'Zones, delegation, TTL, server moves and the DNSSEC chain.'),
   caso: [M('Uma fileira de faróis leva o nome até o endereço: cada um só conhece o próximo. Se um deles aponta para o lado errado, o navio não encontra o porto, mesmo com o porto iluminado.', 'A row of lighthouses carries a name to its address: each one knows only the next. If one points the wrong way, the ship never finds the harbour, even with the harbour lit.'), M('A estação vai mudar de servidor, abrir um laboratório com DNS próprio e trocar a chave que assina a zona. As três tarefas falham do mesmo jeito: dá certo na sua máquina e errado no cache dos outros.', 'The station will change servers, open a laboratory with its own DNS and replace the key that signs the zone. All three fail the same way: right on your machine and wrong in everyone else\'s cache.')],

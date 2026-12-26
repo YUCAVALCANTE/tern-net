@@ -17,7 +17,7 @@ const lado = (d, k, o, extra, mtu, cl) => `router ${d}\n  interface lan address 
 const dmz = '  interface dmz address 10.3.0.1/24\n  ospf dmz passive\n  firewall drop out lan icmp\n  firewall drop out dmz icmp\n  firewall drop out lan icmpv6\n';
 const mssOk = (min, max) => r => (r.mss < min ? M(`Funciona, mas o MSS ficou em ${r.mss}. Cabem ${max}: cada pacote está levando menos do que pode.`, `It works, but the MSS ended up at ${r.mss}. ${max} would fit: each packet carries less than it could.`) : null);
 export default {
-  id: 't10', mundo: '06', quem: 'puff', min: 45,
+  id: 't10', mundo: '06', quem: 'beacon', min: 45,
   estacao: M('Ponte Baixa', 'Low Bridge'), titulo: M('Abre a página e trava no meio', 'It connects, then hangs halfway'),
   resumo: M('MTU, MSS, o aviso ICMP e o buraco negro que só engole pacote grande.', 'MTU, MSS, the ICMP notice and the black hole that only swallows big packets.'),
   caso: [M('Há uma ponte baixa na rota. Barco pequeno passa sem notar; barco alto bate e volta. O problema começa quando o aviso “ponte baixa à frente” é jogado no mar por um vigia zeloso.', 'There is a low bridge on the route. A small boat passes without noticing; a tall one hits and turns back. The trouble starts when the notice “low bridge ahead” is thrown into the sea by an overzealous lookout.'), M('Na vida real o chamado chega assim: “o ping funciona, o login abre, mas o relatório não carrega”. É assinatura de MTU.', 'In real life the ticket reads: “ping works, login opens, but the report never loads”. That is the signature of an MTU problem.')],
