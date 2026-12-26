@@ -1,6 +1,6 @@
 // Tern.net: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: o arquipélago vivo, a jornada e os 10 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
-// #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
+// #/projeto (projeto final), #/travessia e #/travessia/<estação> (nível avançado), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, retorno, icone } from './ui.js';
 import { ternAnimada, retratoVivo, sincronizarMovimento } from './mascote.js';
@@ -17,6 +17,9 @@ import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { telaProjeto, carregarProjeto, projetoAprovado } from './projeto.js';
 import { ordemNaTela } from './ordem.js';
+import { telaMapa, faixaInicio } from '../travessia/mapa.js';
+import { telaEstacao } from '../travessia/estacao.js';
+import { ESTACOES } from '../travessia/progresso.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -172,6 +175,7 @@ function telaInicio() {
       def ? h('a', { class: 'btn alt', href: '#/diagnostico' }, L('Já sei um pouco: diagnóstico', 'I know a bit: diagnostic')) : null,
       h('a', { class: 'btn alt', href: '#/diario' }, t('diario')),
       h('a', { class: 'btn alt', href: '#/revisao' }, L('Revisão', 'Review')),
+      h('a', { class: 'btn alt', href: '#/travessia' }, L('Nível avançado', 'Advanced level')),
       cursoCompleto(C) && def ? h('a', { class: 'btn alt', href: '#/certificado' }, L('Certificado', 'Certificate')) : null));
 
   // O arquipélago da ementa, vivo: cada ilha leva à próxima missão do seu mundo
@@ -245,6 +249,7 @@ function telaInicio() {
       cursoCompleto(C) || C.ordem.every(x => st.missoes[x]?.concluida)
         ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn alt', href: '#/projeto' }, projetoOk ? L('Rever o projeto', 'Review the project') : L('Abrir o projeto final', 'Open the final project')))
         : h('p', { class: 'em-breve' }, icone('cadeado'), L(`${concluidas} de ${C.ordem.length} missões concluídas`, `${concluidas} of ${C.ordem.length} missions complete`)))) : null,
+    faixaInicio(C),
     h('div', { class: 'envelope' }, secaoConquistas(C, st)),
     h('div', { class: 'envelope' }, h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
       h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
@@ -382,6 +387,7 @@ function telaDiario() {
 function rota() {
   encerrarTela?.(); encerrarTela = null;
   fecharFoco();
+  document.body.classList.remove('na-travessia');
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   const st = E.estado();
   document.title = t('titulo');
@@ -407,6 +413,11 @@ function rota() {
   } else if (tela === 'projeto' && C.projeto) {
     document.title = `${L('Projeto final', 'Final project')} · Tern.net`;
     telaProjeto(C, C.projeto, raiz);
+  } else if (tela === 'travessia') {
+    document.title = `${L('A Grande Travessia', 'The Great Crossing')} · Tern.net`;
+    document.body.classList.add('na-travessia');
+    if (ESTACOES.some(e => e.id === id)) { const h0 = location.hash; telaEstacao(C, raiz, id, () => location.hash === h0).then(mostrarTela); return; }
+    encerrarTela = telaMapa(C, raiz);
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Tern.net`;
     telaCertificado(C, raiz);
@@ -417,6 +428,9 @@ function rota() {
     document.title = `${t('diario')} · Tern.net`;
     telaDiario();
   } else telaInicio();
+  mostrarTela();
+}
+function mostrarTela() {
   marcarMenu();
   virarPagina();
   const h1 = raiz.querySelector('h1');
@@ -450,7 +464,7 @@ async function iniciar() {
   iniciarConta(() => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
-    if (tela !== 'missao' && tela !== 'revisao') rota();
+    if (tela !== 'missao' && tela !== 'revisao' && !/^#\/travessia\/t/.test(location.hash)) rota();
   });
 }
 iniciar();

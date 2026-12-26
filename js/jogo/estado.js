@@ -6,6 +6,7 @@ const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true },
   missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, diagnostico: false,
+  avancado: {}, // a Grande Travessia: fica fora da ordem, do XP e do certificado
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,8 +35,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, avancado } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, avancado };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -62,12 +63,40 @@ export function juntarProgresso(nuvem) {
     if (!l || r.t > l.t) E.revisao[id] = r;
   }
   E.revisoes = [...new Set([...(nuvem.revisoes || []), ...(E.revisoes || [])])].sort((a, b) => a - b).slice(-400);
+  E.avancado ||= {};
+  for (const [id, a] of Object.entries(nuvem.avancado || {})) { // cada exercício resolvido, num aparelho ou no outro, vale
+    const l = (E.avancado[id] ||= { ex: {} });
+    l.ex = { ...a.ex, ...l.ex };
+    if (a.concluida || l.concluida) { l.concluida = true; l.em = Math.min(l.em || Infinity, a.em || Infinity); if (!isFinite(l.em)) delete l.em; }
+  }
   E.antesVisto = E.antesVisto || nuvem.antesVisto;
   E.diagnostico = E.diagnostico || nuvem.diagnostico || false;
   salvar();
 }
 
-export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
+export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; try { localStorage.removeItem(RASCUNHOS); } catch { /* sem armazenamento */ } salvar(); }
+
+// ---------- nível avançado (a Grande Travessia) ----------
+// Guarda só o que foi resolvido, numa chave própria do progresso. Não entra em missoes, no XP nem no certificado.
+const RASCUNHOS = 'tern-net:travessia-rascunhos'; // o texto em andamento fica neste aparelho, fora da conta
+export const avancado = id => E.avancado?.[id] || { ex: {} };
+export function resolverAvancado(id, ex, todos, { pista = 0, demo = false } = {}) {
+  E.avancado ||= {};
+  const a = (E.avancado[id] ||= { ex: {} }), antes = a.ex[ex];
+  if (!antes || (antes.demo && !demo)) a.ex[ex] = { em: Date.now(), pista, ...(demo ? { demo: true } : {}) };
+  const acabou = !a.concluida && todos.every(x => a.ex[x]);
+  if (acabou) { a.concluida = true; a.em = Date.now(); }
+  registrarAtividade();
+  salvar();
+  return acabou;
+}
+const lerRascunhos = () => { try { return JSON.parse(localStorage.getItem(RASCUNHOS)) || {}; } catch { return {}; } };
+export const rascunho = chave => lerRascunhos()[chave] ?? null;
+export function guardarRascunho(chave, texto) {
+  const r = lerRascunhos();
+  if (texto == null) delete r[chave]; else r[chave] = String(texto).slice(0, 12000);
+  try { localStorage.setItem(RASCUNHOS, JSON.stringify(r)); } catch { /* sem armazenamento */ }
+}
 
 export function missao(id) {
   return E.missoes[id] || (E.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [] });
