@@ -26,6 +26,9 @@ function julgar(m) {
   c(M('site não começa conversa com o acervo', 'site does not start conversations with acervo'), 'site', 'acervo', 443, 0);
   c(M('sem o cabo norte–borda, pesquisa ainda abre o mundo', 'without the norte–borda cable, pesquisa still opens mundo'), 'pesquisa', 'mundo', 443, 1, { caidos: ['norte-borda'] }); c(M('sem o cabo sul–borda, o site continua no ar', 'without the sul–borda cable, the site stays up'), 'mundo', 'publico', 443, 1, { caidos: ['sul-borda'] });
   c(M('sem o cabo norte–borda, sensor ainda grava no acervo', 'without the norte–borda cable, sensor still writes to acervo'), 'sensor', 'acervo', 443, 1, { caidos: ['norte-borda'] });
+  c(M('sem o cabo norte–borda, visita ainda abre o mundo', 'without the norte–borda cable, visita still opens mundo'), 'visita', 'mundo', 443, 1, { caidos: ['norte-borda'] });
+  c(M('sem o cabo norte–borda, visita continua sem abrir o acervo', 'without the norte–borda cable, visita still cannot open acervo'), 'visita', 'acervo', 443, 0, { caidos: ['norte-borda'] });
+  c(M('sem o cabo sul–borda, pesquisa ainda abre o acervo', 'without the sul–borda cable, pesquisa still opens acervo'), 'pesquisa', 'acervo', 443, 1, { caidos: ['sul-borda'] });
   c(M('sem o rádio, pesquisa ainda abre o acervo', 'without the radio, pesquisa still opens acervo'), 'pesquisa', 'acervo', 443, 1, { caidos: ['norte-sul'] });
   return P;
 }

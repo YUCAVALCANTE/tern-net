@@ -41,6 +41,17 @@ export function desconhecido(l, lista) {
 }
 export const prova = (nome, ok, dica, extra = {}) => ({ nome, ok: !!ok, dica: ok ? null : dica, ...extra });
 export const num = (txt, min, max) => (/^\d+$/.test(txt ?? '') && +txt >= min && +txt <= max ? +txt : null);
+// Todas as leituras possíveis de um número escrito à mão. “65,535” é 65535 para quem usa vírgula de milhar e 65,535 para nós:
+// a primeira leitura vale para as dicas; a segunda evita recusar uma resposta certa pelo jeito de escrever.
+export function lerNumeros(txt) {
+  const s = String(txt ?? '').trim().replace(/[\s_]/g, ''), l = [];
+  const p = v => { if (v != null && !Number.isNaN(v) && !l.includes(v)) l.push(v); };
+  if (/^\d{1,3}(,\d{3}){2,}(\.\d+)?$/.test(s) || /^\d{1,3}(,\d{3})+\.\d+$/.test(s)) p(Number(s.replace(/,/g, '')));
+  if (/^\d{1,3}(\.\d{3})+,\d+$/.test(s)) p(Number(s.replace(/\./g, '').replace(',', '.')));
+  p(lerDecimal(s));
+  if (/^\d{1,3}[.,]\d{3}$/.test(s)) { p(Number(s.replace(',', '.'))); if (!/^0/.test(s)) p(Number(s.replace(/[.,]/, ''))); }
+  return l;
+}
 export function lerDecimal(txt) {
   let s = String(txt ?? '').trim().replace(/\s/g, '');
   if (/^\d{1,3}(\.\d{3})+$/.test(s) && !/^0/.test(s)) s = s.replace(/\./g, ''); // 65.535 no jeito brasileiro

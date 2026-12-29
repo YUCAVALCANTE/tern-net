@@ -3,7 +3,7 @@
 // Os outros AS seguem a política usual: cliente antes de parceiro antes de provedor (local-pref 300/200/100), e só repassam
 // a parceiros e provedores o que é deles ou de clientes.
 import { linhas, erro, desconhecido, num, M } from './base.js';
-import { lerPrefixo, txtPrefixo, dentro, contem, lerIp } from './ip.js';
+import { lerPrefixo, txtPrefixo, dentro, contem, igual, lerIp } from './ip.js';
 
 const PREF = { cliente: 300, parceiro: 200, provedor: 100 };
 export function lerBgp(texto, eu, vizinhos) {
@@ -27,6 +27,7 @@ export function lerBgp(texto, eu, vizinhos) {
       else c.roas.push({ p, max: mx, asn: og });
     } else erros.push(desconhecido(l, ['network', 'neighbor', 'roa']));
   }
+  for (const [v, q] of Object.entries(c.viz)) for (const p of q.soRedes || []) if (!erros.length && !c.redes.some(x => igual(x, p))) erros.push(erro(null, `“neighbor ${v} announce ${txtPrefixo(p)}” não anuncia nada: falta a linha “network ${txtPrefixo(p)}”.`, `“neighbor ${v} announce ${txtPrefixo(p)}” announces nothing: the line “network ${txtPrefixo(p)}” is missing.`));
   return { c, erros };
 }
 // Validação de origem (RFC 6811): valid, invalid ou notfound
@@ -58,7 +59,7 @@ export function propagar(mundo, eu, cfg, { caidos = [], roas = [], extras = [] }
           if (!r || r.cam.includes(asn(n)) || r.via === n) continue;
           const relDele = v.rel === 'provedor' ? 'cliente' : v.rel === 'cliente' ? 'provedor' : 'parceiro'; // o que eu sou para o vizinho
           let pre = 0;
-          if (v.n === eu) { const q = cfg.viz[n]; if (q.exporta === 'none') continue; if (q.exporta === 'own' && r.rel !== 'proprio') continue; if (r.rel === 'proprio' && q.soRedes && !q.soRedes.some(z => txtPrefixo(z) === k)) continue; pre = q.prepend; }
+          if (v.n === eu) { const q = cfg.viz[n]; if (q.exporta === 'none') continue; if (q.exporta === 'own' && r.rel !== 'proprio') continue; if (q.soRedes && !q.soRedes.some(z => txtPrefixo(z) === k)) continue; pre = q.prepend; }
           else if (relDele !== 'cliente' && !['proprio', 'cliente'].includes(r.rel)) continue;
           const cam = [...Array(1 + pre).fill(asn(v.n)), ...r.cam], origem = cam[cam.length - 1];
           const inval = validar(R, p, origem) === 'invalid';

@@ -2,7 +2,7 @@
 import { M, prova } from './base.js';
 import { filtrar } from './filtro.js';
 export const bandeiras = p => (p.proto !== 'tcp' ? '' : ({ S: 'SYN', A: 'ACK', P: 'PSH', F: 'FIN', R: 'RST' }[p.f[0]] || '') + p.f.slice(1).split('').map(x => `,${{ S: 'SYN', A: 'ACK', P: 'PSH', F: 'FIN', R: 'RST' }[x]}`).join(''));
-export const infoDe = p => (p.proto === 'udp' ? (p.nome ? `DNS ${p.sport === 53 ? `resposta ${['NOERROR', 'FORMERR', 'SERVFAIL', 'NXDOMAIN'][p.rcode]}` : 'pergunta'} ${p.nome}` : `UDP len=${p.len}`) : `[${bandeiras(p)}] seq=${p.seq}${/A/.test(p.f) ? ` ack=${p.ack}` : ''} len=${p.len}`);
+export const infoDe = p => (p.proto === 'udp' ? (p.nome ? `DNS ${p.sport === 53 ? `response ${['NOERROR', 'FORMERR', 'SERVFAIL', 'NXDOMAIN'][p.rcode]}` : 'query'} ${p.nome}` : `UDP len=${p.len}`) : `[${bandeiras(p)}] seq=${p.seq}${/A/.test(p.f) ? ` ack=${p.ack}` : ''} len=${p.len}`);
 export const txtCaptura = (P, { lados = false } = {}) => P.map(p => `${String(p.n).padStart(2)} ${(p.t / 1000).toFixed(3).padStart(7)}  ${lados ? (p.dport === 443 ? 'cli > srv' : 'srv > cli') : `${p.src}:${p.sport} > ${p.dst}:${p.dport}`}  ${infoDe(p)}`).join('\n');
 // Um filtro é conferido na captura da tela e em outras duas que a pessoa não vê
 export function avaliarFiltro(txt, captura, quer, semente = 1, extra = null) {

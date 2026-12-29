@@ -132,8 +132,8 @@ export class Rede {
         if (!o2) continue;
         const a = this.l3[d].filter(q => q.iface === i), b = this.l3[v.d].filter(q => q.iface === v.iface);
         const par = a.map(p => [p, b.find(q => q.f === p.f && q.n === p.n && q.p === p.p)]).find(q => q[1]);
-        const motivo = o.passiva || o2.passiva ? M('interface passiva não forma vizinhança', 'a passive interface forms no adjacency') : !par ? M('os dois lados não estão na mesma sub-rede', 'the two sides are not on the same subnet') : o.area !== o2.area ? M(`área diferente (${o.area} e ${o2.area})`, `different area (${o.area} and ${o2.area})`) : o.hello !== o2.hello ? M(`intervalo de hello diferente (${o.hello} s e ${o2.hello} s)`, `different hello interval (${o.hello} s and ${o2.hello} s)`) : this.mtuIface(d, i) !== this.mtuIface(v.d, v.iface) ? M(`MTU diferente (${this.mtuIface(d, i)} e ${this.mtuIface(v.d, v.iface)}): a troca do mapa trava`, `different MTU (${this.mtuIface(d, i)} and ${this.mtuIface(v.d, v.iface)}): the map exchange gets stuck`) : null;
-        l.push({ d: v.d, iface: i, custo: o.custo, via: par?.[1].ip, estado: motivo ? 'down' : 'full', motivo });
+        const mtuDif = this.mtuIface(d, i) !== this.mtuIface(v.d, v.iface), motivo = o.passiva || o2.passiva ? M('interface passiva não forma vizinhança', 'a passive interface forms no adjacency') : !par ? M('os dois lados não estão na mesma sub-rede', 'the two sides are not on the same subnet') : o.area !== o2.area ? M(`área diferente (${o.area} e ${o2.area})`, `different area (${o.area} and ${o2.area})`) : o.hello !== o2.hello ? M(`intervalo de hello diferente (${o.hello} s e ${o2.hello} s)`, `different hello interval (${o.hello} s and ${o2.hello} s)`) : mtuDif ? M(`MTU diferente (${this.mtuIface(d, i)} e ${this.mtuIface(v.d, v.iface)}): a troca do mapa trava`, `different MTU (${this.mtuIface(d, i)} and ${this.mtuIface(v.d, v.iface)}): the map exchange gets stuck`) : null;
+        l.push({ d: v.d, iface: i, custo: o.custo, via: par?.[1].ip, estado: !motivo ? 'full' : par && mtuDif && o.area === o2.area && o.hello === o2.hello && !o.passiva && !o2.passiva ? 'exstart' : 'down', motivo });
       }
     }
     return l;
@@ -194,9 +194,9 @@ export class Rede {
     if (p.proto === 'tcp' && p.flags !== 'S') return 'invalid';
     return 'new';
   }
-  filtro(d, p, est, dentroI, foraI) {
+  filtro(d, p, est, dentroI, foraI, regras = this.d[d].regras) {
     const x = this.d[d];
-    for (const r of x.regras) {
+    for (const r of regras) {
       if (r.proto && r.proto !== p.proto) continue;
       if (r.estado && !r.estado.includes(est)) continue;
       if (r.in && r.in !== dentroI) continue;
@@ -241,6 +241,10 @@ export class Rede {
         const f = this.filtro(d, p, est, entrou, s.iface);
         passos[passos.length - 1].regra = f.regra; passos[passos.length - 1].estado = est;
         if (f.acao !== 'accept') return fim_(f.acao === 'reject' ? 'rejeitado' : 'barrado', { regra: f.regra, estado: est });
+      }
+      if (rot && local && p.erroDe) { // aviso ICMP que o próprio roteador gera: só as regras de saída (“out”, sem “in”) o alcançam
+        const f = this.filtro(d, p, 'related', null, s.iface, x.regras.filter(q => q.out && !q.in));
+        if (f.regra && f.acao !== 'accept') return fim_('barrado', { regra: f.regra, estado: 'related' });
       }
       if (rot && !local && ent) {
         if (novo) {
@@ -347,7 +351,7 @@ export function explicar(r, rede) {
     case 'barrado': case 'rejeitado': return f(`o firewall de **${d}** barrou ${r.regra ? `na regra “${r.regra.txt}”` : 'no padrão (nenhuma regra aceitou)'}${r.estado ? `; para ele o pacote era “${r.estado}”` : ''}.`, `the firewall on **${d}** blocked it ${r.regra ? `at the rule “${r.regra.txt}”` : 'by default (no rule accepted it)'}${r.estado ? `; to it, the packet was “${r.estado}”` : ''}.`);
     case 'recusada': return f(`o pacote chegou a **${d}**, mas nada escuta nessa porta: a resposta foi RST (conexão recusada).`, `the packet reached **${d}**, but nothing listens on that port: the answer was RST (connection refused).`);
     case 'trocado': return f(`a resposta chegou com outro endereço de origem${r.recebeu ? ` (${ip(r.recebeu)})` : ''}. Quem perguntou não reconhece a conversa e descarta.`, `the answer arrived with a different source address${r.recebeu ? ` (${ip(r.recebeu)})` : ''}. The asker does not recognise the conversation and drops it.`);
-    case 'mudo': return f(`a conexão abre, mas os segmentos cheios não cabem depois de **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, e o aviso ICMP não chega a quem envia. O download trava.`, `the connection opens, but full segments do not fit past **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, and the ICMP notice never reaches the sender. The download hangs.`);
+    case 'mudo': return f(`a conexão abre, mas os segmentos cheios não cabem depois de **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, e o aviso ICMP não chega a quem envia${r.avisoParou ? `: parou em **${r.avisoParou}**${r.regraAviso ? `, na regra “${r.regraAviso.txt}”` : ''}` : ''}. O download trava.`, `the connection opens, but full segments do not fit past **${d}**${r.mtu ? ` (MTU ${r.mtu})` : ''}, and the ICMP notice never reaches the sender${r.avisoParou ? `: it stopped at **${r.avisoParou}**${r.regraAviso ? `, on the rule “${r.regraAviso.txt}”` : ''}` : ''}. The download hangs.`);
     case 'calado': return f(`a conexão abre, mas os segmentos cheios somem depois de **${d}**: o enlace só leva ${r.mtu} bytes e a interface dele acredita que cabe mais. Ninguém gera aviso.`, `the connection opens, but full segments vanish past **${d}**: the link only carries ${r.mtu} bytes and its interface believes more will fit. Nobody sends a notice.`);
     case 'grande': return f(`o pacote é maior que a MTU (${r.mtu}) na saída de **${d}**.`, `the packet is larger than the MTU (${r.mtu}) leaving **${d}**.`);
     case 'tempestade': return f(`há um laço entre switches sem spanning tree: cada broadcast se multiplica e a rede local para.`, `there is a loop between switches without spanning tree: every broadcast multiplies and the local network stops.`);

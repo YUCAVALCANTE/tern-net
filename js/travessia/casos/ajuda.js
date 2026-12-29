@@ -1,5 +1,5 @@
 // Peças que as estações usam para montar exercícios: provas sobre a rede simulada e campos conferidos por conta.
-import { M, prova, lerDecimal } from '../sim/base.js';
+import { M, prova, lerNumeros } from '../sim/base.js';
 import { montar, explicar } from '../sim/rede.js';
 export { M, prova, lerDecimal } from '../sim/base.js';
 
@@ -35,9 +35,9 @@ export const redeEx = (cena, provas) => ({
 export const campoNum = (id, rotulo, certo, { tol = 0, un = '', erros = [], dica } = {}) => ({
   id, rotulo, un, certo: String(Math.round(certo * 1000) / 1000).replace('.', ','),
   confere(txt) {
-    const v = lerDecimal(txt);
+    const l = lerNumeros(txt), v = l[0];
     if (v == null) return M('Escreva só o número.', 'Write just the number.');
-    if (Math.abs(v - certo) <= tol + 1e-9) return null;
+    if (l.some(x => Math.abs(x - certo) <= tol + 1e-9)) return null;
     const e = erros.find(([x]) => Math.abs(v - x) <= Math.max(tol, Math.abs(x) * 0.004) + 1e-9);
     return e ? e[1] : dica || (v > certo ? M('Passou do valor. Refaça a conta com calma.', 'Too high. Redo the calculation slowly.') : M('Ficou abaixo. Refaça a conta com calma.', 'Too low. Redo the calculation slowly.'));
   },

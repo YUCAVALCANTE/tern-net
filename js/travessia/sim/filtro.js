@@ -9,6 +9,8 @@ export const CAMPOS = {
   'tcp.port': tcp(p => [p.sport, p.dport]), 'tcp.srcport': tcp(p => [p.sport]), 'tcp.dstport': tcp(p => [p.dport]),
   'udp.port': udp(p => [p.sport, p.dport]), 'udp.srcport': udp(p => [p.sport]), 'udp.dstport': udp(p => [p.dport]),
   'tcp.flags.syn': fl('S'), 'tcp.flags.ack': fl('A'), 'tcp.flags.fin': fl('F'), 'tcp.flags.reset': fl('R'), 'tcp.flags.push': fl('P'),
+  'tcp.flags': tcp(p => [[...p.f].reduce((a, c) => a | { F: 1, S: 2, R: 4, P: 8, A: 16 }[c], 0)]),
+  'tcp.connection.syn': p => (p.f === 'S' ? [1] : []), 'tcp.connection.rst': p => (p.f?.includes('R') ? [1] : []),
   'tcp.len': tcp(p => [p.len]), 'tcp.seq': tcp(p => [p.seq]), 'tcp.ack': tcp(p => [p.ack]), 'tcp.window_size': tcp(p => [p.win]),
   'frame.len': p => [p.tam], 'frame.number': p => [p.n], 'frame.time_relative': p => [p.t / 1000],
   'tcp.analysis.retransmission': p => (p.retrans ? [1] : []), 'tcp.analysis.duplicate_ack': p => (p.dup ? [1] : []),
