@@ -275,6 +275,7 @@ button.tv-prova[aria-pressed="true"] { background: rgba(229, 187, 87, .15); box-
   .tv-cena .tv-cabo, .tv-cena .tv-cabo-capa { display: none; }
   .tv-abre-txt { padding-top: 26px; padding-bottom: 145px; }
   .tv-lead { font-size: 1.0625rem; }
+  .tv-cod, .tv-cod code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .tv-cena-corpo { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8px; padding-bottom: 40px; }
   .tv-cena-ilha { max-width: 380px; margin: -6px auto 0; } .tv-cena-ave { width: 84px; } .tv-cena-ave .tern-viva { width: 84px; }
   .tv-cena-tit { font-size: 1.2rem; }
