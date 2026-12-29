@@ -121,6 +121,22 @@ for (const [nome, ctx] of [['computador', {}], ['celular', { viewport: { width: 
     }
   }
   await vai(p, '', '.tv-faixa'); await axe(p, `início, ${nome}`);
+  if (nome !== 'computador') {
+    const alt = await p.evaluate(() => document.querySelector('.topo').getBoundingClientRect().height); ok(alt < 75, `topo de uma linha também no início (${alt}px)`);
+    const bt = p.locator('.menu-cel > button'); await bt.click();
+    ok(await p.locator('.menu-lista a[href="#/revisao"]').isVisible() && await bt.getAttribute('aria-expanded') === 'true', 'o botão Menu abre a lista'); await axe(p, `menu aberto, ${nome}`);
+    await p.keyboard.press('Escape'); ok(await p.locator('.menu-lista').isHidden(), 'Escape fecha o menu');
+    await vai(p, '#/travessia/t16', '.tv-lab'); await p.locator('.tv-boias-nav button').nth(1).click();
+    for (const alvo of ['.tv-rede', '.tv-folha', '.tv-terminal']) {
+      const v = await p.evaluate(a => { document.querySelector(a).scrollIntoView({ block: 'start' }); const r = document.querySelector('.tv-acoes .tv-ouro').getBoundingClientRect(), q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top > 0 && r.bottom <= innerHeight && !!q?.closest('.tv-ouro'); }, alvo);
+      ok(v, `o botão de testar está ao alcance com ${alvo} na tela, ${nome}`);
+    }
+    await p.locator('.tv-texto').fill(`host a\n  address 10.0.0.1/24 ${'x'.repeat(90)}\nhost b`);
+    const m = await p.evaluate(() => { const f = document.querySelector('.tv-folha'), t = document.querySelector('.tv-texto'), l = [...document.querySelectorAll('.tv-regua span')].map(x => x.getBoundingClientRect().height); return { lado: Math.max(f.scrollWidth - f.clientWidth, t.scrollWidth - t.clientWidth), corta: t.scrollHeight - t.clientHeight, quebra: l[1] > l[0] * 1.8 && Math.abs(l[2] - l[0]) < 1 }; });
+    ok(m.lado <= 1 && m.corta <= 1 && m.quebra, `linha comprida quebra e a régua acompanha (${JSON.stringify(m)})`);
+    ok(await p.locator('.tv-abas button').count() === 2, 'uma aba por aparelho');
+    await vai(p, '#/travessia/t11', '.tv-tabela'); const s = await p.evaluate(() => { const t = document.querySelector('.tv-tabela'); return t.scrollWidth - t.clientWidth; }); ok(s <= 1, `a captura mostra "o que é" sem rolar de lado (${s}px)`);
+  }
   await p.context().close();
 }
 await b.close();

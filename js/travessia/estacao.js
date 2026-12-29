@@ -11,6 +11,11 @@ import { bancada, codigo, paragrafos } from './exercicio.js';
 const zona = k => (k < 4 ? 'artico' : k < 8 ? 'norte' : k < 13 ? 'tropico' : k < 15 ? 'sul' : 'antartida');
 const encosta = lado => s('svg', { viewBox: '0 0 1440 46', preserveAspectRatio: 'none', class: `tv-encosta ${lado}`, 'aria-hidden': 'true', focusable: 'false' }, s('path', { d: 'M0 46V20L120 6L300 26L470 10L690 30L880 12L1080 28L1270 8L1440 22V46Z' }));
 
+// O mar continua por baixo da bancada: o desenho se repete na altura que ela tiver
+const ondas = () => s('svg', { class: 'tv-lab-mar', width: '100%', height: '100%', 'aria-hidden': 'true', focusable: 'false' },
+  s('defs', {}, s('pattern', { id: 'tv-mar-p', width: 620, height: 380, patternUnits: 'userSpaceOnUse' }, [[40, 60], [360, 30], [210, 170], [500, 210], [60, 300], [330, 330]].map(([x, y]) => s('path', { d: `M${x} ${y}l18 -6l18 6l18 -6l18 6`, class: 'tv-onda' })))),
+  s('rect', { width: '100%', height: '100%', fill: 'url(#tv-mar-p)' }));
+
 export async function telaEstacao(C, raiz, id, vale = () => true) {
   const k = ESTACOES.findIndex(e => e.id === id), info = ESTACOES[k];
   let est; try { est = (await import(`./casos/${id}.js`)).default; } catch { if (vale()) limpar(raiz).append(h('p', { class: 'envelope' }, L('Não deu para abrir a estação. Confira a conexão e tente de novo.', 'Could not open the station. Check the connection and try again.'))); return; }
@@ -41,7 +46,7 @@ export async function telaEstacao(C, raiz, id, vale = () => true) {
       h('section', { class: 'tv-caso', 'aria-label': L('O caso', 'The case') }, fala(est.quem, ...paragrafos(est.caso))),
       h('section', { class: 'tv-ideias', 'aria-labelledby': 'tv-id-t' }, h('h2', { id: 'tv-id-t' }, L('O que está por trás', 'What lies behind it')), est.ideia.map(i => h('div', { class: 'tv-ideia' }, h('h3', {}, tx(i.h)), ...paragrafos(i.p)))),
       h('section', { class: 'tv-exemplo', 'aria-labelledby': 'tv-ex-t' }, h('div', {}, h('p', { class: 'sobre' }, L('Exemplo resolvido', 'Worked example')), h('h2', { id: 'tv-ex-t' }, tx(est.exemplo.titulo)), est.exemplo.cod ? codigo(est.exemplo.cod, L('Exemplo', 'Example')) : null), h('ol', {}, est.exemplo.passos.map(p => h('li', {}, ...paragrafos(p))))))),
-    h('section', { class: 'tv-lab', 'aria-labelledby': 'tv-lab-t' }, encosta('fundo'), h('div', { class: 'envelope' }, h('h2', { id: 'tv-lab-t' }, L('Agora na rede', 'Now on the network')),
+    h('section', { class: 'tv-lab', 'aria-labelledby': 'tv-lab-t' }, encosta('fundo'), ondas(), h('div', { class: 'envelope' }, h('h2', { id: 'tv-lab-t' }, L('Agora na rede', 'Now on the network')),
       livre ? [boias, mesa] : h('div', { class: 'tv-fechada' }, h('p', {}, icone('cadeado'), L(`A bancada abre quando você concluir o mundo ${info.mundo}, `, `The bench opens once you finish world ${info.mundo}, `), h('span', { lang: 'en' }, mundo?.nome), '.'), h('ol', {}, est.exs.map(e => h('li', {}, tx(e.titulo)))), h('a', { class: 'btn tv-ouro', href: `#mundo-${info.mundo}` }, L(`Ir ao mundo ${info.mundo}`, `Go to world ${info.mundo}`))))),
     h('div', { class: 'tv-carta fim' }, encosta('carta'), h('div', { class: 'envelope tv-fim' },
       h('section', { 'aria-labelledby': 'tv-tr-t' }, h('h2', { id: 'tv-tr-t' }, L('No trabalho, e onde o modelo para', 'At work, and where the model stops')), ...paragrafos(est.trabalho)),

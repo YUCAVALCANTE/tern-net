@@ -73,13 +73,28 @@ function montarTopo() {
       botaoConta(),
       h('button', { class: 'botao-icone', type: 'button', onclick: abrirAjustes }, t('ajustes')),
       h('div', { class: 'idioma', role: 'group', 'aria-label': 'Idioma / Language' },
-        ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => trocarIdioma(l) }, l.toUpperCase()))))));
+        ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => trocarIdioma(l) }, l.toUpperCase())))),
+    menuCelular()));
   marcarMenu();
+}
+// Em tela estreita o topo é uma linha só: marca, "Menu" e idioma. O resto abre por aqui.
+function menuCelular() {
+  const lista = h('div', { class: 'menu-lista', id: 'menu-lista', hidden: true });
+  const abre = v => { lista.hidden = !v; bt.setAttribute('aria-expanded', String(v)); };
+  const bt = h('button', { class: 'botao-icone', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'menu-lista', onclick: () => abre(lista.hidden) }, 'Menu');
+  const caixa = h('div', { class: 'menu-cel' }, bt, lista);
+  lista.append(h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/diario' }, t('diario')), h('a', { href: '#/revisao' }, L('Revisão', 'Review')), h('a', { href: '#/travessia' }, L('Grande Travessia', 'Great Crossing')),
+    botaoConta(), h('button', { type: 'button', class: 'botao-icone', onclick: abrirAjustes }, t('ajustes')), h('a', { href: '/code-fauna/' }, '← Code Fauna'));
+  lista.addEventListener('click', e => { if (e.target.closest('a, button')) abre(false); });
+  caixa.addEventListener('keydown', e => { if (e.key === 'Escape' && !lista.hidden) { abre(false); bt.focus(); } });
+  caixa.addEventListener('focusout', e => { if (e.relatedTarget && !caixa.contains(e.relatedTarget)) abre(false); });
+  document.addEventListener('pointerdown', e => { if (!caixa.contains(e.target)) abre(false); });
+  return caixa;
 }
 function marcarMenu() {
   const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || '';
   const alvo = ['', 'inicio', 'mapa', 'antes'].includes(tela) ? '#/' : `#/${tela}`;
-  document.querySelectorAll('.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === alvo));
+  document.querySelectorAll('.menu a, .menu-lista a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === alvo));
 }
 
 function abrirAjustes() {

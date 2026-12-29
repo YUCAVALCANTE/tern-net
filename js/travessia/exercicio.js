@@ -15,14 +15,28 @@ export const naLingua = txt => txt.replace(/# (.+?) \/ (.+)$/gm, (_, pt, en) => 
 // Bloco monoespaçado que rola dentro dele mesmo
 export const codigo = (txt, rotulo, classe = '') => h('pre', { class: `tv-cod ${classe}`, tabindex: '0', role: 'region', 'aria-label': rotulo }, h('code', {}, naLingua(typeof txt === 'string' ? txt : tx(txt))));
 
-export function editor(valor, { rotulo, minimo = 8, aoMudar }) {
-  const regua = h('div', { class: 'tv-regua', 'aria-hidden': 'true' });
-  const ta = h('textarea', { class: 'tv-texto', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': rotulo });
+export function editor(valor, { rotulo, titulo, minimo = 8, aoMudar }) {
+  const regua = h('div', { class: 'tv-regua', 'aria-hidden': 'true' }), espelho = h('div', { class: 'tv-espelho', 'aria-hidden': 'true' }), abas = h('div', { class: 'tv-abas' });
+  const ta = h('textarea', { class: 'tv-texto', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'soft', 'aria-label': rotulo });
+  const folha = h('div', { class: 'tv-folha' }, regua, espelho, ta);
   let erradas = new Set();
-  const pinta = () => { const n = Math.max(minimo, ta.value.split('\n').length); ta.rows = n; regua.replaceChildren(...Array.from({ length: n }, (_, i) => h('span', { class: erradas.has(i + 1) ? 'ruim' : null }, i + 1))); };
+  // Linha comprida quebra em vez de rolar de lado. O espelho tem o mesmo texto e a mesma largura: dele sai a altura de cada linha para a régua.
+  const mede = () => { const l = [...espelho.children].map(x => x.getBoundingClientRect().height); if (!l[0]) return; [...regua.children].forEach((x, i) => { x.style.height = `${l[i]}px`; }); ta.style.height = `${espelho.offsetHeight}px`; };
+  const topoDe = n => { const x = espelho.children[n - 1]; return x ? x.offsetTop - espelho.offsetTop : 0; };
+  const irPara = n => { folha.scrollTop = Math.max(0, topoDe(n) - 6); };
+  const pinta = () => {
+    const l = ta.value.split('\n'), n = Math.max(minimo, l.length); ta.rows = n;
+    regua.replaceChildren(...Array.from({ length: n }, (_, i) => h('span', { class: erradas.has(i + 1) ? 'ruim' : null }, i + 1)));
+    espelho.replaceChildren(...Array.from({ length: n }, (_, i) => h('div', {}, l[i] || '\u200b')));
+    // uma aba por aparelho: numa configuração longa, ninguém precisa procurar rolando
+    const secoes = l.map((x, i) => [x.match(/^\s*(?:router|switch|host|site|link)\s+(\S+)/)?.[1], i + 1]).filter(x => x[0]), nomes = secoes.map(x => x.join(':')).join('|');
+    if (abas.dataset.nomes !== nomes) { abas.dataset.nomes = nomes; abas.replaceChildren(...(secoes.length > 1 ? secoes.map(([nome, i]) => h('button', { type: 'button', 'aria-label': L(`Ir para ${nome}, linha ${i}`, `Go to ${nome}, line ${i}`), onclick: () => { irPara(i); const p = ta.value.split('\n').slice(0, i - 1).join('\n').length + (i > 1 ? 1 : 0); ta.setSelectionRange(p, p); } }, nome)) : [])); }
+    mede();
+  };
+  new ResizeObserver(mede).observe(espelho);
   ta.value = valor; pinta();
   ta.addEventListener('input', () => { erradas = new Set(); pinta(); aoMudar?.(ta.value); });
-  return { el: h('div', { class: 'tv-editor' }, regua, ta), ta, texto: () => ta.value, por(v) { ta.value = v; erradas = new Set(); pinta(); aoMudar?.(v); }, erros(l) { erradas = new Set(l); pinta(); } };
+  return { el: h('div', { class: 'tv-editor' }, h('div', { class: 'tv-lombada' }, h('p', {}, titulo), abas), folha), ta, texto: () => ta.value, por(v) { ta.value = v; erradas = new Set(); pinta(); aoMudar?.(v); }, erros(l) { erradas = new Set(l); pinta(); const p = Math.min(...l.filter(Boolean)); if (Number.isFinite(p)) irPara(Math.max(1, p - 2)); } };
 }
 const linhaProva = (p, clicar) => {
   const cont = [h('span', { class: 'tv-sinal', 'aria-hidden': 'true' }, p.ok ? icone('visto') : '×'), h('span', { class: 'visualmente-oculto' }, p.ok ? L('Passou: ', 'Passed: ') : L('Falhou: ', 'Failed: ')), h('span', { class: 'tv-prova-txt' }, rico(p.nome, 'b'), p.ok || !p.dica ? null : rico(p.dica, 'span'))];
@@ -64,6 +78,7 @@ export function bancada(est, ex, { indice, aoResolver, proximo }) {
 
   function resultado(ok, titulo, corpo) {
     const ave = ternAnimada({ tamanho: 'mini' }); requestAnimationFrame(() => ave.reagir(ok ? 'feliz' : 'pensa'));
+    setTimeout(() => { if (matchMedia('(max-width: 1000px)').matches && ex.tipo !== 'campos') res.scrollIntoView({ block: 'start' }); }, 0);
     limpar(res).append(h('div', { class: `tv-veredito ${ok ? 'ok' : 'nao'}`, role: ok ? 'status' : 'alert' }, ave.el, h('p', {}, titulo)), corpo);
   }
   function resolveu(corpo) {
@@ -81,7 +96,7 @@ export function bancada(est, ex, { indice, aoResolver, proximo }) {
 
   if (ex.tipo === 'config' || ex.tipo === 'filtro') {
     const inicial = naLingua(ex.inicial), filtro = ex.tipo === 'filtro';
-    const ed = editor(E.rascunho(chave) ?? inicial, { rotulo: filtro ? L('Filtro de exibição', 'Display filter') : L('Configuração', 'Configuration'), minimo: filtro ? 2 : 8, aoMudar: v => E.guardarRascunho(chave, v === inicial ? null : v) });
+    const ed = editor(E.rascunho(chave) ?? inicial, { rotulo: filtro ? L('Filtro de exibição', 'Display filter') : L('Configuração', 'Configuration'), titulo: filtro ? L('Seu filtro', 'Your filter') : L('Sua configuração', 'Your configuration'), minimo: filtro ? 2 : 8, aoMudar: v => E.guardarRascunho(chave, v === inicial ? null : v) });
     const mapa = ex.cena ? mapaRede(ex.cena) : null, painel = h('div', { class: 'tv-painel' });
     if (mapa) lado.append(mapa.el);
     if (filtro) painel.append(captura(ex.captura(semente)));
