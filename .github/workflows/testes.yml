@@ -24,7 +24,7 @@ jobs:
       - name: Respostas sem padrão (posição e tamanho das alternativas)
         run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js js/jogo/*.js sw.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || exit 1; done
+        run: for f in js/*.js js/jogo/*.js js/travessia/*.js js/travessia/*/*.js sw.js; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || exit 1; done
       - name: Missões e páginas de aula geradas a partir do conteúdo
         run: |
           python ferramentas/gerar_missoes.py --conferir
@@ -81,3 +81,28 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
       - name: Acessibilidade
         run: node testes/acessibilidade.mjs http://localhost:8000/
+
+  travessia:
+    # Nível avançado: simuladores, soluções oficiais e erros típicos, progresso separado do certificado,
+    # e todas as estações jogadas no navegador, com axe e 320 px.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Simuladores, soluções, respostas sem padrão e progresso
+        run: node --test testes/travessia.test.mjs
+      - name: Índice e ilhas gerados a partir das estações
+        run: node ferramentas/arte/gerar_travessia.mjs --conferir
+      - name: Playwright e axe-core
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Servidor local, com o contador comum da Code Fauna vazio
+        run: |
+          mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+      - name: Joga o nível avançado no navegador
+        run: node testes/travessia.mjs http://localhost:8765/

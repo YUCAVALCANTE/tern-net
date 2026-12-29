@@ -8,6 +8,8 @@ Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda
 
 **Telas auditadas:** a página do curso (ementa) em português e em inglês, nos temas claro e escuro, a página 404 e, desde 22/12/2026, as telas do jogo (início em português e inglês, lição, missão, diário de bordo, diagnóstico) e duas aulas para busca.
 
+**Nível avançado (26/12/2026):** o mapa da travessia e as estações entraram na auditoria (`testes/travessia.mjs`), com o mapa da rede, a captura e o editor em computador, celular e 320 px. Cada desenho tem alternativa em texto (lista de cabos, lista de testes com o motivo da falha, terminal). O editor é uma caixa de texto comum: Tab sai dele e Ctrl+Enter testa.
+
 ### O que foi encontrado
 
 Antes: 0 apontamentos. A página já estava em dia.

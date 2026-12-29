@@ -464,7 +464,6 @@ dialog hr { border: 0; border-top: 1px solid var(--linha); margin: 14px 0; }
   .revisao-cartao { grid-template-columns: 1fr; }
   .antes-heroi { grid-template-columns: 1fr; }
   .antes-ave { max-width: 220px; }
-  .menu { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
   .vt { display: none; }
   .bancada-area { padding: 16px; }
   .bancada-corpo { padding: 10px; }
@@ -676,6 +675,18 @@ body { background-color: var(--marfim); background-image: linear-gradient(rgba(1
 .topo .idioma { border-color: rgba(242, 244, 239, .25); }
 .topo .idioma button[aria-pressed="true"] { background: var(--sol); color: var(--mar); }
 .topo :focus-visible { outline-color: var(--sol); box-shadow: none; }
+.menu-cel { display: none; position: relative; }
+.menu-lista { position: absolute; right: 0; top: calc(100% + 9px); min-width: 230px; padding: 8px 0; background: var(--mar); box-shadow: 0 16px 28px -8px rgba(0, 0, 0, .55); border-bottom: 4px solid var(--sol); display: grid; }
+.menu-lista a, .topo .menu-lista .botao-icone { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 0; background: none; color: var(--espuma); font: 700 1rem var(--texto); text-align: left; text-decoration: none; }
+.menu-lista a:hover, .topo .menu-lista .botao-icone:hover { background: rgba(242, 244, 239, .1); }
+.menu-lista a[aria-current] { color: var(--sol-claro); }
+@media (max-width: 900px) {
+  /* topo de uma linha só, com o nome do jogo; o resto fica atrás de "Menu" */
+  .topo .menu, .topo .voltar-cf, .topo .controles > .botao-icone:not(.dentro) { display: none; }
+  .menu-cel { display: block; }
+  .topo-linha { flex-wrap: nowrap; min-height: 54px; gap: 8px; }
+  .topo .marca { font-size: 1.15rem; gap: 6px; } .topo .marca-icone { width: 30px; height: 30px; }
+}
 
 /* início: uma faixa de mar com o arquipélago e o painel da jornada */
 .inicio { padding-top: 0; }

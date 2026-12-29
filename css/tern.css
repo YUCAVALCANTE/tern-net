@@ -325,3 +325,13 @@ html.sem-movimento .pacote-mini { offset-distance: 50%; }
 /* Telas de 320 px (auditoria de acessibilidade, WCAG 1.4.10): o topo quebra linha em vez de passar da tela,
    mesmo quando as fontes do site não carregam e entra uma fonte reserva mais larga. */
 @media (max-width: 380px) { .topo { flex-wrap: wrap; row-gap: .5rem; } }
+
+/* nível avançado: uma linha de cabo com as estações, sem cartões */
+.avancado { list-style: none; counter-reset: est; margin: 0 0 1.6rem; padding: 0; columns: 2; column-gap: 3rem; }
+.avancado li { counter-increment: est; position: relative; break-inside: avoid; padding: 0 0 1.3rem 3rem; }
+.avancado li::before { content: counter(est, decimal-leading-zero); position: absolute; left: 0; top: .1em; font: 600 1.4rem/1.2 "Space Grotesk", sans-serif; opacity: .85; }
+.avancado h3 { font-size: 1.12rem; margin: 0 0 .2rem; }
+.avancado h3 a { color: inherit; }
+.avancado p { margin: 0; }
+.avancado-mundo { font-size: .92rem; opacity: .9; }
+@media (max-width: 760px) { .avancado { columns: 1; } }
