@@ -57,6 +57,8 @@ jobs:
         run: node testes/e2e/pagina.cjs
       - name: Joga todas as missões de ponta a ponta
         run: node testes/jogo.mjs http://localhost:8765/
+      - name: Progresso da conta protegido quando a leitura da nuvem falha
+        run: node testes/nuvem.mjs http://localhost:8765/
 
   acessibilidade:
     # Abre o jogo no navegador e roda a auditoria de acessibilidade (axe-core WCAG 2.2 AA, reflow em 320 px,
