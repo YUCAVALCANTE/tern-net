@@ -7,6 +7,7 @@ import { h, s, limpar } from './ui.js';
 import { criarMapa } from '../mapa.js';
 import { MUNDOS as MUNDOS_EMENTA } from '../ementa.js';
 import { UI } from '../i18n.js';
+import { nomeCurto } from './nomes.js';
 import { semMovimento } from './mascote.js';
 
 export const MUNDOS_MAPA = MUNDOS_EMENTA;
@@ -23,7 +24,7 @@ export function cenaArquipelago({ href, estado, legenda }) {
     rastro.prepend(h('li', { class: `r-${chave}` }, txt));
     while (rastro.children.length > 4) rastro.lastElementChild.remove();
   };
-  const mapa = criarMapa(caixa, { mundos: MUNDOS_MAPA, textos, registrar, href, estado, arte: m => ILHA(m.n), alto: matchMedia('(max-width: 640px)').matches });
+  const mapa = criarMapa(caixa, { mundos: MUNDOS_MAPA, textos, registrar, href, estado, arte: m => ILHA(m.n), nomes: nomeCurto, alto: matchMedia('(max-width: 640px)').matches });
   let visivel = true;
   const sincronizar = () => { if (!semMovimento() && visivel && !document.hidden) mapa.iniciar(); else mapa.parar(); };
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => { visivel = e.isIntersecting; sincronizar(); }) : null;

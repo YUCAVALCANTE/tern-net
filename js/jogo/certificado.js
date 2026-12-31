@@ -1,6 +1,7 @@
 // Tern.net: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla TNT, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -108,7 +109,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Tern.net · Redes de computadores, de nós e enlaces a camadas, endereços IP e sub-redes, DNS, roteamento, TCP e UDP, HTTP e HTTPS, latência e vazão, balanceamento, redundância e diagnóstico de falhas, prevendo antes de ver e resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Tern.net · Computer networking, from nodes and links to layers, IP addresses and subnets, DNS, routing, TCP and UDP, HTTP and HTTPS, latency and throughput, load balancing, redundancy and fault diagnosis, predicting before looking and solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),

@@ -75,7 +75,7 @@ export function chave(a, b) { return a < b ? `${a}-${b}` : `${b}-${a}`; }
 
 // arte(m) devolve o desenho da ilha (img/ilhas/NN.svg) no lugar do polígono; alto = mapa em pé.
 // Opções do jogo: href(m, i) troca o link de cada ilha; estado(m, i) devolve 'feito' | 'atual' | 'travado' | '' (classe da ilha).
-export function criarMapa(alvo, { mundos, textos, registrar, href, estado, arte, alto = false }) {
+export function criarMapa(alvo, { mundos, textos, registrar, href, estado, arte, alto = false, nomes = null }) {
   const POS = alto ? POS_ALTO : POS_LARGO;
   const [W, H] = alto ? [560, 940] : [1000, 640];
   const svg = el('svg', { viewBox: arte ? (alto ? '0 -34 560 996' : '-6 70 1032 606') : `0 0 ${W} ${H}`, role: 'group', 'aria-labelledby': 'mapa-t mapa-d', class: 'arquipelago' });
@@ -132,9 +132,9 @@ export function criarMapa(alvo, { mundos, textos, registrar, href, estado, arte,
       const num = el('text', { x: cx, y: cy + (m.forma === 'tri' ? 12 : 5), class: 'num', 'aria-hidden': 'true' }, g);
       num.textContent = m.n;
     }
-    const nome = el('text', { x: cx, y: arte ? cy + (alto ? 88 : 80) : cy + R + 36, class: 'nome', lang: 'en' }, a);
+    const nome = el('text', { x: cx, y: arte ? cy + (alto ? 88 : 80) : cy + R + 36, class: 'nome', ...(nomes ? {} : { lang: 'en' }) }, a);
     if (arte) el('tspan', { class: 'nome-n' }, nome).textContent = `${m.n} `;
-    nome.append(m.nome);
+    nome.append(nomes ? nomes(m.nome) : m.nome);
     return a;
   });
 
