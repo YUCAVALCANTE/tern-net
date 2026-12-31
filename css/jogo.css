@@ -1154,7 +1154,7 @@ html.sem-movimento .foco-voo { transition: none; }
 .ilha-desenho { position: relative; z-index: 1; display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; animation: flutua 7s ease-in-out infinite; }
 .mundo:nth-child(2n) .ilha-desenho { animation-delay: -3s; }
 .ilha-desenho.apagada { filter: saturate(.72) brightness(.82); }
-.mundo-ilha .tern-viva { position: absolute; z-index: 2; width: 26%; max-width: none; height: auto; left: 8%; top: 2%; filter: drop-shadow(0 22px 8px rgba(0, 0, 0, .28)); }
+.mundo-ilha .marco-anda { position: absolute; z-index: 2; width: 26%; left: 8%; top: 2%; } .mundo-ilha .tern-viva { display: block; width: 100%; max-width: none; height: auto; filter: drop-shadow(0 22px 8px rgba(0, 0, 0, .28)); }
 .rota-entre { position: absolute; z-index: 0; top: 50%; height: 330px; width: calc(100% + 46px); left: 50%; overflow: visible; }
 .mundo:nth-child(even) .rota-entre { left: auto; right: 50%; }
 .rota-entre path { fill: none; stroke: rgba(242, 244, 239, .55); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 11; }
@@ -1215,3 +1215,7 @@ html:has(body.em-foco) { scroll-padding: 138px 0 116px; } /* o foco nunca para a
 body.em-foco #app { padding-bottom: 0; }
 .foco-voo { --oi-fundo: #fff; --oi-cor: #132C3D; --oi-x: 30px; --oi-y: 4px; } .foco-voo .oi { white-space: nowrap; font-size: .9rem; padding: 2px 10px; }
 .foco-voo.no-fim { --oi-x: -82px; }
+
+/* a Tern voa de um lugar do mapa para o outro */
+.mundo-atual, .mundo-atual .mundo-ilha { z-index: 3; }
+.foco .tern-viva, .inicio-topo .tern-viva { cursor: pointer; }

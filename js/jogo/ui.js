@@ -1,6 +1,7 @@
 // Tern.net: peças de tela.
 import { t, tx, L } from './i18n.js';
 import { ternAnimada, retratoVivo } from './mascote.js';
+import { som } from './sons.js';
 import { retratoBeacon, retratoGale } from '../arte.js';
 import { ordemNaTela } from './ordem.js';
 
@@ -89,6 +90,7 @@ export function retorno(tipo, titulo, ...texto) {
   if (tipo !== 'ok' && tipo !== 'nao') return h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo);
   // A Tern reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
   const ave = ternAnimada({ tamanho: 'mini' });
+  som(tipo === 'ok' ? 'certo' : 'erro');
   requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
   return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo));
 }
