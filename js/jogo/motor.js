@@ -314,7 +314,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       avisoNovas(novas),
       h('div', { class: 'acoes' },
         h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário de bordo', 'Open the logbook')),
-        h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); mostrar(0); } }, t('jogarDeNovo')),
+        h('button', { class: 'btn alt', type: 'button', onclick: () => { E.salvarPasso(id, 0); mostrar(0); } }, t('jogarDeNovo')),
         h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa'))))));
     limpar(f.rodape).append(aoProxima
       ? h('button', { class: 'btn primario btn-largo', type: 'button', onclick: aoProxima }, t('proximaMissao'))

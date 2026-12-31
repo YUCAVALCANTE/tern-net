@@ -59,6 +59,8 @@ jobs:
         run: node testes/jogo.mjs http://localhost:8765/
       - name: Progresso da conta protegido quando a leitura da nuvem falha
         run: node testes/nuvem.mjs http://localhost:8765/
+      - name: Duas abas, dois aparelhos e sair sem internet
+        run: node testes/aparelhos.mjs http://localhost:8765/
       - name: Primeira missão livre e login para continuar
         run: node testes/porta.mjs http://localhost:8765/
 
