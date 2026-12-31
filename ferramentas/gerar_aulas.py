@@ -181,7 +181,7 @@ def pagina(d, missoes):
 
     <section class="pratique" aria-labelledby="t-prat">
       <h2 id="t-prat">Agora, na prática</h2>
-      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na rede (liga e derruba enlaces, escolhe rotas, divide sub-redes), compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e com a primeira missão sem conta.</p>
       <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
     </section>
 
