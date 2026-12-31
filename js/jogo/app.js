@@ -4,7 +4,9 @@
 import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, retorno, icone } from './ui.js';
-import { ternAnimada, retratoVivo, sincronizarMovimento } from './mascote.js';
+import { ternAnimada, retratoVivo, sincronizarMovimento, reagirTodos } from './mascote.js';
+import { ligarSons, somLigado, vozLigada, som, vozDoBicho } from './sons.js';
+import { andarNoMapa } from './caminho.js';
 import { cenaArquipelago, ilhaMundo, bichosAto, rotaEntre, LUGARES } from './arquipelago.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
@@ -35,9 +37,12 @@ async function carregarConteudo() {
   return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
+document.addEventListener('click', e => { if (e.target.closest?.('.tern-viva')) { reagirTodos('feliz'); vozDoBicho(); } });
+
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarSons(a.sons !== false, a.somBicho !== false);
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -111,6 +116,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, '✕')),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('sons', v); if (v) { ligarSons(true, vozLigada()); som('certo'); } }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarSons(somLigado(), true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -219,7 +226,7 @@ function telaInicio() {
 
   const blocoMundo = (numero, k, lista) => {
     // as ilhas alternam de lado e a rota pontilhada vai de uma à outra
-    const ilha = classe => h('div', { class: 'mundo-ilha', 'aria-hidden': 'true' }, k < lista.length - 1 ? rotaEntre(k % 2 === 1) : null, ilhaMundo(numero, classe), numero === mundoAtual ? ternAnimada({ tamanho: 'medio' }).el : null);
+    const ilha = classe => h('div', { class: 'mundo-ilha', 'aria-hidden': 'true' }, k < lista.length - 1 ? rotaEntre(k % 2 === 1) : null, ilhaMundo(numero, classe), numero === mundoAtual ? h('span', { class: 'marco-anda' }, ternAnimada({ tamanho: 'medio' }).el) : null);
     const n = h('span', { class: 'mundo-num', 'aria-hidden': 'true' }, numero);
     const m = jogaveis[numero];
     if (!m) {
@@ -277,6 +284,9 @@ function telaInicio() {
       h('a', { href: 'https://github.com/YUCAVALCANTE/tern-net' }, L('Código-fonte', 'Source code')))));
   const int = raiz.querySelector('.barra-nivel-int');
   int.style.width = `${(fracNivel * 100).toFixed(1)}%`;
+  // os lugares do mapa estão na ordem dos mundos
+  const numeros = (C.atos || []).flatMap(a => a.mundos);
+  andarNoMapa(raiz.querySelector('.mundo-ilha .marco-anda'), [...raiz.querySelectorAll('.mundos > .mundo')].map((el, i) => ({ id: numeros[i], el: el.querySelector('.mundo-ilha') })), mundoAtual);
 }
 
 // Diagnóstico "Já sei um pouco": uma pergunta por missão, em tela focada. Quem acerta libera a missão.

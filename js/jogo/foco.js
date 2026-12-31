@@ -1,6 +1,7 @@
 // Tern.net: tela focada das lições, missões e do diagnóstico (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { gestoDeEspera } from './espera.js';
+import { som } from './sons.js';
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 import { ternAnimada } from './mascote.js';
@@ -14,6 +15,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', ato = 0, mund
   const voo = h('div', { class: 'foco-voo', 'aria-hidden': 'true' }, ave.el);
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
+  rodape.addEventListener('click', e => { if (e.target.closest('.btn.primario')) som('pagina'); }); // se o botão já tocou acerto, erro ou fim, este fica quieto
   const cont = h('p', { class: 'foco-contador' }, contador || '');
   // embaixo da lição, onde sobrava papel vazio: o mar do ato, a ilha do mundo e uma Tern de vigia, que dá um oi para quem fica parado
   const vigia = ternAnimada({ tamanho: 'medio' });
