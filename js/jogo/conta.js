@@ -72,14 +72,16 @@ async function provedoresAtivos() {
 
 // Se o login volta com erro, o Supabase põe error=... na busca e no # do endereço. Lê e limpa já ao carregar, antes de o
 // jogo usar o # como tela. Do endereço só aproveita o código curto, nunca o texto: um link qualquer poderia trazer texto falso.
+const NO_NAVEGADOR = typeof location !== 'undefined'; // os testes em Node também carregam este arquivo
 let erroDaVolta = (() => {
+  if (!NO_NAVEGADOR) return null;
   const busca = new URLSearchParams(location.search), hash = new URLSearchParams(location.hash.slice(1)), le = k => hash.get(k) || busca.get(k);
   if (!le('error') && !le('error_code')) return null;
   history.replaceState(history.state, '', location.pathname + (hash.has('error') || hash.has('error_code') ? '' : location.hash));
   const codigo = [le('error_code'), le('error')].find(c => /^[a-z0-9_]{1,40}$/.test(c || '')) || '';
   return { cancelou: le('error') === 'access_denied' && !/expired|disabled|banned/.test(codigo), codigo };
 })();
-const voltouComCodigo = /[?&]code=/.test(location.search);
+const voltouComCodigo = NO_NAVEGADOR && /[?&]code=/.test(location.search);
 const textoDoErro = e => e.cancelou
   ? L('A entrada foi cancelada antes do fim. Se quiser, tente de novo. O seu progresso continua neste aparelho.', 'Sign-in was cancelled before it finished. You can try again. Your progress is still on this device.')
   : L('A entrada não foi concluída: o serviço de contas devolveu um erro. Tente de novo ou escolha outra opção. O seu progresso continua neste aparelho.', 'Sign-in did not finish: the account service returned an error. Try again or choose another option. Your progress is still on this device.') + (e.codigo ? L(` (código: ${e.codigo})`, ` (code: ${e.codigo})`) : '');
@@ -94,7 +96,7 @@ function avisarErroDaVolta() { if (erroDaVolta && !U) abrirConta(textoDoErro(err
 const LIVRE = ['duas-ilhas-um-servico'];
 const ABERTAS = ['mapa', 'mundo', 'diario', 'conquistas', 'caderno', 'certificado', 'antes'];
 const CHAVE_PEDIDA = 'tern-net:pedida';
-const portaAberta = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !window.PORTA_FECHADA;
+const portaAberta = !NO_NAVEGADOR || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !window.PORTA_FECHADA;
 const precisaEntrar = () => {
   const [, tela, id] = /^#\/([\w-]+)(?:\/([\w-]+))?/.exec(location.hash) || [];
   return !!tela && !portaAberta && !U && !temSessao() && !ABERTAS.includes(tela) && !LIVRE.includes(id);
@@ -108,8 +110,7 @@ function vigiar(ev) {
   if (ev) pedirParaEntrar(); else setTimeout(pedirParaEntrar, 600); // na abertura, espera a tela inicial aparecer
 }
 function pedirParaEntrar() { if (!U && !document.querySelector('dialog.conta')) abrirConta('', true); }
-addEventListener('hashchange', vigiar);
-vigiar();
+if (NO_NAVEGADOR) { addEventListener('hashchange', vigiar); vigiar(); }
 // A sessão acabou (ou a pessoa saiu) com uma tela fechada aberta: volta ao início.
 function conferirTela(pedir = true) {
   if (!precisaEntrar()) return;
