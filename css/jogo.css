@@ -1219,3 +1219,11 @@ body.em-foco #app { padding-bottom: 0; }
 /* a Tern voa de um lugar do mapa para o outro */
 .mundo-atual, .mundo-atual .mundo-ilha { z-index: 3; }
 .foco .tern-viva, .inicio-topo .tern-viva { cursor: pointer; }
+
+/* conquista nova: o selo mergulha na diagonal, entra na água e volta à tona; uma vez só */
+.conq-nova-item > :first-child { animation: selo-mergulha 0.95s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes selo-mergulha { 0% { opacity: 0; transform: translate(-44px, -46px) rotate(38deg); } 42% { opacity: 1; transform: translate(0, 11px) rotate(14deg) scale(.88); } 70% { transform: translateY(-6px) rotate(-5deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
