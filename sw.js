@@ -1,7 +1,7 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-b78b4aa78b';
+const VERSAO = 'tern-net-f6a9901181';
 const BASICO = [
   "./",
   "index.html",
@@ -24,6 +24,7 @@ const BASICO = [
   "js/jogo/certificado.js",
   "js/jogo/conquistas.js",
   "js/jogo/conta.js",
+  "js/jogo/cuidados.js",
   "js/jogo/espera.js",
   "js/jogo/estado.js",
   "js/jogo/foco.js",
