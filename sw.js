@@ -1,7 +1,7 @@
 // Gerado por ferramentas/gerar_sw.py. Não edite à mão.
 // Deixa o Tern.net disponível sem internet depois da primeira visita.
 // Rede primeiro (para as atualizações chegarem); cópia guardada se estiver offline.
-const VERSAO = 'tern-net-b6b2a12f89';
+const VERSAO = 'tern-net-6aaf17dda9';
 const BASICO = [
   "./",
   "index.html",
