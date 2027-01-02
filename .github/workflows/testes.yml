@@ -97,8 +97,8 @@ jobs:
     # e todas as estações jogadas no navegador, com axe e 320 px.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Simuladores, soluções, respostas sem padrão e progresso
