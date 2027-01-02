@@ -3,7 +3,7 @@
 // #/projeto (projeto final), #/travessia e #/travessia/<estação> (nível avançado), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, anunciar, limpar, rico, retorno, icone } from './ui.js';
+import { h, anunciar, limpar, rico, retorno, icone, cliqueSeparado } from './ui.js';
 import { ternAnimada, retratoVivo, sincronizarMovimento, reagirTodos } from './mascote.js';
 import { ligarSons, somLigado, vozLigada, som, vozDoBicho } from './sons.js';
 import { andarNoMapa } from './caminho.js';
@@ -108,8 +108,9 @@ function abrirAjustes() {
   const voltar = document.activeElement;
   const caixa = (rotulo, valor, aoMudar) => h('label', { class: 'ajuste' },
     h('input', { type: 'checkbox', checked: valor, onchange: e => { aoMudar(e.target.checked); aplicarAjustes(); } }), h('span', {}, rotulo));
-  let confirmar = false;
-  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagarProgresso'));
